@@ -134,13 +134,13 @@
       var message = form.message.value.trim();
 
       var body = 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message;
-      var mailtoLink = 'mailto:praise.outsiders@gmail.com'
+      var mailtoLink = 'mailto:partnerships@praisebanksstudios@gmail.com'
         + '?subject=' + encodeURIComponent(subject)
         + '&body=' + encodeURIComponent(body);
 
       window.location.href = mailtoLink;
 
-      status.textContent = 'Opening your email app to send this to praise.outsiders@gmail.com — if nothing opens, email directly instead.';
+      status.textContent = 'Opening your email app to send this to partnerships@praisebanksstudios@gmail.com — if nothing opens, email directly instead.';
       status.classList.add('visible');
     });
   }
