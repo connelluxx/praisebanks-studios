@@ -45,9 +45,11 @@
     .payment-method__state{color:var(--text-muted);font:400 .58rem/1.4 'JetBrains Mono',monospace;text-align:right;text-transform:uppercase;letter-spacing:.04em}
     .payment-method:not(:disabled){cursor:pointer;transition:border-color .2s ease,background .2s ease,transform .2s ease}
     .payment-method:not(:disabled):hover{border-color:var(--gold-bright);background:rgba(var(--glow-rgb),.08);transform:translateY(-1px)}
-    .payment-modal{width:min(720px,calc(100vw - 28px));max-width:none;max-height:min(88svh,900px);padding:0;border:1px solid var(--border-bright);border-radius:24px;background:var(--panel);color:var(--text);box-shadow:var(--card-shadow-elevated);overflow:auto}
+    .payment-modal{position:fixed;inset:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;padding:0;border:0;border-radius:0;background:transparent;color:var(--text);box-shadow:none;overflow:hidden}
+    .payment-modal[open]{display:grid;place-items:center}
     .payment-modal::backdrop{background:rgba(5,4,12,.76);backdrop-filter:blur(8px)}
-    .terms-modal{width:min(760px,calc(100vw - 28px));max-height:min(92svh,960px)}
+    .payment-modal__panel{box-sizing:border-box;width:min(720px,calc(100vw - 28px));max-height:min(88svh,900px);margin:auto;border:1px solid var(--border-bright);border-radius:24px;background:var(--panel);box-shadow:var(--card-shadow-elevated);overflow:auto;overscroll-behavior:contain}
+    .terms-modal .payment-modal__panel{width:min(760px,calc(100vw - 28px));max-height:min(92svh,960px)}
     .terms-modal__panel{padding:clamp(20px,4vw,34px)}
     .terms-scroll{max-height:min(48svh,440px);overflow-y:auto;margin:19px 0 17px;padding:5px 14px 5px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--gold-bright) transparent}
     .terms-scroll::-webkit-scrollbar{width:7px}
@@ -165,7 +167,7 @@
     .payment-footnote{max-width:530px;margin:22px 0 0;color:var(--text-muted);font-size:.75rem;line-height:1.65}
     .payment-footnote a{color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px}
     @media(max-width:860px){.payment-layout{grid-template-columns:1fr;gap:38px}.payment-intro{max-width:680px}.payment-illustration{width:min(100%,310px);margin:26px auto 0}.payment-shell{padding-top:56px}}
-    @media(max-width:520px){.payment-shell{padding:44px 0 64px}.payment-layout{gap:28px}.payment-intro h1{font-size:clamp(2.7rem,13vw,4rem)}.payment-illustration{width:min(82vw,285px);margin-top:18px}.acceptance-card{padding:22px 18px;border-radius:20px}.acceptance-card__head{flex-direction:column}.review-status{align-self:flex-start}.summary-row{gap:12px}.summary-value{max-width:62%;font-size:.78rem}.summary-label{font-size:.76rem}.payment-method__state{font-size:.53rem}.crypto-options{grid-template-columns:1fr}.crypto-address{align-items:stretch;flex-direction:column}.crypto-address__copy{align-self:flex-start}.bank-details__row{font-size:.72rem}}
+    @media(max-width:520px){.payment-shell{padding:44px 0 64px}.payment-layout{gap:28px}.payment-intro h1{font-size:clamp(2.7rem,13vw,4rem)}.payment-illustration{width:min(82vw,285px);margin-top:18px}.acceptance-card{padding:22px 18px;border-radius:20px}.acceptance-card__head{flex-direction:column}.review-status{align-self:flex-start}.summary-row{gap:12px}.summary-value{max-width:62%;font-size:.78rem}.summary-label{font-size:.76rem}.payment-method__state{font-size:.53rem}.crypto-options{grid-template-columns:1fr}.crypto-address{align-items:stretch;flex-direction:column}.crypto-address__copy{align-self:flex-start}.bank-details__row{font-size:.72rem}.payment-modal__panel,.terms-modal .payment-modal__panel{width:calc(100vw - 20px);max-height:calc(100dvh - 20px);border-radius:20px;padding:20px 16px}.terms-scroll{max-height:min(43dvh,360px)}}
   </style>
 </head>
 <body>
@@ -564,6 +566,42 @@
         }).catch(function () { button.textContent = 'Copy manually'; });
       }
 
+      function optimizeReceiptImage(file) {
+        return new Promise(function (resolve) {
+          if (!file || !/^image\/(jpeg|png|webp)$/i.test(file.type)) return resolve(file);
+          var objectUrl = URL.createObjectURL(file);
+          var image = new Image();
+          image.onload = function () {
+            URL.revokeObjectURL(objectUrl);
+            var maxEdge = 1800;
+            var scale = Math.min(1, maxEdge / Math.max(image.naturalWidth, image.naturalHeight));
+            if (scale === 1 && file.size <= 700 * 1024) return resolve(file);
+            var canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+            canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+            var context = canvas.getContext('2d');
+            if (!context) return resolve(file);
+            context.fillStyle = '#fff';
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            context.drawImage(image, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob(function (blob) {
+              if (!blob || blob.size >= file.size) return resolve(file);
+              var baseName = file.name.replace(/\.[^.]+$/, '') || 'receipt';
+              try {
+                resolve(new File([blob], baseName + '.jpg', { type: 'image/jpeg', lastModified: Date.now() }));
+              } catch (error) {
+                resolve(file);
+              }
+            }, 'image/jpeg', 0.84);
+          };
+          image.onerror = function () {
+            URL.revokeObjectURL(objectUrl);
+            resolve(file);
+          };
+          image.src = objectUrl;
+        });
+      }
+
       function bindReceiptPicker(inputId, zoneId, titleId, nameId, formId, buttonId) {
         var input = document.getElementById(inputId);
         var zone = document.getElementById(zoneId);
@@ -572,6 +610,8 @@
         var form = document.getElementById(formId);
         var submit = buttonId ? document.getElementById(buttonId) : form.querySelector('button[type="submit"]');
         var maxBytes = 10 * 1024 * 1024;
+        var preparingSubmission = false;
+        var nativeSubmitReady = false;
         function updateFile(file) {
           if (!file) {
             title.textContent = 'Drop a receipt here or browse';
@@ -610,6 +650,14 @@
           updateFile(files[0]);
         });
         form.addEventListener('submit', function (event) {
+          if (nativeSubmitReady) {
+            nativeSubmitReady = false;
+            return;
+          }
+          if (preparingSubmission) {
+            event.preventDefault();
+            return;
+          }
           var file = input.files && input.files[0];
           if (!file || file.size > maxBytes) {
             event.preventDefault();
@@ -622,14 +670,34 @@
             document.getElementById('cryptoReceiptStatus').textContent = 'Choose a configured asset and network before submitting your receipt.';
             return;
           }
-          try {
-            sessionStorage.setItem('pb-payment-receipt-pending', JSON.stringify({
-              method: formId === 'cryptoReceiptForm' ? 'crypto' : 'bank',
-              submittedAt: Date.now()
-            }));
-          } catch (error) {}
+          event.preventDefault();
+          preparingSubmission = true;
           submit.disabled = true;
-          submit.textContent = 'Submitting receipt…';
+          submit.textContent = 'Preparing receipt…';
+          optimizeReceiptImage(file).then(function (optimizedFile) {
+            if (optimizedFile !== file) {
+              var transfer = new DataTransfer();
+              transfer.items.add(optimizedFile);
+              input.files = transfer.files;
+              updateFile(optimizedFile);
+            }
+            try {
+              sessionStorage.setItem('pb-payment-receipt-pending', JSON.stringify({
+                method: formId === 'cryptoReceiptForm' ? 'crypto' : 'bank',
+                submittedAt: Date.now()
+              }));
+            } catch (error) {}
+            submit.textContent = 'Submitting receipt…';
+            submit.disabled = false;
+            preparingSubmission = false;
+            nativeSubmitReady = true;
+            form.requestSubmit(submit);
+          }).catch(function () {
+            preparingSubmission = false;
+            submit.disabled = false;
+            submit.textContent = 'Try submitting again';
+            name.textContent = 'The receipt could not be prepared. Your selected file is still available; please try again.';
+          });
         });
       }
 
