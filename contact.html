@@ -10,6 +10,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared.css">
 <link rel="stylesheet" href="contact.css">
+<style>
+  .contact-hero{padding:clamp(70px,9vw,106px) 0 78px;text-align:left}
+  .contact-hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,.92fr);align-items:center;gap:clamp(32px,6vw,82px)}
+  .contact-hero__copy{position:relative;z-index:1}
+  .contact-hero .eyebrow{margin-bottom:18px}
+  .contact-hero h1{max-width:620px;margin:0 0 22px}
+  .contact-hero p{max-width:520px;margin:0;line-height:1.75}
+  .contact-hero__art{display:block;width:100%;max-width:550px;justify-self:center;overflow:visible}
+  .contact-hero__art .contact-orbit{transform-origin:280px 205px;animation:contactOrbit 34s linear infinite}
+  .contact-hero__art .contact-float{transform-origin:280px 205px;animation:contactFloat 5.8s ease-in-out infinite}
+  .contact-hero__art .contact-pulse{transform-origin:center;animation:contactPulse 2.8s ease-in-out infinite}
+  @keyframes contactOrbit{to{transform:rotate(360deg)}}
+  @keyframes contactFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes contactPulse{0%,100%{opacity:.4;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
+  @media(max-width:760px){.contact-hero{padding:58px 0 68px;text-align:center}.contact-hero .wrap{grid-template-columns:1fr;gap:20px}.contact-hero__copy{grid-row:1}.contact-hero__art{grid-row:2;max-width:470px;margin:0 auto}.contact-hero h1,.contact-hero p{margin-left:auto;margin-right:auto}}
+  @media(max-width:480px){.contact-hero{padding-top:46px}.contact-hero__art{max-width:400px}.contact-hero .wrap{gap:14px}}
+</style>
+
 </head>
 <body>
 
@@ -99,11 +117,53 @@
 
 <section class="hero contact-hero">
   <div class="wrap">
-    <div class="eyebrow">Get in Touch</div>
-    <h1>Let's talk.</h1>
-    <p>Whether it's a question, a business idea, or a partnership — reach out below and it'll land in the right place.</p>
+    <div class="contact-hero__copy">
+      <div class="eyebrow">Get in Touch</div>
+      <h1>Let's talk.</h1>
+      <p>Whether it's a question, a business idea, or a partnership — reach out below and it'll land in the right place.</p>
+    </div>
+    <svg class="contact-hero__art" viewBox="0 0 560 420" role="img" aria-labelledby="contactArtTitle contactArtDesc">
+      <title id="contactArtTitle">Contact Praisebanks Studios</title>
+      <desc id="contactArtDesc">An animated conversation bubble and message envelope connected by glowing orbit lines.</desc>
+      <defs>
+        <radialGradient id="contactGlow"><stop stop-color="var(--gold-bright)" stop-opacity=".23"/><stop offset="1" stop-color="var(--gold-bright)" stop-opacity="0"/></radialGradient>
+        <linearGradient id="contactPanel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--panel-elevated)"/><stop offset="1" stop-color="var(--panel)"/></linearGradient>
+        <linearGradient id="contactAccent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--gold-bright)"/><stop offset="1" stop-color="var(--amber)"/></linearGradient>
+        <filter id="contactBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="17"/></filter>
+      </defs>
+      <circle cx="280" cy="205" r="194" fill="url(#contactGlow)"/>
+      <ellipse class="contact-orbit" cx="280" cy="205" rx="226" ry="143" fill="none" stroke="var(--border-bright)" stroke-width="1" stroke-dasharray="2 9" opacity=".72"/>
+      <ellipse cx="280" cy="372" rx="140" ry="14" fill="var(--gold-bright)" opacity=".11" filter="url(#contactBlur)"/>
+      <g class="contact-float">
+        <rect x="132" y="89" width="296" height="230" rx="30" fill="url(#contactPanel)" stroke="var(--border-bright)" stroke-width="1.3"/>
+        <circle cx="161" cy="119" r="4" fill="var(--gold-bright)"/>
+        <text x="175" y="123" fill="var(--text-muted)" font-family="'JetBrains Mono',monospace" font-size="9" letter-spacing="1.7">OPEN CHANNEL</text>
+        <path d="M183 157h194a18 18 0 0 1 18 18v68a18 18 0 0 1-18 18H287l-30 27v-27h-74a18 18 0 0 1-18-18v-68a18 18 0 0 1 18-18Z" fill="rgba(var(--glow-rgb),.075)" stroke="var(--border)" stroke-width="1.2"/>
+        <circle cx="229" cy="211" r="7" fill="url(#contactAccent)"/>
+        <circle class="contact-pulse" cx="280" cy="211" r="7" fill="url(#contactAccent)"/>
+        <circle cx="331" cy="211" r="7" fill="url(#contactAccent)"/>
+        <path d="M193 283h86" stroke="var(--border-bright)" stroke-width="2" stroke-linecap="round" opacity=".72"/>
+        <path d="M193 294h55" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M316 293h75" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="401" cy="294" r="3" fill="var(--gold-bright)"/>
+      </g>
+      <path d="M112 236C93 263 91 279 105 296" fill="none" stroke="var(--border-bright)" stroke-width="1.2" stroke-dasharray="3 7"/>
+      <g transform="translate(65 276)">
+        <rect width="86" height="68" rx="20" fill="var(--panel)" stroke="var(--border-bright)"/>
+        <rect x="22" y="20" width="42" height="29" rx="6" fill="none" stroke="var(--gold-bright)" stroke-width="1.6"/>
+        <path d="m24 23 19 15 19-15" fill="none" stroke="var(--gold-bright)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(407 111)">
+        <rect width="88" height="74" rx="22" fill="var(--panel)" stroke="var(--border-bright)"/>
+        <path d="M24 25h40a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H46l-10 8v-8h-12a7 7 0 0 1-7-7V32a7 7 0 0 1 7-7Z" fill="rgba(var(--glow-rgb),.1)" stroke="var(--gold-bright)" stroke-width="1.4"/>
+        <circle cx="35" cy="41" r="2" fill="var(--gold-bright)"/><circle cx="44" cy="41" r="2" fill="var(--gold-bright)"/><circle cx="53" cy="41" r="2" fill="var(--gold-bright)"/>
+      </g>
+      <g class="contact-pulse" fill="var(--gold-bright)"><path d="M474 257l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><circle cx="133" cy="113" r="3"/></g>
+      <circle cx="445" cy="324" r="3" fill="var(--gold-bright)" opacity=".6"/><circle cx="184" cy="67" r="2.5" fill="var(--gold-bright)" opacity=".6"/>
+    </svg>
   </div>
 </section>
+
 
 <section class="inquiries">
   <div class="wrap">
