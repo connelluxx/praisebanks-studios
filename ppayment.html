@@ -385,6 +385,7 @@
         <input type="hidden" name="_next" id="bankReceiptNextUrl" value="">
         <input type="hidden" name="_url" class="receiptPageUrl" value="">
         <button class="payment-submit" id="bankReceiptSubmit" type="submit" disabled>I have sent the transfer</button>
+        <p class="payment-form-status" id="bankReceiptStatus" aria-live="polite"></p>
         <p class="payment-modal__hint">Confirmation usually takes 5–30 minutes after we receive your receipt. We’ll email you once the transfer is confirmed.</p>
       </form>
     </div>
@@ -609,6 +610,7 @@
         var name = document.getElementById(nameId);
         var form = document.getElementById(formId);
         var submit = buttonId ? document.getElementById(buttonId) : form.querySelector('button[type="submit"]');
+        var formStatus = document.getElementById(formId === 'cryptoReceiptForm' ? 'cryptoReceiptStatus' : 'bankReceiptStatus');
         var maxBytes = 10 * 1024 * 1024;
         var preparingSubmission = false;
         var nativeSubmitReady = false;
@@ -650,6 +652,11 @@
           updateFile(files[0]);
         });
         form.addEventListener('submit', function (event) {
+          if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') {
+            event.preventDefault();
+            formStatus.textContent = 'This local preview cannot submit receipts. Open the hosted page using its website address, then try again.';
+            return;
+          }
           if (nativeSubmitReady) {
             nativeSubmitReady = false;
             return;
@@ -706,6 +713,16 @@
 
       function setFormReturnUrls() {
         var currentUrl = new URL(window.location.href);
+        var isHostedPage = currentUrl.protocol === 'http:' || currentUrl.protocol === 'https:';
+        if (!isHostedPage) {
+          document.getElementById('receiptNextUrl').value = '';
+          document.getElementById('bankReceiptNextUrl').value = '';
+          document.getElementById('receiptPageUrl').value = '';
+          document.querySelectorAll('.receiptPageUrl').forEach(function (field) { field.value = ''; });
+          document.getElementById('cryptoReceiptStatus').textContent = 'This local preview cannot submit receipts. Open the hosted page using its website address, then try again.';
+          document.getElementById('bankReceiptStatus').textContent = 'This local preview cannot submit receipts. Open the hosted page using its website address, then try again.';
+          return;
+        }
         var cryptoReturn = new URL(currentUrl.href);
         cryptoReturn.searchParams.set('payment-submitted', 'crypto');
         cryptoReturn.hash = '';
