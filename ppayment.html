@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en" data-palette="purple" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08070f">
+  <meta name="description" content="Complete final acceptance for the Praisebanks Studios Forex 2027 partnership invitation.">
+  <title>Finalize Acceptance — Praisebanks Studios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    .payment-shell{min-height:calc(100svh - 76px);padding:clamp(56px,8vw,96px) 0 90px;position:relative;overflow:hidden}
+    .payment-shell::before{content:"";position:absolute;width:min(900px,100vw);height:700px;top:-120px;left:50%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(var(--glow-rgb),.12),transparent 68%);pointer-events:none}
+    .payment-wrap{position:relative;max-width:1080px}
+    .payment-kicker{display:flex;align-items:center;gap:11px;color:var(--gold-bright);font:500 .68rem/1.4 'JetBrains Mono',monospace;letter-spacing:.15em;text-transform:uppercase;margin-bottom:18px}
+    .payment-kicker::before{content:"";width:24px;height:1px;background:currentColor;box-shadow:0 0 12px rgba(var(--glow-rgb),.7)}
+    .payment-layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(380px,1.05fr);align-items:center;gap:clamp(44px,8vw,100px)}
+    .payment-intro h1{font:400 clamp(3rem,6vw,5rem)/1 'Fraunces',Georgia,serif;letter-spacing:-.045em;max-width:590px;margin:0 0 22px;color:var(--text)}
+    .payment-intro h1 em{font-style:normal;color:var(--gold-bright)}
+    .payment-intro>p{max-width:480px;color:var(--text-muted);font-size:1rem;line-height:1.8;margin:0}
+    .payment-illustration{display:block;width:min(100%,390px);height:auto;margin:35px auto 0;overflow:visible}
+    .payment-illustration .pay-orbit{transform-origin:190px 165px;animation:payOrbit 30s linear infinite}
+    .payment-illustration .pay-pulse{animation:payPulse 2.8s ease-in-out infinite}
+    @keyframes payOrbit{to{transform:rotate(360deg)}}
+    @keyframes payPulse{0%,100%{opacity:.45;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
+    .acceptance-card{border:1px solid var(--border-bright);border-radius:24px;padding:clamp(24px,4vw,38px);background:var(--panel);backdrop-filter:var(--card-blur);-webkit-backdrop-filter:var(--card-blur);box-shadow:var(--card-shadow-elevated)}
+    .acceptance-card__head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:24px;border-bottom:1px solid var(--border)}
+    .acceptance-card__eyebrow{font:500 .62rem/1.5 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--text-muted);text-transform:uppercase;margin-bottom:8px}
+    .acceptance-card h2{font:500 1.55rem/1.2 'Fraunces',Georgia,serif;color:var(--text)}
+    .review-status{flex-shrink:0;display:inline-flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid var(--border-bright);border-radius:999px;color:var(--gold-bright);font:500 .57rem/1 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+    .review-status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold-bright);box-shadow:0 0 10px rgba(var(--glow-rgb),.8)}
+    .summary-row{display:flex;justify-content:space-between;gap:20px;padding:19px 0;border-bottom:1px solid var(--border)}
+    .summary-row:last-child{border-bottom:0}
+    .summary-label{color:var(--text-muted);font-size:.82rem}
+    .summary-value{color:var(--text);font-size:.84rem;text-align:right;max-width:58%;line-height:1.5}
+    .summary-value--fee{font:500 .78rem/1.5 'JetBrains Mono',monospace;color:var(--gold-bright)}
+    .refund-note{display:flex;align-items:flex-start;gap:12px;margin:20px 0 24px;padding:15px 16px;border:1px solid var(--border);border-radius:14px;background:rgba(var(--glow-rgb),.055);color:var(--text-muted);font-size:.78rem;line-height:1.65}
+    .refund-note svg{width:19px;height:19px;flex:0 0 19px;color:var(--gold-bright);margin-top:1px}
+    .payment-methods{display:grid;gap:11px}
+    .payment-method:disabled{opacity:.62;cursor:not-allowed}
+    .payment-method{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px;padding:13px 16px;border:1px solid var(--border);border-radius:14px;background:rgba(var(--glow-rgb),.035);color:var(--text);text-align:left}
+    .payment-method__name{font-weight:500;font-size:.9rem}
+    .payment-method__state{color:var(--text-muted);font:400 .58rem/1.4 'JetBrains Mono',monospace;text-align:right;text-transform:uppercase;letter-spacing:.04em}
+    .payment-method:not(:disabled){cursor:pointer;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+    .payment-method:not(:disabled):hover{border-color:var(--gold-bright);background:rgba(var(--glow-rgb),.08);transform:translateY(-1px)}
+    .payment-modal{width:min(720px,calc(100vw - 28px));max-width:none;max-height:min(88svh,900px);padding:0;border:1px solid var(--border-bright);border-radius:24px;background:var(--panel);color:var(--text);box-shadow:var(--card-shadow-elevated);overflow:auto}
+    .payment-modal::backdrop{background:rgba(5,4,12,.76);backdrop-filter:blur(8px)}
+    .terms-modal{width:min(760px,calc(100vw - 28px));max-height:min(92svh,960px)}
+    .terms-modal__panel{padding:clamp(20px,4vw,34px)}
+    .terms-scroll{max-height:min(48svh,440px);overflow-y:auto;margin:19px 0 17px;padding:5px 14px 5px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--gold-bright) transparent}
+    .terms-scroll::-webkit-scrollbar{width:7px}
+    .terms-scroll::-webkit-scrollbar-thumb{border-radius:8px;background:var(--gold-bright)}
+    .terms-scroll::-webkit-scrollbar-track{background:transparent}
+    .terms-scroll h3{margin:18px 0 6px;color:var(--text);font:500 1rem/1.3 'Fraunces',Georgia,serif}
+    .terms-scroll p,.terms-scroll li{color:var(--text-muted);font-size:.78rem;line-height:1.7}
+    .terms-scroll p{margin:7px 0}
+    .terms-scroll ul{padding-left:20px;margin:7px 0}
+    .terms-read-status{min-height:1.4em;margin:0 0 14px;color:var(--gold-bright);font-size:.72rem;line-height:1.5}
+    .terms-consent{display:flex;align-items:flex-start;gap:10px;margin:12px 0 17px;color:var(--text);font-size:.77rem;line-height:1.55}
+    .terms-consent input{width:17px;height:17px;flex:0 0 17px;margin:1px 0 0;accent-color:var(--gold-bright)}
+    .terms-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+    .terms-cancel{min-height:44px;padding:11px 15px;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--text);font:500 .73rem/1.2 'Inter',sans-serif;cursor:pointer}
+    .terms-read-status[aria-live]{transition:color .2s ease}
+    .payment-modal__panel{padding:clamp(22px,4vw,34px)}
+    .payment-modal__head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:10px}
+    .payment-modal__head h2{font:500 1.65rem/1.2 'Fraunces',Georgia,serif;margin:0;color:var(--text)}
+    .payment-modal__intro,.payment-modal__hint{color:var(--text-muted);font-size:.8rem;line-height:1.65}
+    .payment-modal__intro{margin:0 0 20px}
+    .payment-modal__close{width:38px;height:38px;flex:0 0 38px;border:1px solid var(--border);border-radius:50%;background:transparent;color:var(--text);font-size:1.4rem;line-height:1;cursor:pointer}
+    .crypto-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:20px 0}
+    .crypto-choice{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;padding:12px 14px;border:1px solid var(--border);border-radius:13px;background:rgba(var(--glow-rgb),.035);color:var(--text);text-align:left;cursor:pointer}
+    .crypto-choice[aria-pressed="true"]{border-color:var(--gold-bright);background:rgba(var(--glow-rgb),.1);box-shadow:0 0 0 1px rgba(var(--glow-rgb),.18)}
+    .crypto-choice__asset{display:flex;align-items:center;gap:9px;min-width:0}
+    .crypto-icons{display:flex;align-items:center;flex:0 0 auto}
+    .crypto-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;overflow:hidden}
+    .crypto-icon svg{display:block;width:100%;height:100%}
+    .crypto-icon--usdt{background:#26a17b;color:#fff}
+    .crypto-icon--usdt svg circle{fill:#26a17b}
+    .crypto-icon--btc{background:#f7931a;color:#fff}
+    .crypto-icon--btc svg circle{fill:#f7931a}
+    .crypto-icon--eth{background:#eef0ff;color:#627eea}
+    .crypto-icon--eth svg path{fill:#627eea}
+    .crypto-icon--bsc{background:#f3ba2f;color:#fff}
+    .crypto-chain-icon{width:18px;height:18px;display:grid;place-items:center;margin-left:-7px;border:2px solid var(--panel);border-radius:50%;overflow:hidden}
+    .crypto-chain-icon svg{display:block;width:100%;height:100%}
+    .crypto-chain-icon--eth{background:#eef0ff;color:#627eea}
+    .crypto-chain-icon--eth svg path{fill:#627eea}
+    .crypto-chain-icon--trx{background:#ec1c24;color:#fff}
+    .crypto-chain-icon--bsc{background:#f3ba2f;color:#fff}
+    .crypto-choice__ticker{font-weight:600;font-size:.83rem}
+    .crypto-choice__network{color:var(--text-muted);font:400 .58rem/1.4 'JetBrains Mono',monospace;text-align:right}
+    .crypto-details{border-top:1px solid var(--border);padding-top:21px;margin-top:4px}
+    .crypto-details[hidden]{display:none}
+    .crypto-details__title{margin:0 0 8px;font:500 1.1rem/1.3 'Fraunces',Georgia,serif}
+    .crypto-address{display:flex;align-items:center;gap:10px;margin:12px 0;padding:12px;border:1px solid var(--border);border-radius:12px;background:rgba(0,0,0,.12)}
+    .crypto-address code{min-width:0;overflow-wrap:anywhere;color:var(--text);font:500 .72rem/1.55 'JetBrains Mono',monospace}
+    .crypto-address__copy,.payment-submit{flex:0 0 auto;border:1px solid var(--border-bright);border-radius:10px;background:rgba(var(--glow-rgb),.1);color:var(--text);padding:10px 13px;font:500 .72rem/1.2 'Inter',sans-serif;cursor:pointer}
+    .crypto-address__copy:disabled,.payment-submit:disabled{opacity:.55;cursor:not-allowed}
+    .crypto-pending{color:var(--gold-bright);font-size:.74rem;line-height:1.5;margin:8px 0 15px}
+    .crypto-receipt-form{display:grid;gap:13px;margin-top:21px}
+    .crypto-receipt-form[hidden]{display:none}
+    .payment-field{display:grid;gap:7px;color:var(--text-muted);font-size:.73rem}
+    .payment-field input{width:100%;min-height:44px;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:rgba(var(--glow-rgb),.035);color:var(--text);font:400 .78rem/1.4 'Inter',sans-serif}
+    .payment-field select{width:100%;min-height:44px;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:var(--panel);color:var(--text);font:400 .78rem/1.4 'Inter',sans-serif}
+    .payment-field input[type=file]{padding:9px}
+    .payment-modal__hint{margin:6px 0 0;font-size:.72rem}
+    .payment-submit{min-height:46px;padding:12px 16px;border-color:var(--gold-bright);background:var(--gold-bright);color:#17120a;font-weight:600}
+    .payment-submit:not(:disabled):hover{filter:brightness(1.06)}
+    .payment-form-status{min-height:1.4em;margin:0;color:var(--text-muted);font-size:.73rem;line-height:1.5}
+    .bank-details{display:grid;gap:10px;margin:18px 0}
+    .bank-details__row{display:flex;justify-content:space-between;gap:16px;padding-bottom:10px;border-bottom:1px solid var(--border);font-size:.78rem}
+    .bank-details__row span:first-child{color:var(--text-muted)}
+    .bank-details__row strong{text-align:right;overflow-wrap:anywhere}
+    .fx-converter{margin:18px 0 22px;padding:18px;border:1px solid var(--border-bright);border-radius:15px;background:rgba(var(--glow-rgb),.055)}
+    .fx-converter__top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+    .fx-converter__label{color:var(--text-muted);font:500 .62rem/1.4 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
+    .fx-converter__refresh{border:0;background:transparent;color:var(--gold-bright);font:500 .7rem/1.4 'Inter',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+    .fx-converter__amount{font:500 clamp(1.4rem,4vw,2rem)/1.2 'JetBrains Mono',monospace;color:var(--gold-bright);overflow-wrap:anywhere}
+    .fx-converter__equation{color:var(--text);font-size:.78rem;margin:5px 0 0}
+    .fx-converter__status,.fx-converter__disclaimer{color:var(--text-muted);font-size:.68rem;line-height:1.6;margin:11px 0 0}
+    .fx-converter__source{display:inline-block;margin-top:8px;color:var(--gold-bright);font-size:.68rem;text-underline-offset:3px}
+    .bank-option{padding:15px;border:1px solid var(--border);border-radius:13px;background:rgba(var(--glow-rgb),.035)}
+    .bank-option__title{margin:0 0 12px;color:var(--text);font:500 1rem/1.3 'Fraunces',Georgia,serif}
+    .bank-option__row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:8px 0;border-bottom:1px solid var(--border);font-size:.75rem}
+    .bank-option__row span{color:var(--text-muted)}
+    .bank-option__row strong{text-align:right;overflow-wrap:anywhere}
+    .bank-copy{margin-top:12px;border:1px solid var(--border-bright);border-radius:9px;background:rgba(var(--glow-rgb),.08);color:var(--text);padding:9px 11px;font:500 .69rem/1.2 'Inter',sans-serif;cursor:pointer}
+    .receipt-upload{position:relative;display:flex;align-items:center;gap:14px;min-height:106px;padding:17px;border:1px dashed var(--border-bright);border-radius:14px;background:rgba(var(--glow-rgb),.045);transition:border-color .2s ease,background .2s ease;cursor:pointer}
+    .receipt-upload:hover,.receipt-upload.drag-over,.receipt-upload:focus-within{border-color:var(--gold-bright);background:rgba(var(--glow-rgb),.09)}
+    .receipt-upload__input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+    .receipt-upload__icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid var(--border-bright);border-radius:12px;color:var(--gold-bright);background:rgba(var(--glow-rgb),.08)}
+    .receipt-upload__icon svg{width:20px;height:20px}
+    .receipt-upload__text{display:grid;gap:4px;min-width:0}
+    .receipt-upload__text strong{color:var(--text);font-size:.78rem}
+    .receipt-upload__text span{color:var(--text-muted);font-size:.67rem;line-height:1.45;overflow-wrap:anywhere}
+    .payment-submission-banner{margin:0 0 25px;padding:15px 17px;border:1px solid var(--border-bright);border-radius:13px;background:rgba(var(--glow-rgb),.08);color:var(--text);font-size:.82rem;line-height:1.6}
+    .payment-submission-banner[hidden]{display:none}
+    .payment-pending{display:flex;align-items:flex-start;gap:9px;margin:16px 0 0;color:var(--text-muted);font-size:.72rem;line-height:1.6}
+    .payment-pending svg{width:15px;height:15px;flex:0 0 15px;margin-top:1px;color:var(--gold-bright)}
+    .payment-footnote{max-width:530px;margin:22px 0 0;color:var(--text-muted);font-size:.75rem;line-height:1.65}
+    .payment-footnote a{color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px}
+    @media(max-width:860px){.payment-layout{grid-template-columns:1fr;gap:38px}.payment-intro{max-width:680px}.payment-illustration{width:min(100%,310px);margin:26px auto 0}.payment-shell{padding-top:56px}}
+    @media(max-width:520px){.payment-shell{padding:44px 0 64px}.payment-layout{gap:28px}.payment-intro h1{font-size:clamp(2.7rem,13vw,4rem)}.payment-illustration{width:min(82vw,285px);margin-top:18px}.acceptance-card{padding:22px 18px;border-radius:20px}.acceptance-card__head{flex-direction:column}.review-status{align-self:flex-start}.summary-row{gap:12px}.summary-value{max-width:62%;font-size:.78rem}.summary-label{font-size:.76rem}.payment-method__state{font-size:.53rem}.crypto-options{grid-template-columns:1fr}.crypto-address{align-items:stretch;flex-direction:column}.crypto-address__copy{align-self:flex-start}.bank-details__row{font-size:.72rem}}
+  </style>
+</head>
+<body>
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <svg class="page-loader-svg" viewBox="0 0 100 4" preserveAspectRatio="none"><rect class="page-loader-track" x="0" y="0" width="100" height="4"></rect><rect class="page-loader-fill" id="pageLoaderFill" x="0" y="0" width="100" height="4"></rect></svg>
+  </div>
+  <div class="page-loader-mask" id="pageLoaderMask" aria-hidden="true">
+    <div class="loader-3d">
+      <svg class="loader-ring-svg loader-ring-a" viewBox="0 0 100 100"><defs><linearGradient id="loaderGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop class="loader-stop-a" offset="0%"></stop><stop class="loader-stop-b" offset="100%"></stop></linearGradient></defs><circle class="loader-ring-stroke" cx="50" cy="50" r="42" stroke-width="1.5" opacity="0.35"></circle><circle class="loader-dot loader-dot-a" cx="92" cy="50" r="5"></circle></svg>
+      <svg class="loader-ring-svg loader-ring-b" viewBox="0 0 100 100"><circle class="loader-ring-stroke" cx="50" cy="50" r="42" stroke-width="1.2" opacity="0.3"></circle><circle class="loader-dot loader-dot-b" cx="92" cy="50" r="4.2"></circle></svg>
+      <svg class="loader-ring-svg loader-ring-c" viewBox="0 0 100 100"><circle class="loader-ring-stroke" cx="50" cy="50" r="42" stroke-width="1" opacity="0.22"></circle><circle class="loader-dot loader-dot-c" cx="92" cy="50" r="3.5"></circle></svg>
+      <svg class="loader-core-svg" viewBox="0 0 100 100"><circle class="loader-core" cx="50" cy="50" r="7"></circle></svg>
+    </div>
+  </div>
+  <script>
+    (function(){try{if(sessionStorage.getItem('pb-transition-start')){document.getElementById('pageLoader').classList.add('active');document.getElementById('pageLoaderMask').classList.add('active');var f=document.getElementById('pageLoaderFill');f.style.transition='none';f.style.transform='scaleX(.7)'}}catch(e){}})();
+  </script>
+  <nav>
+    <div class="wrap">
+      <a href="index.html" class="brand"><span class="mark" aria-hidden="true"></span><span class="name">Praisebanks Studios</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="partnership.html" class="nav-link">Forex 2027</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="palette-toggle" id="paletteToggle" aria-label="Switch color theme between gold and purple"><svg class="icon-to-gold" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#e8b84b"/></svg><svg class="icon-to-purple" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#a78bfa"/></svg></button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark mode"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.4 4.4l1.7 1.7M17.9 17.9l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.4 19.6l1.7-1.7M17.9 6.1l1.7-1.7"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.7A8.5 8.5 0 1 1 9.3 3.5a7 7 0 0 0 11.2 11.2Z"/></svg></button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-overlay" id="mobileOverlay">
+    <button class="mobile-overlay-close" id="mobileOverlayClose" aria-label="Close menu">&times;</button>
+    <a href="index.html" class="mobile-overlay-link">Home</a>
+    <a href="partnership.html" class="mobile-overlay-link">Forex 2027</a>
+  </div>
+
+  <main class="payment-shell">
+    <div class="wrap payment-wrap">
+      <div class="payment-submission-banner" id="paymentSubmissionBanner" role="status" hidden></div>
+      <div class="payment-kicker">Forex 2027 · Final acceptance</div>
+      <div class="payment-layout">
+        <section class="payment-intro" aria-labelledby="paymentTitle">
+          <h1 id="paymentTitle">One final step to <em>begin.</em></h1>
+          <p>After approval, review the fee and refund terms provided in your invitation, then complete payment to finalize your partnership acceptance.</p>
+          <svg class="payment-illustration" viewBox="0 0 380 330" role="img" aria-labelledby="paymentArtTitle paymentArtDesc">
+            <title id="paymentArtTitle">Secure partnership payment</title>
+            <desc id="paymentArtDesc">A protected payment card surrounded by a calm orbital animation.</desc>
+            <defs>
+              <radialGradient id="paymentGlow"><stop stop-color="var(--gold-bright)" stop-opacity=".2"/><stop offset="1" stop-color="var(--gold-bright)" stop-opacity="0"/></radialGradient>
+              <linearGradient id="paymentCard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--panel-elevated)"/><stop offset="1" stop-color="var(--panel)"/></linearGradient>
+              <linearGradient id="paymentGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--gold-bright)"/><stop offset="1" stop-color="var(--amber)"/></linearGradient>
+            </defs>
+            <circle cx="190" cy="165" r="145" fill="url(#paymentGlow)"/>
+            <circle class="pay-orbit" cx="190" cy="165" r="125" fill="none" stroke="var(--border-bright)" stroke-width="1" stroke-dasharray="2 8"/>
+            <g transform="translate(84 71)">
+              <rect x="16" y="15" width="180" height="150" rx="23" fill="var(--gold-bright)" opacity=".09"/>
+              <rect x="0" y="0" width="180" height="150" rx="23" fill="url(#paymentCard)" stroke="var(--border-bright)" stroke-width="1.3"/>
+              <rect x="20" y="20" width="45" height="6" rx="3" fill="var(--gold-bright)" opacity=".55"/>
+              <rect x="20" y="41" width="140" height="1" fill="var(--border)"/>
+              <rect x="20" y="60" width="40" height="29" rx="7" fill="rgba(var(--glow-rgb),.09)" stroke="var(--border-bright)"/>
+              <path d="M29 69h22M29 76h22M29 83h13" stroke="var(--gold-bright)" stroke-width="1.4" stroke-linecap="round" opacity=".85"/>
+              <rect x="20" y="110" width="76" height="4" rx="2" fill="var(--border-bright)"/>
+              <rect x="20" y="122" width="52" height="4" rx="2" fill="var(--border)"/>
+              <circle cx="143" cy="123" r="17" fill="rgba(var(--glow-rgb),.08)" stroke="var(--border)"/>
+              <path d="m135 123 6 6 11-13" fill="none" stroke="url(#paymentGold)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g class="pay-pulse"><circle cx="296" cy="80" r="17" fill="var(--panel)" stroke="var(--border-bright)"/><path d="M289 80l5 5 9-11" fill="none" stroke="var(--gold-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <circle cx="64" cy="214" r="4" fill="var(--gold-bright)" opacity=".75"/><circle cx="311" cy="247" r="3" fill="var(--gold-bright)" opacity=".6"/>
+          </svg>
+        </section>
+
+        <section class="acceptance-card" aria-labelledby="summaryTitle">
+          <div class="acceptance-card__head">
+            <div><div class="acceptance-card__eyebrow">Payment summary</div><h2 id="summaryTitle">Partnership entry</h2></div>
+            <span class="review-status">Invitation details</span>
+          </div>
+          <div class="summary-row"><span class="summary-label">Programme</span><span class="summary-value">Forex 2027 Private Capital Partnership</span></div>
+          <div class="summary-row"><span class="summary-label">Entry fee</span><span class="summary-value summary-value--fee">$2,000 USD</span></div>
+          <div class="refund-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4.8 9a8 8 0 0 1 13.5-2L20 12M4 17v-5h5"/><path d="M19.2 15a8 8 0 0 1-13.5 2L4 12"/></svg><span>The entry fee is fully refunded at the end of the partnership.</span></div>
+          <div class="payment-methods" aria-label="Payment methods">
+            <button class="payment-method" id="cryptoPayButton" data-payment-method="crypto" type="button"><span class="payment-method__name">Pay with crypto</span><span class="payment-method__state">Choose an asset</span></button>
+            <button class="payment-method" id="cardPayButton" data-payment-method="card" type="button"><span class="payment-method__name">Pay with card</span><span class="payment-method__state">Open Flutterwave</span></button>
+            <button class="payment-method" id="bankPayButton" data-payment-method="bank" type="button"><span class="payment-method__name">Bank transfer</span><span class="payment-method__state">View accounts</span></button>
+          </div>
+          <p class="payment-pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg><span>Review the network, amount, and account details carefully before sending a payment.</span></p>
+        </section>
+      </div>
+      <p class="payment-footnote">Questions about your invitation? <a href="mailto:partnerships@praisebanksstudios.com">Contact the Praisebanks Studios team</a>.</p>
+    </div>
+  </main>
+  <dialog class="payment-modal terms-modal" id="termsAcceptanceModal" aria-labelledby="termsModalTitle">
+    <div class="payment-modal__panel terms-modal__panel">
+      <div class="payment-modal__head">
+        <div><div class="acceptance-card__eyebrow">Required before payment</div><h2 id="termsModalTitle">Forex 2027 programme terms</h2></div>
+        <button class="payment-modal__close" id="termsCloseButton" type="button" aria-label="Close terms">&times;</button>
+      </div>
+      <p class="payment-modal__intro">Review this pre-payment summary before continuing. The full terms for your individual partnership must be set out in your written agreement.</p>
+      <section class="terms-scroll" id="termsScroll" tabindex="0" aria-label="Scrollable Forex 2027 terms and risk disclosure">
+        <h3>1. Invitation and approval</h3>
+        <p>Forex 2027 is a private capital partnership offered by invitation and subject to review. Paying the entry deposit is the final step of approval and hence you can start the trading Partnership.</p>
+
+        <h3>2. Entry deposit and refund</h3>
+        <p>The entry deposit is <strong>$2,000 USD</strong>. Praisebanks Studios has stated that the deposit will be refunded in full at the end of the partnership. Keep your approval message and written partnership agreement, which should set out the refund timing and any process that applies to your specific partnership.</p>
+
+        <h3>3. Trading risk</h3>
+        <p>Foreign exchange trading involves substantial risk. Market movements, leverage, liquidity, execution, technology, and counterparty issues can cause losses. You may lose some or all capital allocated to a trading strategy. No profit, return, or preservation of capital is guaranteed.</p>
+        <p>Proceed only if you understand the risks and can financially withstand the loss of the capital you choose to allocate. Do not rely on projected or past results as a promise of future performance.</p>
+
+        <h3>4. Written partnership agreement</h3>
+        <p>Before allocating trading capital, read and sign the separate written agreement for your partnership. It should state your plan, capital amount, responsibilities, decision-making authority, treatment of gains and losses, withdrawal or exit process, and the deposit refund terms. This pre-payment summary does not replace that agreement.</p>
+
+        <h3>5. Payments and verification</h3>
+        <p>Use only the payment instructions shown on this page. Crypto transfers are generally irreversible; check the token and network carefully before sending. A receipt or transaction hash is a payment report, not confirmation that funds have cleared. The team will verify the payment and email you with the result.</p>
+
+        <h3>6. Programme access</h3>
+        <p>Plans and community access are provided after payment is verified and participant access is set up. Submitting a receipt does not immediately unlock a dashboard or community account. The team will email the next steps after verification.</p>
+
+        <h3>7. Your decision</h3>
+        <p>By accepting, you confirm that you have reviewed this summary, understand that trading can result in loss, and want to continue to the payment method you selected. If you do not agree, close this window and do not proceed with payment.</p>
+      </section>
+      <p class="terms-read-status" id="termsReadStatus" aria-live="polite">Scroll to the end and review the terms. The acceptance option unlocks after 10 seconds.</p>
+      <label class="terms-consent"><input id="termsConsent" type="checkbox" disabled><span>I have read and accept the Forex 2027 programme terms and risk disclosure.</span></label>
+      <div class="terms-actions">
+        <button class="terms-cancel" id="termsCancelButton" type="button">Cancel</button>
+        <button class="payment-submit" id="termsAcceptButton" type="button" disabled>Review terms (10s)</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="payment-modal" id="cryptoPaymentModal" aria-labelledby="cryptoModalTitle">
+    <div class="payment-modal__panel">
+      <div class="payment-modal__head">
+        <div><div class="acceptance-card__eyebrow">Manual crypto payment</div><h2 id="cryptoModalTitle">Choose your crypto</h2></div>
+        <button class="payment-modal__close" type="button" data-close-payment-modal aria-label="Close payment window">&times;</button>
+      </div>
+      <p class="payment-modal__intro">Choose the exact asset and network you will send. Only send to the address shown for that network; transfers sent on a different network may not be recoverable.</p>
+      <div class="crypto-options" role="group" aria-label="Choose a cryptocurrency and network">
+        <button class="crypto-choice" type="button" data-crypto="usdt-erc20" aria-pressed="false"><span class="crypto-choice__asset"><span class="crypto-icons"><span class="crypto-icon crypto-icon--usdt" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="currentColor"/><path d="M8.1 9h15.8v3.1h-6.1v2.2c4.8.2 8.1 1.1 8.1 2.3s-3.3 2.1-8.1 2.3v5.7h-3.6v-5.7c-4.8-.2-8.1-1.1-8.1-2.3s3.3-2.1 8.1-2.3v-2.2H8.1V9Zm6.1 5.4c-4 .2-6.4.8-6.4 1.4s2.4 1.2 6.4 1.4v-2.8Zm3.6 2.8c4-.2 6.4-.8 6.4-1.4s-2.4-1.2-6.4-1.4v2.8Z" fill="#fff"/></svg></span><span class="crypto-chain-icon crypto-chain-icon--eth" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m10 2 5 8-5 3-5-3 5-8Z" fill="currentColor"/><path d="m10 14 5-3-5 7-5-7 5 3Z" fill="currentColor" opacity=".65"/></svg></span></span><span class="crypto-choice__ticker">USDT</span></span><span class="crypto-choice__network">ERC-20 · Ethereum</span></button>
+        <button class="crypto-choice" type="button" data-crypto="btc" aria-pressed="false"><span class="crypto-choice__asset"><span class="crypto-icons"><span class="crypto-icon crypto-icon--btc" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="currentColor"/><text x="16" y="22" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#fff">₿</text></svg></span></span><span class="crypto-choice__ticker">BTC</span></span><span class="crypto-choice__network">Bitcoin network</span></button>
+        <button class="crypto-choice" type="button" data-crypto="usdt-trc20" aria-pressed="false"><span class="crypto-choice__asset"><span class="crypto-icons"><span class="crypto-icon crypto-icon--usdt" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="currentColor"/><path d="M8.1 9h15.8v3.1h-6.1v2.2c4.8.2 8.1 1.1 8.1 2.3s-3.3 2.1-8.1 2.3v5.7h-3.6v-5.7c-4.8-.2-8.1-1.1-8.1-2.3s3.3-2.1 8.1-2.3v-2.2H8.1V9Zm6.1 5.4c-4 .2-6.4.8-6.4 1.4s2.4 1.2 6.4 1.4v-2.8Zm3.6 2.8c4-.2 6.4-.8 6.4-1.4s-2.4-1.2-6.4-1.4v2.8Z" fill="#fff"/></svg></span><span class="crypto-chain-icon crypto-chain-icon--trx" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m3 3 14 3-7 11L3 3Zm3.1 2.8 4.1 8.1 4.9-7.3-9-0.8Z" fill="#fff"/></svg></span></span><span class="crypto-choice__ticker">USDT TRC-20</span></span><span class="crypto-choice__network">TRON network</span></button>
+        <button class="crypto-choice" type="button" data-crypto="eth" aria-pressed="false"><span class="crypto-choice__asset"><span class="crypto-icons"><span class="crypto-icon crypto-icon--eth" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m16 3 9 14-9 5-9-5L16 3Z" fill="currentColor"/><path d="m16 24 9-5-9 10-9-10 9 5Z" fill="currentColor" opacity=".65"/></svg></span></span><span class="crypto-choice__ticker">ETH</span></span><span class="crypto-choice__network">Ethereum network</span></button>
+        <button class="crypto-choice" type="button" data-crypto="usdt-bep20" aria-pressed="false"><span class="crypto-choice__asset"><span class="crypto-icons"><span class="crypto-icon crypto-icon--usdt" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="currentColor"/><path d="M8.1 9h15.8v3.1h-6.1v2.2c4.8.2 8.1 1.1 8.1 2.3s-3.3 2.1-8.1 2.3v5.7h-3.6v-5.7c-4.8-.2-8.1-1.1-8.1-2.3s3.3-2.1 8.1-2.3v-2.2H8.1V9Zm6.1 5.4c-4 .2-6.4.8-6.4 1.4s2.4 1.2 6.4 1.4v-2.8Zm3.6 2.8c4-.2 6.4-.8 6.4-1.4s-2.4-1.2-6.4-1.4v2.8Z" fill="#fff"/></svg></span><span class="crypto-chain-icon crypto-chain-icon--bsc" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m10 1 3 3-3 3-3-3 3-3Zm5 5 3 3-3 3-3-3 3-3Zm-10 0 3 3-3 3-3-3 3-3Zm5 5 3 3-3 3-3-3 3-3Zm0-5 3 3-3 3-3-3 3-3Z" fill="#fff"/></svg></span></span><span class="crypto-choice__ticker">USDT BSC</span></span><span class="crypto-choice__network">BEP-20 · BNB Smart Chain</span></button>
+      </div>
+      <section class="crypto-details" id="cryptoDetails" hidden aria-live="polite">
+        <h3 class="crypto-details__title" id="cryptoSelectedTitle">Payment address</h3>
+        <p class="payment-modal__hint">The entry amount is $2,000 USD. Use the crypto amount stated in your approval email, especially for BTC and ETH, and confirm it with the team before sending.</p>
+        <div class="crypto-address"><code id="cryptoAddress">Wallet address not configured</code><button class="crypto-address__copy" id="copyCryptoAddress" type="button" disabled>Copy address</button></div>
+        <p class="crypto-pending" id="cryptoAddressStatus">This address will be available after the wallet details are added and checked.</p>
+      <form class="crypto-receipt-form" id="cryptoReceiptForm" action="https://formsubmit.co/connelllabs@pm.me" method="POST" enctype="multipart/form-data">
+          <label class="payment-field">Email used for your partnership invitation<input type="email" name="email" autocomplete="email" required></label>
+          <label class="payment-field">Transaction ID or hash (optional)<input type="text" name="transaction_id" autocomplete="off" placeholder="Paste the transaction hash if available"></label>
+          <div class="payment-field"><span>Upload your transaction receipt</span><label class="receipt-upload" id="receiptDropZone" for="cryptoReceiptFile"><input class="receipt-upload__input" id="cryptoReceiptFile" type="file" name="attachment" accept="image/*,.pdf,application/pdf" required><span class="receipt-upload__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4"/></svg></span><span class="receipt-upload__text"><strong id="receiptFileTitle">Drop a receipt here or browse</strong><span id="receiptFileName">PNG, JPG or PDF · up to 10 MB</span></span></label></div>
+          <input type="hidden" name="payment_method" value="Crypto">
+          <input type="hidden" name="crypto_asset" id="cryptoAssetField" value="">
+          <input type="hidden" name="wallet_address" id="cryptoWalletField" value="">
+          <input type="hidden" name="entry_amount_usd" value="2000">
+          <input type="hidden" name="terms_version" value="Forex 2027 pre-payment terms v1.0">
+          <input type="hidden" name="terms_accepted_at" id="cryptoTermsAcceptedAt" value="">
+          <input type="hidden" name="_subject" value="Forex 2027 crypto payment receipt">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" id="receiptNextUrl" value="">
+          <input type="hidden" name="_url" id="receiptPageUrl" value="">
+          <button class="payment-submit" id="cryptoReceiptSubmit" type="submit" disabled>I have sent the payment</button>
+          <p class="payment-form-status" id="cryptoReceiptStatus" aria-live="polite">Choose the matching asset and network, attach your receipt, then submit it for review.</p>
+        </form>
+      </section>
+      <p class="payment-modal__hint">After your transaction details reach our team, confirmation usually takes 5–30 minutes. We’ll email you once it’s confirmed.</p>
+    </div>
+  </dialog>
+  <dialog class="payment-modal" id="bankTransferModal" aria-labelledby="bankModalTitle">
+    <div class="payment-modal__panel">
+      <div class="payment-modal__head">
+        <div><div class="acceptance-card__eyebrow">Bank transfer</div><h2 id="bankModalTitle">Transfer details</h2></div>
+        <button class="payment-modal__close" type="button" data-close-payment-modal aria-label="Close payment window">&times;</button>
+      </div>
+      <p class="payment-modal__intro">The entry fee is $2,000 USD. Use the estimate below to see its naira equivalent, then transfer that amount to either account and include your invitation email in the narration.</p>
+      <section class="fx-converter" aria-label="USD to Nigerian naira reference conversion">
+        <div class="fx-converter__top"><span class="fx-converter__label">USD to NGN reference</span><button class="fx-converter__refresh" id="refreshFxRate" type="button">Refresh rate</button></div>
+        <div class="fx-converter__amount" id="ngnAmount" aria-live="polite">Loading rate…</div>
+        <p class="fx-converter__equation" id="fxEquation">$2,000 USD at the latest published reference rate</p>
+        <p class="fx-converter__status" id="fxRateStatus" role="status">Fetching the latest available rate.</p>
+        <p class="fx-converter__disclaimer">Reference estimate only. This source refreshes daily; your bank or transfer provider may use a different rate. Confirm the final naira amount before sending.</p>
+        <a class="fx-converter__source" href="https://www.exchangerate-api.com/" target="_blank" rel="noopener noreferrer">Rate source: ExchangeRate-API</a>
+      </section>
+      <div class="bank-details">
+        <article class="bank-option"><h3 class="bank-option__title">Account 1</h3><div class="bank-option__row"><span>Bank</span><strong>Flutterwave MFB</strong></div><div class="bank-option__row"><span>Account name</span><strong>PBS (Forex 2027)</strong></div><div class="bank-option__row"><span>Account number</span><strong>9424604539</strong></div><button class="bank-copy" type="button" data-copy-account="9424604539">Copy account number</button></article>
+        <article class="bank-option"><h3 class="bank-option__title">Account 2</h3><div class="bank-option__row"><span>Bank</span><strong>Nombank</strong></div><div class="bank-option__row"><span>Account name</span><strong>Chidiebube Praise</strong></div><div class="bank-option__row"><span>Account number</span><strong>9064721908</strong></div><button class="bank-copy" type="button" data-copy-account="9064721908">Copy account number</button></article>
+      </div>
+      <form class="crypto-receipt-form" id="bankReceiptForm" action="https://formsubmit.co/connelllabs@pm.me" method="POST" enctype="multipart/form-data">
+        <h3 class="crypto-details__title">Send your transfer receipt</h3>
+        <label class="payment-field">Email used for your partnership invitation<input type="email" name="email" autocomplete="email" required></label>
+        <label class="payment-field">Account you paid<select name="account_paid" required><option value="" selected disabled>Select the receiving account</option><option value="Flutterwave MFB · 9424604539">Flutterwave MFB · 9424604539</option><option value="Nombank · 9064721908">Nombank · 9064721908</option></select></label>
+        <label class="payment-field">Transfer reference (optional)<input type="text" name="transaction_reference" autocomplete="off" placeholder="Enter the bank transfer reference"></label>
+        <div class="payment-field"><span>Upload your transfer receipt</span><label class="receipt-upload" id="bankReceiptDropZone" for="bankReceiptFile"><input class="receipt-upload__input" id="bankReceiptFile" type="file" name="attachment" accept="image/*,.pdf,application/pdf" required><span class="receipt-upload__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4"/></svg></span><span class="receipt-upload__text"><strong id="bankReceiptFileTitle">Drop a receipt here or browse</strong><span id="bankReceiptFileName">PNG, JPG or PDF · up to 10 MB</span></span></label></div>
+        <input type="hidden" name="payment_method" value="Bank transfer">
+        <input type="hidden" name="entry_amount_usd" value="2000">
+        <input type="hidden" name="amount_ngn_reference" id="bankReceiptAmountNgn" value="">
+        <input type="hidden" name="terms_version" value="Forex 2027 pre-payment terms v1.0">
+        <input type="hidden" name="terms_accepted_at" id="bankTermsAcceptedAt" value="">
+        <input type="hidden" name="_subject" value="Forex 2027 bank transfer receipt">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" id="bankReceiptNextUrl" value="">
+        <input type="hidden" name="_url" class="receiptPageUrl" value="">
+        <button class="payment-submit" id="bankReceiptSubmit" type="submit" disabled>I have sent the transfer</button>
+        <p class="payment-modal__hint">Confirmation usually takes 5–30 minutes after we receive your receipt. We’ll email you once the transfer is confirmed.</p>
+      </form>
+    </div>
+  </dialog>
+  <script src="main.js"></script>
+  <script>
+    (function () {
+      var paymentConfig = {
+        entryAmountUsd: 2000,
+        flutterwaveUrl: 'https://flutterwave.com/pay/pc4awomkz9ac',
+        cryptoAddresses: {
+          'usdt-erc20': '0xf4e2ede122edeabaca0347ae84a65283364a4274',
+          'btc': '1AUQVqsVvbfLqcWcy8BNVZM2qdTwkC1EiF',
+          'usdt-trc20': 'TXMGT3DmAw1Eaxfpmb8ReULQmBag1q4zhU',
+          'eth': '0xf4e2ede122edeabaca0347ae84a65283364a4274',
+          'usdt-bep20': '0xf4e2ede122edeabaca0347ae84a65283364a4274'
+        }
+      };
+      var cryptoModal = document.getElementById('cryptoPaymentModal');
+      var bankModal = document.getElementById('bankTransferModal');
+      var termsModal = document.getElementById('termsAcceptanceModal');
+      var cryptoButton = document.getElementById('cryptoPayButton');
+      var cardButton = document.getElementById('cardPayButton');
+      var bankButton = document.getElementById('bankPayButton');
+      var termsScroll = document.getElementById('termsScroll');
+      var termsConsent = document.getElementById('termsConsent');
+      var termsAcceptButton = document.getElementById('termsAcceptButton');
+      var termsReadStatus = document.getElementById('termsReadStatus');
+      var selectedCrypto = null;
+      var currentNgnRate = null;
+      var pendingPaymentMethod = null;
+      var termsAccepted = false;
+      var termsRemainingSeconds = 10;
+      var termsReachedBottom = false;
+      var termsTimerElapsed = false;
+      var termsTimer = null;
+      var termsVersion = 'Forex 2027 pre-payment terms v1.0';
+      var assets = {
+        'usdt-erc20': { title: 'USDT · ERC-20 on Ethereum' },
+        'btc': { title: 'BTC · Bitcoin network' },
+        'usdt-trc20': { title: 'USDT · TRC-20 on TRON' },
+        'eth': { title: 'ETH · Ethereum network' },
+        'usdt-bep20': { title: 'USDT · BEP-20 on BNB Smart Chain' }
+      };
+
+      function openSelectedPayment(method) {
+        if (method === 'crypto') cryptoModal.showModal();
+        if (method === 'card') window.location.assign(paymentConfig.flutterwaveUrl);
+        if (method === 'bank') {
+          bankModal.showModal();
+          if (currentNgnRate === null) loadNgnRate();
+        }
+      }
+
+      function updateTermsGate() {
+        if (!termsTimerElapsed) {
+          termsConsent.disabled = true;
+          termsAcceptButton.disabled = true;
+          termsAcceptButton.textContent = 'Read terms (' + termsRemainingSeconds + 's)';
+          termsReadStatus.textContent = 'Review the terms while the ' + termsRemainingSeconds + '-second reading period finishes.';
+          return;
+        }
+        if (!termsReachedBottom) {
+          termsConsent.disabled = true;
+          termsAcceptButton.disabled = true;
+          termsAcceptButton.textContent = 'Scroll to the end';
+          termsReadStatus.textContent = 'Scroll to the end of the terms to unlock acceptance.';
+          return;
+        }
+        termsConsent.disabled = false;
+        termsAcceptButton.disabled = !termsConsent.checked;
+        termsAcceptButton.textContent = 'I accept and continue';
+        termsReadStatus.textContent = termsConsent.checked
+          ? 'Your selected payment method will open after you continue.'
+          : 'The review period is complete. Tick the box to continue.';
+      }
+
+      function openTermsGate(method) {
+        pendingPaymentMethod = method;
+        if (termsAccepted) {
+          openSelectedPayment(method);
+          return;
+        }
+        window.clearInterval(termsTimer);
+        termsRemainingSeconds = 10;
+        termsReachedBottom = false;
+        termsTimerElapsed = false;
+        termsConsent.checked = false;
+        termsConsent.disabled = true;
+        termsAcceptButton.disabled = true;
+        termsScroll.scrollTop = 0;
+        termsModal.showModal();
+        termsReachedBottom = termsScroll.scrollHeight <= termsScroll.clientHeight + 4;
+        updateTermsGate();
+        termsTimer = window.setInterval(function () {
+          termsRemainingSeconds -= 1;
+          if (termsRemainingSeconds <= 0) {
+            termsRemainingSeconds = 0;
+            termsTimerElapsed = true;
+            window.clearInterval(termsTimer);
+          }
+          updateTermsGate();
+        }, 1000);
+      }
+
+      cryptoButton.addEventListener('click', function () { openTermsGate('crypto'); });
+      cardButton.addEventListener('click', function () { openTermsGate('card'); });
+      bankButton.addEventListener('click', function () { openTermsGate('bank'); });
+      termsScroll.addEventListener('scroll', function () {
+        if (termsScroll.scrollTop + termsScroll.clientHeight >= termsScroll.scrollHeight - 6) {
+          termsReachedBottom = true;
+          updateTermsGate();
+        }
+      });
+      termsConsent.addEventListener('change', updateTermsGate);
+      termsAcceptButton.addEventListener('click', function () {
+        if (!termsTimerElapsed || !termsReachedBottom || !termsConsent.checked || !pendingPaymentMethod) return;
+        termsAccepted = true;
+        var acceptedAt = new Date().toISOString();
+        document.getElementById('cryptoTermsAcceptedAt').value = acceptedAt;
+        document.getElementById('bankTermsAcceptedAt').value = acceptedAt;
+        document.querySelectorAll('[name="terms_version"]').forEach(function (field) { field.value = termsVersion; });
+        var method = pendingPaymentMethod;
+        pendingPaymentMethod = null;
+        termsModal.close();
+        openSelectedPayment(method);
+      });
+      document.getElementById('termsCloseButton').addEventListener('click', function () { termsModal.close(); });
+      document.getElementById('termsCancelButton').addEventListener('click', function () { termsModal.close(); });
+      termsModal.addEventListener('close', function () {
+        window.clearInterval(termsTimer);
+        if (!termsAccepted) pendingPaymentMethod = null;
+      });
+      document.querySelectorAll('[data-close-payment-modal]').forEach(function (button) {
+        button.addEventListener('click', function () { button.closest('dialog').close(); });
+      });
+      [cryptoModal, bankModal].forEach(function (modal) {
+        modal.addEventListener('click', function (event) {
+          if (event.target === modal) modal.close();
+        });
+      });
+
+      document.querySelectorAll('[data-crypto]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          selectedCrypto = button.getAttribute('data-crypto');
+          document.querySelectorAll('[data-crypto]').forEach(function (option) {
+            option.setAttribute('aria-pressed', option === button ? 'true' : 'false');
+          });
+          var address = paymentConfig.cryptoAddresses[selectedCrypto] || '';
+          document.getElementById('cryptoDetails').hidden = false;
+          document.getElementById('cryptoSelectedTitle').textContent = assets[selectedCrypto].title;
+          document.getElementById('cryptoAddress').textContent = address || 'Wallet address not configured';
+          document.getElementById('copyCryptoAddress').disabled = !address;
+          document.getElementById('cryptoAddressStatus').textContent = address
+            ? 'Check the asset and network carefully before sending.'
+            : 'This address will be available after the wallet details are added and checked.';
+          document.getElementById('cryptoReceiptSubmit').disabled = !address;
+          document.getElementById('cryptoAssetField').value = assets[selectedCrypto].title;
+          document.getElementById('cryptoWalletField').value = address;
+        });
+      });
+
+      document.getElementById('copyCryptoAddress').addEventListener('click', function () {
+        if (!selectedCrypto || !paymentConfig.cryptoAddresses[selectedCrypto]) return;
+        copyText(paymentConfig.cryptoAddresses[selectedCrypto], document.getElementById('copyCryptoAddress'), 'Copy address');
+      });
+
+      document.querySelectorAll('[data-copy-account]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          copyText(button.getAttribute('data-copy-account'), button, 'Copy account number');
+        });
+      });
+
+      function copyText(value, button, originalLabel) {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+        navigator.clipboard.writeText(value).then(function () {
+          button.textContent = 'Copied';
+          setTimeout(function () { button.textContent = originalLabel; }, 1400);
+        }).catch(function () { button.textContent = 'Copy manually'; });
+      }
+
+      function bindReceiptPicker(inputId, zoneId, titleId, nameId, formId, buttonId) {
+        var input = document.getElementById(inputId);
+        var zone = document.getElementById(zoneId);
+        var title = document.getElementById(titleId);
+        var name = document.getElementById(nameId);
+        var form = document.getElementById(formId);
+        var submit = buttonId ? document.getElementById(buttonId) : form.querySelector('button[type="submit"]');
+        var maxBytes = 10 * 1024 * 1024;
+        function updateFile(file) {
+          if (!file) {
+            title.textContent = 'Drop a receipt here or browse';
+            name.textContent = 'PNG, JPG or PDF · up to 10 MB';
+            submit.disabled = formId === 'cryptoReceiptForm'
+              ? !(selectedCrypto && paymentConfig.cryptoAddresses[selectedCrypto])
+              : currentNgnRate === null;
+            return;
+          }
+          if (file.size > maxBytes || !(file.type.indexOf('image/') === 0 || file.type === 'application/pdf')) {
+            input.value = '';
+            title.textContent = file.size > maxBytes ? 'That file is too large' : 'Unsupported receipt format';
+            name.textContent = file.size > maxBytes ? 'Please choose a receipt under 10 MB.' : 'Please choose an image or PDF.';
+            submit.disabled = true;
+            return;
+          }
+          title.textContent = file.name;
+          name.textContent = (file.size / 1024 / 1024).toFixed(2) + ' MB · Ready to submit';
+          submit.disabled = formId === 'cryptoReceiptForm'
+            ? !(selectedCrypto && paymentConfig.cryptoAddresses[selectedCrypto])
+            : currentNgnRate === null;
+        }
+        input.addEventListener('change', function () { updateFile(input.files && input.files[0]); });
+        ['dragenter', 'dragover'].forEach(function (eventName) {
+          zone.addEventListener(eventName, function (event) { event.preventDefault(); zone.classList.add('drag-over'); });
+        });
+        ['dragleave', 'drop'].forEach(function (eventName) {
+          zone.addEventListener(eventName, function (event) { event.preventDefault(); zone.classList.remove('drag-over'); });
+        });
+        zone.addEventListener('drop', function (event) {
+          var files = event.dataTransfer && event.dataTransfer.files;
+          if (!files || !files.length) return;
+          var transfer = new DataTransfer();
+          transfer.items.add(files[0]);
+          input.files = transfer.files;
+          updateFile(files[0]);
+        });
+        form.addEventListener('submit', function (event) {
+          var file = input.files && input.files[0];
+          if (!file || file.size > maxBytes) {
+            event.preventDefault();
+            title.textContent = file ? 'That file is too large' : 'Choose a receipt to continue';
+            name.textContent = 'PNG, JPG or PDF · up to 10 MB';
+            return;
+          }
+          if (formId === 'cryptoReceiptForm' && (!selectedCrypto || !paymentConfig.cryptoAddresses[selectedCrypto])) {
+            event.preventDefault();
+            document.getElementById('cryptoReceiptStatus').textContent = 'Choose a configured asset and network before submitting your receipt.';
+            return;
+          }
+          submit.disabled = true;
+          submit.textContent = 'Submitting receipt…';
+        });
+      }
+
+      bindReceiptPicker('cryptoReceiptFile', 'receiptDropZone', 'receiptFileTitle', 'receiptFileName', 'cryptoReceiptForm', 'cryptoReceiptSubmit');
+      bindReceiptPicker('bankReceiptFile', 'bankReceiptDropZone', 'bankReceiptFileTitle', 'bankReceiptFileName', 'bankReceiptForm');
+
+      function setFormReturnUrls() {
+        var currentUrl = new URL(window.location.href);
+        var cryptoReturn = new URL(currentUrl.href);
+        cryptoReturn.searchParams.set('payment-submitted', 'crypto');
+        cryptoReturn.hash = '';
+        var bankReturn = new URL(currentUrl.href);
+        bankReturn.searchParams.set('payment-submitted', 'bank');
+        bankReturn.hash = '';
+        document.getElementById('receiptNextUrl').value = cryptoReturn.toString();
+        document.getElementById('bankReceiptNextUrl').value = bankReturn.toString();
+        document.querySelectorAll('.receiptPageUrl').forEach(function (field) { field.value = currentUrl.toString(); });
+        document.getElementById('receiptPageUrl').value = currentUrl.toString();
+      }
+      setFormReturnUrls();
+
+      function loadNgnRate() {
+        var amount = document.getElementById('ngnAmount');
+        var equation = document.getElementById('fxEquation');
+        var status = document.getElementById('fxRateStatus');
+        var refreshButton = document.getElementById('refreshFxRate');
+        var bankSubmit = document.getElementById('bankReceiptSubmit');
+        refreshButton.disabled = true;
+        refreshButton.textContent = 'Updating…';
+        status.textContent = 'Fetching the latest available reference rate…';
+        fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' })
+          .then(function (response) {
+            if (!response.ok) throw new Error('Rate service unavailable');
+            return response.json();
+          })
+          .then(function (data) {
+            var rate = data && data.rates && Number(data.rates.NGN);
+            if (data.result !== 'success' || !Number.isFinite(rate) || rate <= 0) throw new Error('NGN rate unavailable');
+            currentNgnRate = rate;
+            var amountNgn = paymentConfig.entryAmountUsd * rate;
+            var ngnText = new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN', maximumFractionDigits: 0 }).format(amountNgn);
+            var rateText = new Intl.NumberFormat('en-NG', { maximumFractionDigits: 2 }).format(rate);
+            amount.textContent = ngnText;
+            equation.textContent = '$' + paymentConfig.entryAmountUsd.toLocaleString('en-US') + ' × ₦' + rateText + ' per USD';
+            document.getElementById('bankReceiptAmountNgn').value = amountNgn.toFixed(2);
+            var updatedAt = data.time_last_update_utc ? new Date(data.time_last_update_utc) : null;
+            var timestamp = updatedAt && !Number.isNaN(updatedAt.getTime())
+              ? ' Rate updated ' + updatedAt.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' }) + ' UTC.'
+              : '';
+            status.textContent = 'Reference rate: ₦' + rateText + ' per USD.' + timestamp;
+            bankSubmit.disabled = false;
+          })
+          .catch(function () {
+            currentNgnRate = null;
+            amount.textContent = 'Rate unavailable';
+            equation.textContent = 'Confirm the naira amount with the team before transferring.';
+            status.textContent = 'The online rate could not be loaded. Refresh or contact the team for the current amount.';
+            document.getElementById('bankReceiptAmountNgn').value = '';
+            bankSubmit.disabled = true;
+          })
+          .finally(function () {
+            refreshButton.disabled = false;
+            refreshButton.textContent = 'Refresh rate';
+          });
+      }
+      document.getElementById('refreshFxRate').addEventListener('click', loadNgnRate);
+      loadNgnRate();
+
+      var submittedPayment = new URLSearchParams(window.location.search).get('payment-submitted');
+      if (submittedPayment === 'crypto' || submittedPayment === 'bank') {
+        var notice = document.getElementById('paymentSubmissionBanner');
+        notice.textContent = 'Your ' + (submittedPayment === 'crypto' ? 'crypto' : 'bank transfer') + ' receipt was sent for review. This is not payment confirmation. Review usually takes 5–30 minutes after the payment is visible; once confirmed, the team will email your next steps for participant access.';
+        notice.hidden = false;
+        var cleanUrl = new URL(window.location.href);
+        cleanUrl.searchParams.delete('payment-submitted');
+        window.history.replaceState({}, '', cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+      }
+    })();
+  </script>
+</body>
+</html>
