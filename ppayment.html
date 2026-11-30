@@ -135,8 +135,31 @@
     .receipt-upload__text{display:grid;gap:4px;min-width:0}
     .receipt-upload__text strong{color:var(--text);font-size:.78rem}
     .receipt-upload__text span{color:var(--text-muted);font-size:.67rem;line-height:1.45;overflow-wrap:anywhere}
-    .payment-submission-banner{margin:0 0 25px;padding:15px 17px;border:1px solid var(--border-bright);border-radius:13px;background:rgba(var(--glow-rgb),.08);color:var(--text);font-size:.82rem;line-height:1.6}
-    .payment-submission-banner[hidden]{display:none}
+    .receipt-success-modal{width:min(520px,calc(100vw - 28px));max-width:none;max-height:min(90svh,720px);padding:0;border:1px solid var(--border-bright);border-radius:26px;background:var(--panel);color:var(--text);box-shadow:0 28px 100px rgba(0,0,0,.55),0 0 70px rgba(var(--glow-rgb),.2);overflow:auto}
+    .receipt-success-modal::backdrop{background:rgba(5,4,12,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+    .receipt-success-modal[open]{animation:receiptModalIn .48s cubic-bezier(.2,.8,.2,1) both}
+    .receipt-success-card{position:relative;isolation:isolate;padding:clamp(28px,6vw,46px);text-align:center;overflow:hidden}
+    .receipt-success-card::before{position:absolute;z-index:-1;content:"";width:300px;height:300px;left:50%;top:-180px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(var(--glow-rgb),.2),transparent 70%);animation:receiptGlow 3s ease-in-out infinite}
+    .receipt-success-icon{width:100px;height:100px;display:grid;place-items:center;margin:0 auto 24px;border:1px solid var(--border-bright);border-radius:50%;background:rgba(var(--glow-rgb),.09);box-shadow:0 0 42px rgba(var(--glow-rgb),.17);animation:receiptIconIn .55s .08s cubic-bezier(.2,.8,.2,1) both}
+    .receipt-success-icon svg{display:block;width:52px;height:52px;overflow:visible}
+    .receipt-success-ring{fill:none;stroke:var(--gold-bright);stroke-width:1.5;stroke-dasharray:190;stroke-dashoffset:190;animation:receiptRing 1s .18s ease forwards}
+    .receipt-success-check{fill:none;stroke:var(--gold-bright);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:38;stroke-dashoffset:38;animation:receiptCheck .45s .7s ease forwards}
+    .receipt-success-kicker{margin:0 0 9px;color:var(--gold-bright);font:500 .65rem/1.4 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+    .receipt-success-card h2{margin:0;color:var(--text);font:500 clamp(1.8rem,7vw,2.35rem)/1.15 'Fraunces',Georgia,serif;letter-spacing:-.025em}
+    .receipt-success-message{margin:16px auto 26px;max-width:390px;color:var(--text-muted);font-size:.86rem;line-height:1.75}
+    .receipt-success-actions{display:flex;justify-content:center;gap:11px;flex-wrap:wrap}
+    .receipt-success-actions button,.receipt-success-actions a{min-width:130px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border:1px solid var(--border-bright);border-radius:11px;font:600 .75rem/1.2 'Inter',sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s ease,filter .2s ease,background .2s ease}
+    .receipt-success-actions button{background:var(--gold-bright);color:#17120a}
+    .receipt-success-actions a{background:rgba(var(--glow-rgb),.07);color:var(--text)}
+    .receipt-success-actions button:hover,.receipt-success-actions a:hover{transform:translateY(-2px);filter:brightness(1.07)}
+    .receipt-success-actions button:focus-visible,.receipt-success-actions a:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
+    @keyframes receiptModalIn{from{opacity:0;transform:translateY(20px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes receiptIconIn{from{opacity:0;transform:scale(.65) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+    @keyframes receiptRing{to{stroke-dashoffset:0}}
+    @keyframes receiptCheck{to{stroke-dashoffset:0}}
+    @keyframes receiptGlow{0%,100%{opacity:.55;transform:translateX(-50%) scale(.92)}50%{opacity:1;transform:translateX(-50%) scale(1.08)}}
+    @media(max-width:520px){.receipt-success-actions{display:grid;grid-template-columns:1fr}.receipt-success-actions button,.receipt-success-actions a{width:100%}}
+    @media(prefers-reduced-motion:reduce){.receipt-success-modal[open],.receipt-success-card::before,.receipt-success-icon,.receipt-success-ring,.receipt-success-check{animation:none}.receipt-success-ring,.receipt-success-check{stroke-dashoffset:0}}
     .payment-pending{display:flex;align-items:flex-start;gap:9px;margin:16px 0 0;color:var(--text-muted);font-size:.72rem;line-height:1.6}
     .payment-pending svg{width:15px;height:15px;flex:0 0 15px;margin-top:1px;color:var(--gold-bright)}
     .payment-footnote{max-width:530px;margin:22px 0 0;color:var(--text-muted);font-size:.75rem;line-height:1.65}
@@ -182,7 +205,20 @@
 
   <main class="payment-shell">
     <div class="wrap payment-wrap">
-      <div class="payment-submission-banner" id="paymentSubmissionBanner" role="status" hidden></div>
+      <dialog class="receipt-success-modal" id="receiptSuccessModal" aria-labelledby="receiptSuccessTitle" aria-describedby="receiptSuccessMessage">
+        <div class="receipt-success-card">
+          <div class="receipt-success-icon" aria-hidden="true">
+            <svg viewBox="0 0 52 52" fill="none"><circle class="receipt-success-ring" cx="26" cy="26" r="24"/><path class="receipt-success-check" d="m15 27 7.2 7.2L37.5 19"/></svg>
+          </div>
+          <p class="receipt-success-kicker">Submission received</p>
+          <h2 id="receiptSuccessTitle">Receipt submitted</h2>
+          <p class="receipt-success-message" id="receiptSuccessMessage"></p>
+          <div class="receipt-success-actions">
+            <button type="button" id="receiptSuccessOk">OK</button>
+            <a href="index.html">Back to Home</a>
+          </div>
+        </div>
+      </dialog>
       <div class="payment-kicker">Forex 2027 · Final acceptance</div>
       <div class="payment-layout">
         <section class="payment-intro" aria-labelledby="paymentTitle">
@@ -305,7 +341,7 @@
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_next" id="receiptNextUrl" value="">
           <input type="hidden" name="_url" id="receiptPageUrl" value="">
-          <button class="payment-submit" id="cryptoReceiptSubmit" type="submit" disabled>I have sent the payment</button>
+          <button class="payment-submit" id="cryptoReceiptSubmit" type="submit" disabled>I have made the payment</button>
           <p class="payment-form-status" id="cryptoReceiptStatus" aria-live="polite">Choose the matching asset and network, attach your receipt, then submit it for review.</p>
         </form>
       </section>
@@ -586,6 +622,12 @@
             document.getElementById('cryptoReceiptStatus').textContent = 'Choose a configured asset and network before submitting your receipt.';
             return;
           }
+          try {
+            sessionStorage.setItem('pb-payment-receipt-pending', JSON.stringify({
+              method: formId === 'cryptoReceiptForm' ? 'crypto' : 'bank',
+              submittedAt: Date.now()
+            }));
+          } catch (error) {}
           submit.disabled = true;
           submit.textContent = 'Submitting receipt…';
         });
@@ -657,14 +699,23 @@
       loadNgnRate();
 
       var submittedPayment = new URLSearchParams(window.location.search).get('payment-submitted');
-      if (submittedPayment === 'crypto' || submittedPayment === 'bank') {
-        var notice = document.getElementById('paymentSubmissionBanner');
-        notice.textContent = 'Your ' + (submittedPayment === 'crypto' ? 'crypto' : 'bank transfer') + ' receipt was sent for review. This is not payment confirmation. Review usually takes 5–30 minutes after the payment is visible; once confirmed, the team will email your next steps for participant access.';
-        notice.hidden = false;
+      var receiptModal = document.getElementById('receiptSuccessModal');
+      var pendingReceipt = null;
+      try {
+        pendingReceipt = JSON.parse(sessionStorage.getItem('pb-payment-receipt-pending') || 'null');
+      } catch (error) {}
+      var isRecentFormSubmitReturn = pendingReceipt && Date.now() - Number(pendingReceipt.submittedAt) < 15 * 60 * 1000;
+      if ((submittedPayment === 'crypto' || submittedPayment === 'bank') && isRecentFormSubmitReturn && pendingReceipt.method === submittedPayment) {
+        sessionStorage.removeItem('pb-payment-receipt-pending');
+        document.getElementById('receiptSuccessMessage').textContent = 'Your ' + (submittedPayment === 'crypto' ? 'crypto' : 'bank transfer') + ' receipt was submitted for review. This confirms the receipt was sent, not that funds have cleared. Review can take 5–30 minutes after the payment is visible; we’ll email you once it is verified.';
+        receiptModal.showModal();
         var cleanUrl = new URL(window.location.href);
         cleanUrl.searchParams.delete('payment-submitted');
         window.history.replaceState({}, '', cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+      } else if (pendingReceipt && Date.now() - Number(pendingReceipt.submittedAt) >= 15 * 60 * 1000) {
+        sessionStorage.removeItem('pb-payment-receipt-pending');
       }
+      document.getElementById('receiptSuccessOk').addEventListener('click', function () { receiptModal.close(); });
     })();
   </script>
 </body>
