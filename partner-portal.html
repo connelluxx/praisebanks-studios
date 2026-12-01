@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en" data-palette="purple" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08070f">
+  <meta name="description" content="Secure access to the Praisebanks Studios Forex 2027 investor partnership portal.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Investor Portal — Praisebanks Studios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    :root{color-scheme:dark}
+    [data-mode="light"]{color-scheme:light}
+    body{min-height:100vh}
+    .portal-main{min-height:100vh;padding:118px 0 76px}
+    .portal-wrap{width:min(1120px,calc(100% - 40px));min-width:0;margin:0 auto}
+    .portal-intro,.portal-dashboard-head>div:first-child{min-width:0}
+    .portal-topline{display:flex;align-items:center;gap:10px;margin-bottom:18px;color:var(--gold-bright);font:500 .68rem/1.4 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+    .portal-topline::before{content:"";width:24px;height:1px;background:currentColor;box-shadow:0 0 12px rgba(var(--glow-rgb),.7)}
+    .portal-auth-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,.83fr);gap:clamp(42px,8vw,104px);align-items:center;min-height:min(700px,calc(100vh - 180px))}
+    .portal-intro h1{max-width:650px;margin:0;color:var(--text);font:400 clamp(3rem,6.6vw,5.6rem)/.99 'Fraunces',Georgia,serif;letter-spacing:-.055em}
+    .portal-intro h1 em{font-style:normal;color:var(--gold-bright)}
+    .portal-intro>p{max-width:510px;margin:24px 0 0;color:var(--text-muted);font-size:1rem;line-height:1.8}
+    .portal-art{display:block;width:min(100%,470px);height:auto;margin:38px auto 0;overflow:visible}
+    .portal-art .orbit{transform-origin:220px 143px;animation:portalOrbit 38s linear infinite}
+    .portal-art .signal{animation:portalSignal 2.8s ease-in-out infinite}
+    @keyframes portalOrbit{to{transform:rotate(360deg)}}
+    @keyframes portalSignal{0%,100%{opacity:.45;transform:scale(.86)}50%{opacity:1;transform:scale(1.12)}}
+    .portal-auth-card,.portal-card{min-width:0;border:1px solid var(--border-bright);border-radius:24px;background:var(--panel);backdrop-filter:var(--card-blur);-webkit-backdrop-filter:var(--card-blur);box-shadow:var(--card-shadow-elevated)}
+    .portal-auth-card{padding:clamp(24px,4vw,38px)}
+    .portal-auth-head{margin-bottom:24px}
+    .portal-auth-head .eyebrow,.panel-eyebrow{margin:0 0 8px;color:var(--text-muted);font:500 .61rem/1.4 'JetBrains Mono',monospace;letter-spacing:.13em;text-transform:uppercase}
+    .portal-auth-head h2{margin:0;color:var(--text);font:500 1.7rem/1.2 'Fraunces',Georgia,serif}
+    .portal-auth-head p:last-child{margin:9px 0 0;color:var(--text-muted);font-size:.8rem;line-height:1.65}
+    .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin-bottom:22px;border:1px solid var(--border);border-radius:13px;background:rgba(var(--glow-rgb),.035)}
+    .auth-tab{min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--text-muted);font:500 .73rem/1.3 'Inter',sans-serif;cursor:pointer}
+    .auth-tab[aria-selected="true"]{background:rgba(var(--glow-rgb),.13);color:var(--text);box-shadow:inset 0 0 0 1px var(--border-bright)}
+    .portal-form{display:grid;gap:15px}
+    .portal-field{display:grid;gap:7px;color:var(--text-muted);font-size:.73rem}
+    .portal-field input{box-sizing:border-box;width:100%;min-height:48px;padding:12px 13px;border:1px solid var(--border);border-radius:11px;background:rgba(var(--glow-rgb),.035);color:var(--text);font:400 .83rem/1.4 'Inter',sans-serif;transition:border-color .2s ease,box-shadow .2s ease}
+    .portal-field input::placeholder{color:var(--text-muted);opacity:.68}
+    .portal-field input:focus{outline:none;border-color:var(--gold-bright);box-shadow:0 0 0 3px rgba(var(--glow-rgb),.12)}
+    .password-wrap{position:relative}
+    .password-wrap input{padding-right:70px}
+    .password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--gold-bright);font:500 .65rem/1.2 'Inter',sans-serif;cursor:pointer}
+    .auth-form-meta{display:flex;justify-content:flex-end;margin-top:-5px}
+    .text-button{padding:3px 0;border:0;background:transparent;color:var(--gold-bright);font:500 .7rem/1.4 'Inter',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+    .portal-submit,.portal-secondary,.portal-signout,.plan-action,.interest-button{min-height:46px;padding:12px 16px;border:1px solid var(--border-bright);border-radius:11px;background:var(--gold-bright);color:#17120a;font:600 .76rem/1.2 'Inter',sans-serif;cursor:pointer;transition:filter .2s ease,transform .2s ease,border-color .2s ease}
+    .portal-submit:hover:not(:disabled),.portal-secondary:hover:not(:disabled),.plan-action:hover:not(:disabled),.interest-button:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px)}
+    .portal-submit:disabled,.portal-secondary:disabled,.interest-button:disabled{opacity:.6;cursor:not-allowed}
+    .portal-secondary,.portal-signout{background:transparent;color:var(--text)}
+    .portal-form-message{min-height:1.35em;margin:0;color:var(--text-muted);font-size:.72rem;line-height:1.5}
+    .portal-form-message[data-kind="error"]{color:#ff9a9a}
+    .portal-form-message[data-kind="success"]{color:#88ddad}
+    .portal-form-message[data-kind="warning"]{color:#f0c975}
+    .portal-setup-note{margin:18px 0 0;padding:13px 14px;border:1px solid var(--border);border-radius:12px;background:rgba(var(--glow-rgb),.05);color:var(--text-muted);font-size:.7rem;line-height:1.6}
+    .portal-setup-note strong{color:var(--text)}
+    .portal-footnote{max-width:610px;margin:20px 0 0;color:var(--text-muted);font-size:.72rem;line-height:1.7}
+    .portal-footnote a{color:var(--gold-bright);text-underline-offset:3px}
+    .portal-dashboard[hidden],.portal-auth[hidden],.portal-reset[hidden],.portal-pending[hidden],.portal-active[hidden]{display:none!important}
+    .portal-dashboard-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin:16px 0 30px}
+    .portal-dashboard-head h1{margin:0;color:var(--text);font:400 clamp(2.6rem,5vw,4.2rem)/1.05 'Fraunces',Georgia,serif;letter-spacing:-.045em;overflow-wrap:anywhere}
+    .portal-dashboard-head h1 span{color:var(--gold-bright)}
+    .portal-dashboard-head p{margin:12px 0 0;color:var(--text-muted);font-size:.82rem;line-height:1.6}
+    .portal-account-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .portal-status{display:flex;align-items:center;gap:8px;margin:0 0 24px;padding:14px 16px;border:1px solid rgba(116,220,165,.24);border-radius:13px;background:rgba(116,220,165,.06);color:var(--text);font-size:.78rem;line-height:1.5}
+    .portal-status::before{content:"";width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#7bd99e;box-shadow:0 0 12px rgba(123,217,158,.7)}
+    .portal-dashboard-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:18px;align-items:start}
+    .portal-card{padding:clamp(21px,3.2vw,30px)}
+    .portal-card h2{margin:0;color:var(--text);font:500 1.45rem/1.2 'Fraunces',Georgia,serif}
+    .portal-card-intro{margin:8px 0 20px;color:var(--text-muted);font-size:.76rem;line-height:1.65}
+    .empty-state{padding:16px;border:1px dashed var(--border-bright);border-radius:13px;color:var(--text-muted);font-size:.75rem;line-height:1.6}
+    .partnership-list{display:grid;gap:11px}
+    .current-partnership{padding:15px;border:1px solid var(--border);border-radius:13px;background:rgba(var(--glow-rgb),.035)}
+    .current-partnership__top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+    .current-partnership__top>div{min-width:0;overflow-wrap:anywhere}
+    .current-partnership h3{margin:0;color:var(--text);font:500 1rem/1.3 'Fraunces',Georgia,serif;overflow-wrap:anywhere}
+    .partnership-meta{margin:7px 0 0;color:var(--text-muted);font-size:.7rem;line-height:1.6}
+    .partnership-chip{flex-shrink:0;padding:6px 9px;border:1px solid var(--border-bright);border-radius:999px;color:var(--gold-bright);font:500 .55rem/1.2 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.05em}
+    .plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .plan-card{display:flex;flex-direction:column;gap:14px;min-width:0;padding:18px;border:1px solid var(--border);border-radius:15px;background:rgba(var(--glow-rgb),.035)}
+    .plan-card h3{margin:0;color:var(--text);font:500 1.15rem/1.25 'Fraunces',Georgia,serif;overflow-wrap:anywhere}
+    .plan-terms{display:grid;gap:5px;color:var(--gold-bright);font:500 .66rem/1.5 'JetBrains Mono',monospace}
+    .plan-card p{margin:0;color:var(--text-muted);font-size:.73rem;line-height:1.65}
+    .plan-card .plan-action{margin-top:auto;background:transparent;color:var(--text);font-size:.7rem}
+    .community-list{display:grid;gap:10px}
+    .community-link{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;border:1px solid var(--border);border-radius:12px;color:var(--text);font-size:.77rem;text-decoration:none;transition:border-color .2s ease,background .2s ease}
+    .community-link-copy{display:grid;gap:4px;min-width:0}
+    .community-link-name{color:var(--text);font-weight:600}
+    .community-link-description{color:var(--text-muted);font-size:.68rem;line-height:1.5}
+    .community-link-action{flex-shrink:0;color:var(--gold-bright);font-size:.68rem}
+    .community-link:hover{border-color:var(--gold-bright);background:rgba(var(--glow-rgb),.06)}
+    .portal-pending{max-width:760px;margin:44px auto 0;padding:clamp(26px,5vw,44px);text-align:center}
+    .pending-mark{width:58px;height:58px;display:grid;place-items:center;margin:0 auto 20px;border:1px solid var(--border-bright);border-radius:50%;color:var(--gold-bright);background:rgba(var(--glow-rgb),.08);font-size:1.35rem}
+    .portal-pending h1{margin:0;color:var(--text);font:500 clamp(2rem,5vw,3rem)/1.15 'Fraunces',Georgia,serif}
+    .portal-pending>p{max-width:520px;margin:14px auto 24px;color:var(--text-muted);font-size:.84rem;line-height:1.75}
+    .portal-pending .pending-email{color:var(--text);font-weight:600}
+    .portal-dialog{position:fixed;top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);box-sizing:border-box;width:min(540px,calc(100vw - 28px));max-width:calc(100vw - 28px);max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);margin:0;padding:0;border:1px solid var(--border-bright);border-radius:22px;background:var(--panel-elevated);color:var(--text);box-shadow:var(--card-shadow-elevated);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+    .portal-dialog::backdrop{background:rgba(5,4,12,.78);backdrop-filter:blur(8px)}
+    .portal-dialog-inner{box-sizing:border-box;width:100%;min-width:0;padding:clamp(22px,4vw,34px);overflow-wrap:anywhere}
+    .portal-dialog h2{margin:0;color:var(--text);font:500 1.65rem/1.2 'Fraunces',Georgia,serif}
+    .portal-dialog-terms{margin:8px 0 16px;color:var(--gold-bright);font:500 .67rem/1.6 'JetBrains Mono',monospace}
+    .portal-dialog-copy{color:var(--text-muted);font-size:.8rem;line-height:1.75;overflow-wrap:anywhere}
+    .portal-dialog-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:22px}
+    .portal-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:850px){.portal-auth-layout{grid-template-columns:1fr;gap:34px;max-width:680px;margin:0 auto}.portal-art{width:min(100%,380px);margin-top:25px}.portal-auth-card{max-width:530px;width:100%;margin:0 auto}.portal-dashboard-grid{grid-template-columns:1fr}.portal-dashboard-head{align-items:flex-start;flex-direction:column}.portal-account-actions{width:100%}}
+    @media(max-width:560px){.portal-main{padding:104px 0 55px}.portal-wrap{width:min(100% - 28px,1120px)}.portal-auth-layout{min-height:auto;gap:26px}.portal-intro h1{font-size:clamp(2.65rem,13vw,4.1rem)}.portal-intro>p{font-size:.9rem;margin-top:16px}.portal-art{width:min(100%,300px);margin:20px auto 0}.portal-auth-card{padding:23px 18px;border-radius:19px}.portal-dashboard-head h1{font-size:clamp(2.5rem,12vw,3.5rem)}.plan-grid{grid-template-columns:1fr}.portal-card{padding:22px 18px}.portal-status{align-items:flex-start}.portal-status::before{margin-top:4px}.portal-pending{margin-top:20px}.portal-account-actions .portal-signout{margin-left:auto}.portal-dialog{width:calc(100vw - 24px);max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:18px}.portal-dialog-inner{padding:22px 18px}.portal-dialog h2{font-size:1.4rem}.portal-dialog-actions{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch}.portal-dialog-actions button{width:100%;min-height:48px}}
+    @media(prefers-reduced-motion:reduce){.portal-art .orbit,.portal-art .signal{animation:none}}
+  </style>
+</head>
+<body>
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <svg class="page-loader-svg" viewBox="0 0 100 4" preserveAspectRatio="none">
+      <rect class="page-loader-track" x="0" y="0" width="100" height="4"></rect>
+      <rect class="page-loader-fill" id="pageLoaderFill" x="0" y="0" width="100" height="4"></rect>
+    </svg>
+  </div>
+  <div class="page-loader-mask" id="pageLoaderMask" aria-hidden="true">
+    <div class="loader-3d">
+      <svg class="loader-ring-svg loader-ring-a" viewBox="0 0 100 100">
+        <defs><linearGradient id="loaderGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop class="loader-stop-a" offset="0%"></stop><stop class="loader-stop-b" offset="100%"></stop></linearGradient></defs>
+        <circle class="loader-ring-stroke" cx="50" cy="50" r="42" stroke-width="1.5" opacity="0.35"></circle>
+        <circle class="loader-dot loader-dot-a" cx="92" cy="50" r="5"></circle>
+      </svg>
+      <svg class="loader-ring-svg loader-ring-b" viewBox="0 0 100 100"><circle class="loader-ring-stroke" cx="50" cy="50" r="42" stroke-width="1.2" opacity="0.3"></circle><circle class="loader-dot loader-dot-b" cx="92" cy="50" r="4.2"></circle></svg>
+      <svg class="loader-ring-svg loader-ring-c" viewBox="0 0 100 100"><circle class="loader-ring-stroke" cx="50" cy="50" r="42" stroke-width="1" opacity="0.22"></circle><circle class="loader-dot loader-dot-c" cx="92" cy="50" r="3.5"></circle></svg>
+      <svg class="loader-core-svg" viewBox="0 0 100 100"><circle class="loader-core" cx="50" cy="50" r="7"></circle></svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (sessionStorage.getItem('pb-transition-start')) {
+          document.getElementById('pageLoader').classList.add('active');
+          document.getElementById('pageLoaderMask').classList.add('active');
+          var fillEl = document.getElementById('pageLoaderFill');
+          fillEl.style.transition = 'none';
+          fillEl.style.transform = 'scaleX(0.7)';
+        }
+      } catch (err) { /* sessionStorage may be unavailable */ }
+    })();
+  </script>
+  <nav>
+    <div class="wrap">
+      <a href="index.html" class="brand"><span class="mark" aria-hidden="true"></span><span class="name">Praisebanks Studios</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="partnership.html" class="nav-link">Forex 2027</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="palette-toggle" id="paletteToggle" type="button" aria-label="Switch color theme between gold and purple"><svg class="icon-to-gold" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#e8b84b"/></svg><svg class="icon-to-purple" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#a78bfa"/></svg></button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.4 4.4l1.7 1.7M17.9 17.9l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.4 19.6l1.7-1.7M17.9 6.1l1.7-1.7"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.7A8.5 8.5 0 1 1 9.3 3.5a7 7 0 0 0 11.2 11.2Z"/></svg></button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-overlay" id="mobileOverlay">
+    <button class="mobile-overlay-close" id="mobileOverlayClose" type="button" aria-label="Close menu">&times;</button>
+    <a href="index.html" class="mobile-overlay-link">Home</a>
+    <a href="partnership.html" class="mobile-overlay-link">Forex 2027</a>
+  </div>
+
+  <main class="portal-main">
+    <section class="portal-auth" id="authView">
+      <div class="portal-wrap">
+        <div class="portal-auth-layout">
+          <div class="portal-intro">
+            <div class="portal-topline">Forex 2027 · Private partner access</div>
+            <h1>Your partnership, <em>in one place.</em></h1>
+            <p>Sign in with the email address you used to apply. After the team confirms your acceptance and payment, your partnership details and community access will appear here.</p>
+            <svg class="portal-art" viewBox="0 0 440 280" role="img" aria-labelledby="portalArtTitle portalArtDesc">
+              <title id="portalArtTitle">Investor partnership portal</title>
+              <desc id="portalArtDesc">A protected partnership dashboard connected to members, plans, and a private community.</desc>
+              <defs><radialGradient id="portalGlow"><stop stop-color="var(--gold-bright)" stop-opacity=".19"/><stop offset="1" stop-color="var(--gold-bright)" stop-opacity="0"/></radialGradient><linearGradient id="portalCard" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--panel-elevated)"/><stop offset="1" stop-color="var(--panel)"/></linearGradient></defs>
+              <circle cx="220" cy="143" r="126" fill="url(#portalGlow)"/>
+              <circle class="orbit" cx="220" cy="143" r="103" fill="none" stroke="var(--border-bright)" stroke-width="1" stroke-dasharray="2 8"/>
+              <rect x="112" y="63" width="216" height="160" rx="22" fill="url(#portalCard)" stroke="var(--border-bright)"/>
+              <rect x="134" y="85" width="86" height="7" rx="3.5" fill="var(--gold-bright)" opacity=".75"/>
+              <rect x="134" y="103" width="58" height="4" rx="2" fill="var(--text-muted)" opacity=".6"/>
+              <rect x="134" y="127" width="172" height="37" rx="10" fill="rgba(var(--glow-rgb),.08)" stroke="var(--border)"/>
+              <circle cx="154" cy="145" r="8" fill="var(--gold-bright)" opacity=".85"/>
+              <path d="m150 145 3 3 6-7" fill="none" stroke="var(--bg)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="172" y="139" width="85" height="4" rx="2" fill="var(--text)" opacity=".75"/>
+              <rect x="172" y="149" width="58" height="3" rx="1.5" fill="var(--text-muted)" opacity=".6"/>
+              <rect x="134" y="178" width="78" height="25" rx="7" fill="rgba(var(--glow-rgb),.12)"/>
+              <rect x="222" y="178" width="84" height="25" rx="7" fill="rgba(var(--glow-rgb),.05)" stroke="var(--border)"/>
+              <circle class="signal" cx="325" cy="73" r="6" fill="var(--gold-bright)"/>
+              <circle cx="85" cy="183" r="5" fill="var(--gold-bright)" opacity=".8"/>
+              <path d="M88 181 118 164M328 77 302 93" stroke="var(--border-bright)" stroke-dasharray="3 5"/>
+            </svg>
+          </div>
+
+          <section class="portal-auth-card" aria-labelledby="authTitle">
+            <div class="portal-auth-head">
+              <p class="eyebrow">Investor access</p>
+              <h2 id="authTitle">Sign in to your portal</h2>
+              <p>First time here? Create an account with the email used on your application.</p>
+            </div>
+            <div class="auth-tabs" role="tablist" aria-label="Portal account options">
+              <button class="auth-tab" id="signInTab" type="button" role="tab" aria-selected="true">Sign in</button>
+              <button class="auth-tab" id="createAccountTab" type="button" role="tab" aria-selected="false">Create account</button>
+            </div>
+            <form class="portal-form" id="authForm" autocomplete="on">
+              <label class="portal-field">Email address
+                <input type="email" id="portalEmail" name="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="you@gmail.com" required>
+              </label>
+              <label class="portal-field">Password
+                <span class="password-wrap"><input type="password" id="portalPassword" name="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required><button class="password-toggle" id="togglePassword" type="button" aria-label="Show password">Show</button></span>
+              </label>
+              <div class="auth-form-meta"><button class="text-button" id="forgotPasswordButton" type="button">Forgot password?</button></div>
+              <button class="portal-submit" id="authSubmit" type="submit">Sign in</button>
+              <p class="portal-form-message" id="authMessage" role="status" aria-live="polite"></p>
+            </form>
+            <form class="portal-form portal-reset" id="resetForm" autocomplete="on" hidden>
+              <label class="portal-field">New password
+                <span class="password-wrap"><input type="password" id="newPassword" name="new-password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required><button class="password-toggle" id="toggleNewPassword" type="button" aria-label="Show new password">Show</button></span>
+              </label>
+              <button class="portal-submit" type="submit">Update password</button>
+              <p class="portal-form-message" id="resetMessage" role="status" aria-live="polite"></p>
+            </form>
+            <div class="portal-setup-note" id="setupNote" hidden></div>
+            <p class="portal-footnote">Access is enabled only after the team verifies your acceptance and payment. Your password is handled by the secure sign-in provider; it is never saved in this page.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="portal-dashboard" id="dashboardView" hidden>
+      <div class="portal-wrap">
+        <div class="portal-dashboard-head">
+          <div>
+            <div class="portal-topline">Forex 2027 · Partner portal</div>
+            <h1>Welcome, <span id="dashboardName">Investor</span></h1>
+            <p id="dashboardEmail"></p>
+          </div>
+          <div class="portal-account-actions"><button class="portal-signout" id="signOutButton" type="button">Sign out</button></div>
+        </div>
+        <div class="portal-status">Your partner access is active. Review your current partnership and available pathways below.</div>
+        <div class="portal-dashboard-grid">
+          <section class="portal-card" aria-labelledby="currentPartnershipTitle">
+            <p class="panel-eyebrow">Your account</p>
+            <h2 id="currentPartnershipTitle">Current partnerships</h2>
+            <p class="portal-card-intro">Partnerships assigned to your account and their current status.</p>
+            <div class="partnership-list" id="currentPartnershipList"><div class="empty-state">Loading your partnerships…</div></div>
+          </section>
+          <section class="portal-card" aria-labelledby="communityTitle">
+            <p class="panel-eyebrow">Private network</p>
+            <h2 id="communityTitle">Your community</h2>
+            <p class="portal-card-intro">Use the private invitations below to join your partner community.</p>
+            <div class="community-list" id="communityList"><div class="empty-state">Loading your community access…</div></div>
+          </section>
+        </div>
+        <section class="portal-card" style="margin-top:18px" aria-labelledby="plansTitle">
+          <p class="panel-eyebrow">Explore pathways</p>
+          <h2 id="plansTitle">Partnership options</h2>
+          <p class="portal-card-intro">Read about the available structures and register your interest. Selecting an option records a preference only; final terms are confirmed in your individual written agreement.</p>
+          <div class="plan-grid" id="planGrid"><div class="empty-state">Loading available partnership options…</div></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="portal-pending portal-card" id="pendingView" hidden aria-labelledby="pendingTitle">
+      <div class="pending-mark" aria-hidden="true">⌛</div>
+      <p class="panel-eyebrow">Account status</p>
+      <h1 id="pendingTitle">Your access is being prepared.</h1>
+      <p id="pendingCopy">Your portal account is set up. The team is confirming your payment; dashboard and community access will open after verification. We’ll email you when it’s ready.</p>
+      <p class="pending-email" id="pendingEmail"></p>
+      <button class="portal-secondary" id="pendingSignOut" type="button">Sign out</button>
+    </section>
+  </main>
+
+  <dialog class="portal-dialog" id="planDialog" aria-labelledby="planDialogTitle" aria-describedby="planDialogDescription">
+    <div class="portal-dialog-inner">
+      <p class="panel-eyebrow">Partnership pathway</p>
+      <h2 id="planDialogTitle">Partnership option</h2>
+      <p class="portal-dialog-terms" id="planDialogTerms"></p>
+      <div class="portal-dialog-copy" id="planDialogDescription"></div>
+      <p class="portal-form-message" id="interestMessage" aria-live="polite"></p>
+      <div class="portal-dialog-actions">
+        <button class="portal-secondary" id="closePlanDialog" type="button">Close</button>
+        <button class="interest-button" id="expressInterestButton" type="button">Register interest</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // Add the project URL and publishable key from Supabase Project Settings > API.
+      // Never put a Supabase secret/service-role key in this browser page.
+      var SUPABASE_URL = 'https://jebahraplcrbdhzfzsjs.supabase.co';
+      var SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_yTXOoQfeCtbTj8ax9L8YZw_8fdy4s8x';
+      var configured = SUPABASE_URL.indexOf('https://') === 0 &&
+        SUPABASE_URL.indexOf('PASTE_') === -1 &&
+        SUPABASE_PUBLISHABLE_KEY.indexOf('PASTE_') === -1 &&
+        Boolean(window.supabase && window.supabase.createClient);
+      var client = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+      var authMode = 'signin';
+      var activeUser = null;
+      var activeProfile = null;
+      var plansById = {};
+      var selectedPlan = null;
+      var interestSavedByPlan = {};
+      var interestEmailPending = {};
+      var startWithAccountCreation = new URLSearchParams(window.location.search).get('create-account') === '1';
+
+      var authView = document.getElementById('authView');
+      var dashboardView = document.getElementById('dashboardView');
+      var pendingView = document.getElementById('pendingView');
+      var authForm = document.getElementById('authForm');
+      var resetForm = document.getElementById('resetForm');
+      var authEmail = document.getElementById('portalEmail');
+      var authPassword = document.getElementById('portalPassword');
+      var authSubmit = document.getElementById('authSubmit');
+      var authMessage = document.getElementById('authMessage');
+      var authTitle = document.getElementById('authTitle');
+      var signInTab = document.getElementById('signInTab');
+      var createAccountTab = document.getElementById('createAccountTab');
+      var forgotButton = document.getElementById('forgotPasswordButton');
+      var setupNote = document.getElementById('setupNote');
+      var planDialog = document.getElementById('planDialog');
+
+      function setMessage(node, message, kind) {
+        node.textContent = message || '';
+        if (kind) node.setAttribute('data-kind', kind);
+        else node.removeAttribute('data-kind');
+      }
+
+      function showAuth() {
+        authView.hidden = false;
+        dashboardView.hidden = true;
+        pendingView.hidden = true;
+        resetForm.hidden = true;
+        authForm.hidden = false;
+      }
+
+      function setAuthMode(mode) {
+        authMode = mode;
+        authTitle.textContent = mode === 'signup' ? 'Create your account' : 'Sign in to your portal';
+        document.querySelector('.portal-auth-head p:last-child').textContent = mode === 'signup'
+          ? 'Use the same email address you used for your application, then choose your password.'
+          : 'First time here? Create an account with the email used on your application.';
+        signInTab.setAttribute('aria-selected', mode === 'signin' ? 'true' : 'false');
+        createAccountTab.setAttribute('aria-selected', mode === 'signup' ? 'true' : 'false');
+        authPassword.autocomplete = mode === 'signup' ? 'new-password' : 'current-password';
+        authPassword.minLength = mode === 'signup' ? 8 : 1;
+        authSubmit.textContent = mode === 'signup' ? 'Create account' : 'Sign in';
+        forgotButton.hidden = mode === 'signup';
+        setMessage(authMessage, '', '');
+      }
+
+      function showPending(profile, user) {
+        authView.hidden = true;
+        dashboardView.hidden = true;
+        pendingView.hidden = false;
+        document.getElementById('pendingEmail').textContent = user.email || (profile && profile.email) || '';
+        if (profile && profile.access_status === 'suspended') {
+          document.getElementById('pendingTitle').textContent = 'Please contact the team.';
+          document.getElementById('pendingCopy').textContent = 'Your portal access is currently paused. Contact Praisebanks Studios for assistance.';
+        } else if (!profile) {
+          document.getElementById('pendingTitle').textContent = 'Your portal profile is being prepared.';
+          document.getElementById('pendingCopy').textContent = 'We could not find an access profile for this account yet. Please use the email on your application and contact the team if this continues.';
+        } else {
+          document.getElementById('pendingTitle').textContent = 'Your access is being prepared.';
+          document.getElementById('pendingCopy').textContent = 'Your portal account is set up. The team is confirming your payment; dashboard and community access will open after verification. We’ll email you when it’s ready.';
+        }
+      }
+
+      function addText(parent, tag, className, value) {
+        var element = document.createElement(tag);
+        if (className) element.className = className;
+        element.textContent = value == null ? '' : String(value);
+        parent.appendChild(element);
+        return element;
+      }
+
+      function formatDate(value) {
+        if (!value) return 'To be confirmed';
+        var date = new Date(value + (String(value).length === 10 ? 'T00:00:00' : ''));
+        return Number.isNaN(date.getTime()) ? String(value) : new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(date);
+      }
+
+      function renderPartnerships(rows) {
+        var list = document.getElementById('currentPartnershipList');
+        list.replaceChildren();
+        if (!rows || !rows.length) {
+          addText(list, 'div', 'empty-state', 'No active partnership has been added to your account yet. Your team will update this section when your partnership is set up.');
+          return;
+        }
+        rows.forEach(function (item) {
+          var card = document.createElement('article');
+          card.className = 'current-partnership';
+          var top = document.createElement('div');
+          top.className = 'current-partnership__top';
+          var details = document.createElement('div');
+          addText(details, 'h3', '', item.plan_name || (plansById[item.plan_id] && plansById[item.plan_id].name) || 'Partnership');
+          var meta = [];
+          if (item.capital_amount != null) meta.push(new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Number(item.capital_amount)));
+          if (item.start_date || item.end_date) meta.push(formatDate(item.start_date) + ' – ' + formatDate(item.end_date));
+          addText(details, 'p', 'partnership-meta', meta.join(' · ') || 'Your agreed terms are held in your written partnership agreement.');
+          addText(top, 'span', 'partnership-chip', String(item.status || 'active').replace(/_/g, ' '));
+          top.prepend(details);
+          card.appendChild(top);
+          list.appendChild(card);
+        });
+      }
+
+      function hasInterest(planId, interests) {
+        return (interests || []).some(function (item) { return item.plan_id === planId; });
+      }
+
+      function openPlan(plan, interests) {
+        selectedPlan = plan;
+        document.getElementById('planDialogTitle').textContent = plan.name;
+        document.getElementById('planDialogTerms').textContent = (plan.capital_range || '') + (plan.duration ? ' · ' + plan.duration : '');
+        document.getElementById('planDialogDescription').textContent = plan.details || plan.summary || 'Details will be confirmed by the team.';
+        var already = hasInterest(plan.id, interests);
+        interestSavedByPlan[plan.id] = already;
+        var retryEmail = Boolean(interestEmailPending[plan.id]);
+        var button = document.getElementById('expressInterestButton');
+        button.disabled = false;
+        button.textContent = retryEmail ? 'Retry email alert' : already ? 'Resend team notification' : 'Register interest';
+        setMessage(document.getElementById('interestMessage'), retryEmail ? 'Your preference is saved, but the email alert did not send. Retry the alert below.' : already ? 'Your interest is already recorded. You can resend the notification to the team below.' : 'This records a preference only. It is not a commitment or a partnership agreement.', retryEmail ? 'warning' : '');
+        planDialog.showModal();
+      }
+
+      function renderPlans(plans, interests) {
+        var grid = document.getElementById('planGrid');
+        grid.replaceChildren();
+        plansById = {};
+        if (!plans || !plans.length) {
+          addText(grid, 'div', 'empty-state', 'No partnership options are available in the portal yet. Contact the team for current information.');
+          return;
+        }
+        plans.forEach(function (plan) {
+          plansById[plan.id] = plan;
+          var card = document.createElement('article');
+          card.className = 'plan-card';
+          addText(card, 'h3', '', plan.name);
+          var terms = document.createElement('div');
+          terms.className = 'plan-terms';
+          addText(terms, 'span', '', plan.capital_range);
+          addText(terms, 'span', '', plan.duration);
+          card.appendChild(terms);
+          addText(card, 'p', '', plan.summary);
+          var action = document.createElement('button');
+          action.type = 'button';
+          action.className = 'plan-action';
+          action.textContent = hasInterest(plan.id, interests) ? 'View · interest recorded' : 'Read partnership details';
+          action.addEventListener('click', function () { openPlan(plan, interests); });
+          card.appendChild(action);
+          grid.appendChild(card);
+        });
+      }
+
+      function renderCommunities(rows) {
+        var list = document.getElementById('communityList');
+        list.replaceChildren();
+        if (!rows || !rows.length) {
+          addText(list, 'div', 'empty-state', 'Your private community invitation will appear here after it has been added to your account.');
+          return;
+        }
+        rows.forEach(function (item) {
+          var link = document.createElement('a');
+          link.className = 'community-link';
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          try {
+            var url = new URL(item.community_url);
+            if (url.protocol !== 'https:' && url.protocol !== 'http:') throw new Error('Unsupported link');
+            link.href = url.href;
+          } catch (error) {
+            link.removeAttribute('href');
+          }
+          var copy = document.createElement('span');
+          copy.className = 'community-link-copy';
+          addText(copy, 'span', 'community-link-name', item.community_name || 'Private community');
+          if (item.description) addText(copy, 'span', 'community-link-description', item.description);
+          link.appendChild(copy);
+          addText(link, 'span', 'community-link-action', 'Open ↗');
+          if (!link.href) {
+            link.removeAttribute('target');
+            link.setAttribute('aria-disabled', 'true');
+            link.addEventListener('click', function (event) { event.preventDefault(); });
+          }
+          list.appendChild(link);
+        });
+      }
+
+      async function loadPortal(user) {
+        if (!client || !user) return;
+        activeUser = user;
+        authView.hidden = true;
+        dashboardView.hidden = true;
+        pendingView.hidden = false;
+        document.getElementById('pendingTitle').textContent = 'Loading your portal…';
+        document.getElementById('pendingCopy').textContent = 'Checking your account access.';
+        document.getElementById('pendingEmail').textContent = user.email || '';
+
+        var profileResult = await client.from('partner_profiles')
+          .select('email, full_name, access_status')
+          .eq('user_id', user.id)
+          .maybeSingle();
+        if (profileResult.error) {
+          showPending(null, user);
+          document.getElementById('pendingCopy').textContent = 'Your account is signed in, but the portal profile could not be loaded. The database setup may still be in progress. Please contact the team.';
+          return;
+        }
+        activeProfile = profileResult.data;
+        if (!activeProfile || activeProfile.access_status !== 'active') {
+          showPending(activeProfile, user);
+          return;
+        }
+
+        var results = await Promise.all([
+          client.from('partnership_plans').select('id, name, capital_range, duration, summary, details, sort_order').eq('active', true).order('sort_order'),
+          client.from('investor_partnerships').select('id, plan_id, plan_name, capital_amount, status, start_date, end_date').eq('user_id', user.id).order('created_at', { ascending: false }),
+          client.from('partnership_interests').select('id, plan_id, status, created_at').eq('user_id', user.id).order('created_at', { ascending: false }),
+          client.from('partner_community_access').select('id, community_name, community_url, description').eq('user_id', user.id).order('created_at', { ascending: false })
+        ]);
+        var failed = results.find(function (result) { return result.error; });
+        if (failed) {
+          showPending(activeProfile, user);
+          document.getElementById('pendingTitle').textContent = 'Your portal is being set up.';
+          document.getElementById('pendingCopy').textContent = 'Your access is active, but some dashboard information could not be loaded. Please try again later or contact the team.';
+          return;
+        }
+        plansById = {};
+        renderPartnerships(results[1].data || []);
+        renderCommunities(results[3].data || []);
+        renderPlans(results[0].data || [], results[2].data || []);
+        document.getElementById('dashboardName').textContent = activeProfile.full_name || (user.email || 'Investor').split('@')[0];
+        document.getElementById('dashboardEmail').textContent = user.email || '';
+        authView.hidden = true;
+        pendingView.hidden = true;
+        dashboardView.hidden = false;
+      }
+
+      function showResetForm() {
+        authView.hidden = false;
+        dashboardView.hidden = true;
+        pendingView.hidden = true;
+        authForm.hidden = true;
+        resetForm.hidden = false;
+        authTitle.textContent = 'Choose a new password';
+        document.querySelector('.auth-tabs').hidden = true;
+        setMessage(document.getElementById('resetMessage'), '', '');
+      }
+
+      function restoreAuthForm() {
+        resetForm.hidden = true;
+        authForm.hidden = false;
+        document.querySelector('.auth-tabs').hidden = false;
+        setAuthMode('signin');
+        showAuth();
+      }
+
+      signInTab.addEventListener('click', function () { setAuthMode('signin'); });
+      createAccountTab.addEventListener('click', function () { setAuthMode('signup'); });
+      document.getElementById('togglePassword').addEventListener('click', function () {
+        var input = authPassword;
+        var isPassword = input.type === 'password';
+        input.type = isPassword ? 'text' : 'password';
+        this.textContent = isPassword ? 'Hide' : 'Show';
+        this.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+      });
+      document.getElementById('toggleNewPassword').addEventListener('click', function () {
+        var input = document.getElementById('newPassword');
+        var isPassword = input.type === 'password';
+        input.type = isPassword ? 'text' : 'password';
+        this.textContent = isPassword ? 'Hide' : 'Show';
+        this.setAttribute('aria-label', isPassword ? 'Hide new password' : 'Show new password');
+      });
+      document.getElementById('closePlanDialog').addEventListener('click', function () { planDialog.close(); });
+      planDialog.addEventListener('click', function (event) { if (event.target === planDialog) planDialog.close(); });
+
+      authForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        if (!client) {
+          setMessage(authMessage, 'The portal database is not connected yet. Add the Supabase project URL and publishable key after completing the setup file.', 'error');
+          return;
+        }
+        var email = authEmail.value.trim().toLowerCase();
+        var password = authPassword.value;
+        authSubmit.disabled = true;
+        authSubmit.textContent = authMode === 'signup' ? 'Creating account…' : 'Signing in…';
+        setMessage(authMessage, '', '');
+        try {
+          if (authMode === 'signup') {
+            var signup = await client.auth.signUp({
+              email: email,
+              password: password,
+              options: { emailRedirectTo: window.location.origin + window.location.pathname }
+            });
+            if (signup.error) throw signup.error;
+            if (signup.data.session && signup.data.user) {
+              await loadPortal(signup.data.user);
+            } else {
+              setMessage(authMessage, 'Account created. Check your email to confirm it. We’ll email you after your payment is verified and portal access is ready.', 'success');
+              authForm.reset();
+            }
+          } else {
+            var login = await client.auth.signInWithPassword({ email: email, password: password });
+            if (login.error) throw login.error;
+            if (login.data.user) await loadPortal(login.data.user);
+          }
+        } catch (error) {
+          setMessage(authMessage, error && error.message ? error.message : 'We could not complete sign-in. Check your email and password, then try again.', 'error');
+        } finally {
+          authSubmit.disabled = false;
+          authSubmit.textContent = authMode === 'signup' ? 'Create account' : 'Sign in';
+          authPassword.value = '';
+        }
+      });
+
+      forgotButton.addEventListener('click', async function () {
+        if (!client) {
+          setMessage(authMessage, 'The portal database is not connected yet.', 'error');
+          return;
+        }
+        var email = authEmail.value.trim().toLowerCase();
+        if (!email) {
+          setMessage(authMessage, 'Enter your application email first, then choose Forgot password again.', 'error');
+          authEmail.focus();
+          return;
+        }
+        forgotButton.disabled = true;
+        try {
+          var reset = await client.auth.resetPasswordForEmail(email, {
+            redirectTo: window.location.origin + window.location.pathname
+          });
+          if (reset.error) throw reset.error;
+          setMessage(authMessage, 'If an account exists for this address, a password reset link has been sent.', 'success');
+        } catch (error) {
+          setMessage(authMessage, error && error.message ? error.message : 'We could not send the reset email. Please try again later.', 'error');
+        } finally {
+          forgotButton.disabled = false;
+        }
+      });
+
+      resetForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        if (!client) return;
+        var password = document.getElementById('newPassword').value;
+        try {
+          var update = await client.auth.updateUser({ password: password });
+          if (update.error) throw update.error;
+          setMessage(document.getElementById('resetMessage'), 'Password updated. You can sign in with your new password.', 'success');
+          window.setTimeout(restoreAuthForm, 1200);
+        } catch (error) {
+          setMessage(document.getElementById('resetMessage'), error && error.message ? error.message : 'We could not update the password. Please request a new reset link.', 'error');
+        } finally {
+          document.getElementById('newPassword').value = '';
+        }
+      });
+
+      async function registerInterest() {
+        var button = document.getElementById('expressInterestButton');
+        if (!client || !activeUser || !selectedPlan) return;
+        var planId = selectedPlan.id;
+        var emailWasSent = false;
+        button.disabled = true;
+        button.textContent = interestSavedByPlan[planId] ? 'Sending email alert…' : 'Saving interest…';
+        setMessage(document.getElementById('interestMessage'), '', '');
+        try {
+          if (!interestSavedByPlan[planId]) {
+            var result = await client.from('partnership_interests').insert({ user_id: activeUser.id, plan_id: planId });
+            if (result.error && result.error.code !== '23505') throw result.error;
+            interestSavedByPlan[planId] = true;
+          }
+          var emailPayload = {
+            _subject: 'Forex 2027 — New partnership interest',
+            _template: 'table',
+            _captcha: 'false',
+            _honey: '',
+            _url: window.location.origin + window.location.pathname,
+            _replyto: activeUser.email || '',
+            name: activeProfile.full_name || (activeUser.email || 'Investor').split('@')[0],
+            email: activeUser.email || '',
+            'Partnership option': selectedPlan.name || '',
+            'Capital range': selectedPlan.capital_range || '',
+            'Duration': selectedPlan.duration || '',
+            'Submitted at': new Date().toISOString()
+          };
+          var emailResponse = await fetch('https://formsubmit.co/ajax/pbsforex2027@pm.me', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(emailPayload)
+          });
+          var emailResult = {};
+          try { emailResult = await emailResponse.json(); } catch (parseError) {}
+          var formSubmitAccepted = emailResult.success === true || emailResult.success === 'true' || emailResult.ok === true;
+          if (!emailResponse.ok || !formSubmitAccepted) {
+            var formSubmitReason = emailResult.message || emailResult.error || ('FormSubmit returned HTTP ' + emailResponse.status + ' without confirming the submission.');
+            throw new Error(formSubmitReason);
+          }
+          emailWasSent = true;
+          interestEmailPending[planId] = false;
+          button.textContent = 'Interest recorded';
+          setMessage(document.getElementById('interestMessage'), 'Your interest has been recorded. The team has been notified, and someone from Praisebanks Studios will contact you by email to discuss the next steps.', 'success');
+          button.disabled = true;
+          var currentInterests = await client.from('partnership_interests').select('id, plan_id, status, created_at').eq('user_id', activeUser.id);
+          if (!currentInterests.error) renderPlans(Object.values(plansById), currentInterests.data || []);
+        } catch (error) {
+          if (emailWasSent) {
+            interestEmailPending[planId] = false;
+            button.disabled = true;
+            button.textContent = 'Interest recorded';
+            setMessage(document.getElementById('interestMessage'), 'Your interest has been recorded. The team has been notified, and someone from Praisebanks Studios will contact you by email to discuss the next steps.', 'success');
+          } else if (interestSavedByPlan[planId]) {
+            interestEmailPending[planId] = true;
+            button.disabled = false;
+            button.textContent = 'Retry email alert';
+            var emailError = error && error.message ? error.message : 'FormSubmit could not be reached.';
+            setMessage(document.getElementById('interestMessage'), 'Your interest is saved, but FormSubmit did not confirm the email. ' + emailError + ' Retry the alert below. If this is the first submission from this portal page, check the inbox and spam folder for a FormSubmit activation email.', 'warning');
+            try {
+              var savedInterests = await client.from('partnership_interests').select('id, plan_id, status, created_at').eq('user_id', activeUser.id);
+              if (!savedInterests.error) renderPlans(Object.values(plansById), savedInterests.data || []);
+            } catch (refreshError) {}
+          } else {
+            button.disabled = false;
+            button.textContent = 'Register interest';
+            setMessage(document.getElementById('interestMessage'), 'We could not save your preference. Please try again.', 'error');
+          }
+        }
+      }
+      document.getElementById('expressInterestButton').addEventListener('click', registerInterest);
+
+      async function signOut() {
+        if (client) await client.auth.signOut();
+        activeUser = null;
+        activeProfile = null;
+        showAuth();
+      }
+      document.getElementById('signOutButton').addEventListener('click', signOut);
+      document.getElementById('pendingSignOut').addEventListener('click', signOut);
+
+      setAuthMode(startWithAccountCreation ? 'signup' : 'signin');
+      if (!configured) {
+        setupNote.hidden = false;
+        setupNote.innerHTML = '<strong>Database connection needed.</strong> Create the Supabase project, run <code>supabase-portal-setup.sql</code>, then add its project URL and publishable key in this page. Do not paste a secret or service-role key here.';
+        setMessage(authMessage, 'Portal preview is ready. Account sign-in will work after Supabase is connected.', '');
+      } else if (!client) {
+        setupNote.hidden = false;
+        setupNote.textContent = 'The Supabase client did not load. Check the internet connection and try again.';
+      } else {
+        client.auth.onAuthStateChange(function (event, session) {
+          if (event === 'PASSWORD_RECOVERY') {
+            showResetForm();
+            return;
+          }
+          if (event === 'SIGNED_OUT') {
+            showAuth();
+            return;
+          }
+          if (session && session.user && event === 'INITIAL_SESSION') loadPortal(session.user);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

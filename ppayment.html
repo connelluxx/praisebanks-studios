@@ -150,11 +150,11 @@
     .receipt-success-card h2{margin:0;color:var(--text);font:500 clamp(1.8rem,7vw,2.35rem)/1.15 'Fraunces',Georgia,serif;letter-spacing:-.025em}
     .receipt-success-message{margin:16px auto 26px;max-width:390px;color:var(--text-muted);font-size:.86rem;line-height:1.75}
     .receipt-success-actions{display:flex;justify-content:center;gap:11px;flex-wrap:wrap}
-    .receipt-success-actions button,.receipt-success-actions a{min-width:130px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border:1px solid var(--border-bright);border-radius:11px;font:600 .75rem/1.2 'Inter',sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s ease,filter .2s ease,background .2s ease}
-    .receipt-success-actions button{background:var(--gold-bright);color:#17120a}
-    .receipt-success-actions a{background:rgba(var(--glow-rgb),.07);color:var(--text)}
-    .receipt-success-actions button:hover,.receipt-success-actions a:hover{transform:translateY(-2px);filter:brightness(1.07)}
-    .receipt-success-actions button:focus-visible,.receipt-success-actions a:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
+    .receipt-success-actions a{min-width:130px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border:1px solid var(--border-bright);border-radius:11px;font:600 .75rem/1.2 'Inter',sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s ease,filter .2s ease,background .2s ease}
+    .receipt-success-actions .receipt-success-primary{background:var(--gold-bright);color:#17120a}
+    .receipt-success-actions .receipt-success-home{background:rgba(var(--glow-rgb),.07);color:var(--text)}
+    .receipt-success-actions a:hover{transform:translateY(-2px);filter:brightness(1.07)}
+    .receipt-success-actions a:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
     @keyframes receiptModalIn{from{opacity:0;transform:translateY(20px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
     @keyframes receiptIconIn{from{opacity:0;transform:scale(.65) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
     @keyframes receiptRing{to{stroke-dashoffset:0}}
@@ -213,11 +213,11 @@
             <svg viewBox="0 0 52 52" fill="none"><circle class="receipt-success-ring" cx="26" cy="26" r="24"/><path class="receipt-success-check" d="m15 27 7.2 7.2L37.5 19"/></svg>
           </div>
           <p class="receipt-success-kicker">Submission received</p>
-          <h2 id="receiptSuccessTitle">Receipt submitted</h2>
+            <h2 id="receiptSuccessTitle">Receipt sent for review</h2>
           <p class="receipt-success-message" id="receiptSuccessMessage"></p>
           <div class="receipt-success-actions">
-            <button type="button" id="receiptSuccessOk">OK</button>
-            <a href="index.html">Back to Home</a>
+            <a class="receipt-success-primary" href="partner-portal.html?create-account=1">Create portal account</a>
+            <a class="receipt-success-home" href="index.html">Back to Home</a>
           </div>
         </div>
       </dialog>
@@ -297,7 +297,7 @@
         <p>Use only the payment instructions shown on this page. Crypto transfers are generally irreversible; check the token and network carefully before sending. A receipt or transaction hash is a payment report, not confirmation that funds have cleared. The team will verify the payment and email you with the result.</p>
 
         <h3>6. Programme access</h3>
-        <p>Plans and community access are provided after payment is verified and participant access is set up. Submitting a receipt does not immediately unlock a dashboard or community account. The team will email the next steps after verification.</p>
+        <p>After submitting a payment receipt, you can create your portal account. Account access, partnership details, and community invitations remain pending until the team verifies the payment. We’ll email you personally with the next step.</p>
 
         <h3>7. Your decision</h3>
         <p>By accepting, you confirm that you have reviewed this summary, understand that trading can result in loss, and want to continue to the payment method you selected. If you do not agree, close this window and do not proceed with payment.</p>
@@ -437,7 +437,10 @@
 
       function openSelectedPayment(method) {
         if (method === 'crypto') cryptoModal.showModal();
-        if (method === 'card') window.location.assign(paymentConfig.flutterwaveUrl);
+        if (method === 'card') {
+          try { sessionStorage.setItem('pb-card-payment-pending', JSON.stringify({ startedAt: Date.now() })); } catch (error) {}
+          window.location.assign(paymentConfig.flutterwaveUrl);
+        }
         if (method === 'bank') {
           bankModal.showModal();
           if (currentNgnRate === null) loadNgnRate();
@@ -787,7 +790,8 @@
       document.getElementById('refreshFxRate').addEventListener('click', loadNgnRate);
       loadNgnRate();
 
-      var submittedPayment = new URLSearchParams(window.location.search).get('payment-submitted');
+      var returnParams = new URLSearchParams(window.location.search);
+      var submittedPayment = returnParams.get('payment-submitted');
       var receiptModal = document.getElementById('receiptSuccessModal');
       var pendingReceipt = null;
       try {
@@ -796,7 +800,8 @@
       var isRecentFormSubmitReturn = pendingReceipt && Date.now() - Number(pendingReceipt.submittedAt) < 15 * 60 * 1000;
       if ((submittedPayment === 'crypto' || submittedPayment === 'bank') && isRecentFormSubmitReturn && pendingReceipt.method === submittedPayment) {
         sessionStorage.removeItem('pb-payment-receipt-pending');
-        document.getElementById('receiptSuccessMessage').textContent = 'Your ' + (submittedPayment === 'crypto' ? 'crypto' : 'bank transfer') + ' receipt was submitted for review. This confirms the receipt was sent, not that funds have cleared. Review can take 5–30 minutes after the payment is visible; we’ll email you once it is verified.';
+        document.getElementById('receiptSuccessTitle').textContent = 'Receipt sent for review';
+        document.getElementById('receiptSuccessMessage').textContent = 'Your ' + (submittedPayment === 'crypto' ? 'crypto' : 'bank transfer') + ' receipt has been sent to the team. Create your portal account next; access will remain pending until we verify your payment. We’ll email you personally with the next step.';
         receiptModal.showModal();
         var cleanUrl = new URL(window.location.href);
         cleanUrl.searchParams.delete('payment-submitted');
@@ -804,7 +809,22 @@
       } else if (pendingReceipt && Date.now() - Number(pendingReceipt.submittedAt) >= 15 * 60 * 1000) {
         sessionStorage.removeItem('pb-payment-receipt-pending');
       }
-      document.getElementById('receiptSuccessOk').addEventListener('click', function () { receiptModal.close(); });
+
+      var pendingCardPayment = null;
+      try { pendingCardPayment = JSON.parse(sessionStorage.getItem('pb-card-payment-pending') || 'null'); } catch (error) {}
+      var isRecentCardReturn = pendingCardPayment && Date.now() - Number(pendingCardPayment.startedAt) < 30 * 60 * 1000;
+      var cardStatus = (returnParams.get('status') || '').toLowerCase();
+      if (isRecentCardReturn && (cardStatus === 'successful' || cardStatus === 'success')) {
+        sessionStorage.removeItem('pb-card-payment-pending');
+        document.getElementById('receiptSuccessTitle').textContent = 'Card payment sent for review';
+        document.getElementById('receiptSuccessMessage').textContent = 'Flutterwave returned a successful payment response. The team will verify the transaction before enabling your portal access. Create your portal account now; we’ll email you personally after review.';
+        receiptModal.showModal();
+        var cleanCardUrl = new URL(window.location.href);
+        ['status', 'tx_ref', 'transaction_id'].forEach(function (key) { cleanCardUrl.searchParams.delete(key); });
+        window.history.replaceState({}, '', cleanCardUrl.pathname + cleanCardUrl.search + cleanCardUrl.hash);
+      } else if (pendingCardPayment && Date.now() - Number(pendingCardPayment.startedAt) >= 30 * 60 * 1000) {
+        sessionStorage.removeItem('pb-card-payment-pending');
+      }
     })();
   </script>
 </body>
