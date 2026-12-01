@@ -332,6 +332,15 @@
         else node.removeAttribute('data-kind');
       }
 
+      function getAuthErrorMessage(error, fallback) {
+        var message = String(error && error.message || '').toLowerCase();
+        var code = String(error && error.code || '').toLowerCase();
+        if (message.indexOf('email rate limit exceeded') !== -1 || code === 'over_email_send_rate_limit') {
+          return 'We’re receiving a high volume of requests right now. Please try again in one hour.';
+        }
+        return error && error.message ? error.message : fallback;
+      }
+
       function showAuth() {
         authView.hidden = false;
         dashboardView.hidden = true;
@@ -611,7 +620,7 @@
             if (login.data.user) await loadPortal(login.data.user);
           }
         } catch (error) {
-          setMessage(authMessage, error && error.message ? error.message : 'We could not complete sign-in. Check your email and password, then try again.', 'error');
+          setMessage(authMessage, getAuthErrorMessage(error, 'We could not complete sign-in. Check your email and password, then try again.'), 'error');
         } finally {
           authSubmit.disabled = false;
           authSubmit.textContent = authMode === 'signup' ? 'Create account' : 'Sign in';
@@ -638,7 +647,7 @@
           if (reset.error) throw reset.error;
           setMessage(authMessage, 'If an account exists for this address, a password reset link has been sent.', 'success');
         } catch (error) {
-          setMessage(authMessage, error && error.message ? error.message : 'We could not send the reset email. Please try again later.', 'error');
+          setMessage(authMessage, getAuthErrorMessage(error, 'We could not send the reset email. Please try again later.'), 'error');
         } finally {
           forgotButton.disabled = false;
         }
