@@ -40,9 +40,12 @@
     .auth-tab[aria-selected="true"]{background:rgba(var(--glow-rgb),.13);color:var(--text);box-shadow:inset 0 0 0 1px var(--border-bright)}
     .portal-form{display:grid;gap:15px}
     .portal-field{display:grid;gap:7px;color:var(--text-muted);font-size:.73rem}
-    .portal-field input{box-sizing:border-box;width:100%;min-height:48px;padding:12px 13px;border:1px solid var(--border);border-radius:11px;background:rgba(var(--glow-rgb),.035);color:var(--text);font:400 .83rem/1.4 'Inter',sans-serif;transition:border-color .2s ease,box-shadow .2s ease}
-    .portal-field input::placeholder{color:var(--text-muted);opacity:.68}
-    .portal-field input:focus{outline:none;border-color:var(--gold-bright);box-shadow:0 0 0 3px rgba(var(--glow-rgb),.12)}
+    .portal-field input,.portal-field select,.portal-field textarea{box-sizing:border-box;width:100%;min-height:48px;padding:12px 13px;border:1px solid var(--border);border-radius:11px;background:rgba(var(--glow-rgb),.035);color:var(--text);font:400 .83rem/1.4 'Inter',sans-serif;transition:border-color .2s ease,box-shadow .2s ease}
+    .portal-field input::placeholder,.portal-field textarea::placeholder{color:var(--text-muted);opacity:.68}
+    .portal-field input:focus,.portal-field select:focus,.portal-field textarea:focus{outline:none;border-color:var(--gold-bright);box-shadow:0 0 0 3px rgba(var(--glow-rgb),.12)}
+    .portal-field select{cursor:pointer}
+    .portal-field select option{background:#171426;color:#f6f2e9}
+    .portal-field textarea{min-height:108px;resize:vertical}
     .password-wrap{position:relative}
     .password-wrap input{padding-right:70px}
     .password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--gold-bright);font:500 .65rem/1.2 'Inter',sans-serif;cursor:pointer}
@@ -56,6 +59,9 @@
     .portal-form-message[data-kind="error"]{color:#ff9a9a}
     .portal-form-message[data-kind="success"]{color:#88ddad}
     .portal-form-message[data-kind="warning"]{color:#f0c975}
+    #interestMessage:not(:empty){margin-top:20px}
+    #interestMessage[data-kind="warning"]{position:relative;min-height:0;margin-bottom:0;padding:14px 16px 14px 45px;border:1px solid rgba(240,201,117,.34);border-left:3px solid #f0c975;border-radius:12px;background:rgba(240,201,117,.075);color:#f4d486;font-size:.77rem;line-height:1.65}
+    #interestMessage[data-kind="warning"]::before{content:"!";position:absolute;top:14px;left:15px;display:grid;width:19px;height:19px;place-items:center;border:1px solid rgba(240,201,117,.6);border-radius:50%;color:#f0c975;font:700 .72rem/1 'Inter',sans-serif}
     .portal-setup-note{margin:18px 0 0;padding:13px 14px;border:1px solid var(--border);border-radius:12px;background:rgba(var(--glow-rgb),.05);color:var(--text-muted);font-size:.7rem;line-height:1.6}
     .portal-setup-note strong{color:var(--text)}
     .portal-footnote{max-width:610px;margin:20px 0 0;color:var(--text-muted);font-size:.72rem;line-height:1.7}
@@ -80,12 +86,40 @@
     .current-partnership h3{margin:0;color:var(--text);font:500 1rem/1.3 'Fraunces',Georgia,serif;overflow-wrap:anywhere}
     .partnership-meta{margin:7px 0 0;color:var(--text-muted);font-size:.7rem;line-height:1.6}
     .partnership-chip{flex-shrink:0;padding:6px 9px;border:1px solid var(--border-bright);border-radius:999px;color:var(--gold-bright);font:500 .55rem/1.2 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.05em}
-    .plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    .plan-card{display:flex;flex-direction:column;gap:14px;min-width:0;padding:18px;border:1px solid var(--border);border-radius:15px;background:rgba(var(--glow-rgb),.035)}
-    .plan-card h3{margin:0;color:var(--text);font:500 1.15rem/1.25 'Fraunces',Georgia,serif;overflow-wrap:anywhere}
-    .plan-terms{display:grid;gap:5px;color:var(--gold-bright);font:500 .66rem/1.5 'JetBrains Mono',monospace}
-    .plan-card p{margin:0;color:var(--text-muted);font-size:.73rem;line-height:1.65}
-    .plan-card .plan-action{margin-top:auto;background:transparent;color:var(--text);font-size:.7rem}
+    .plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .plan-card{display:flex;flex-direction:column;gap:16px;min-width:0;padding:22px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(145deg,rgba(var(--glow-rgb),.075),rgba(var(--glow-rgb),.018) 62%);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+    .plan-card:hover{transform:translateY(-2px);border-color:var(--border-bright);box-shadow:0 16px 34px rgba(0,0,0,.16)}
+    .plan-badges{display:flex;flex-wrap:wrap;gap:7px}
+    .plan-badge{width:max-content;padding:6px 10px;border:1px solid var(--border-bright);border-radius:999px;background:rgba(var(--glow-rgb),.1);color:var(--gold-bright);font:650 .62rem/1.2 'Inter',sans-serif;letter-spacing:.065em;text-transform:uppercase}
+    .plan-badge--coming{border-color:var(--border);background:rgba(var(--glow-rgb),.035);color:var(--text-muted)}
+    .plan-card h3{margin:0;color:var(--text);font:500 1.2rem/1.25 'Fraunces',Georgia,serif;overflow-wrap:anywhere}
+    .plan-terms,.portal-dialog-terms{display:grid;justify-items:start;gap:10px;min-width:0;margin:0;padding:16px;border:1px solid rgba(var(--glow-rgb),.19);border-radius:14px;background:rgba(var(--glow-rgb),.045)}
+    .terms-capital{display:block;max-width:100%;color:var(--gold-bright);font:750 clamp(1.3rem,2.25vw,1.72rem)/1.12 'Inter',sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+    .terms-note{color:var(--text-muted);font:400 .72rem/1.55 'Inter',sans-serif;overflow-wrap:anywhere}
+    .terms-duration{display:inline-flex;max-width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,.025);color:var(--text);font:600 .7rem/1.2 'Inter',sans-serif;overflow-wrap:anywhere}
+    .plan-card p{margin:0;color:var(--text-muted);font-size:.8rem;line-height:1.72}
+    .plan-card .plan-action{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:50px;margin-top:auto;padding:12px 14px;border-color:var(--gold-bright);border-radius:12px;background:var(--gold-bright);box-shadow:0 8px 20px rgba(0,0,0,.15);color:#17120a;font-size:.76rem;font-weight:700;text-align:left}
+    .plan-action-icon{display:grid;width:26px;height:26px;flex:0 0 26px;place-items:center;border-radius:50%;background:rgba(23,18,10,.1);font-size:.85rem;transition:transform .2s ease,background .2s ease}
+    .plan-card .plan-action:hover:not(:disabled) .plan-action-icon{transform:translate(2px,-2px);background:rgba(23,18,10,.16)}
+    .plan-card .plan-action:focus-visible{outline:3px solid rgba(240,201,117,.55);outline-offset:3px}
+    .plan-card .plan-action:disabled{opacity:.55;cursor:not-allowed}
+    .custom-proposal-card{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:18px;padding:clamp(22px,3.2vw,30px);border-color:var(--border-bright);background:linear-gradient(115deg,rgba(var(--glow-rgb),.09),rgba(var(--glow-rgb),.025) 68%)}
+    .custom-proposal-copy{min-width:0}
+    .custom-proposal-copy h3{margin:0;color:var(--text);font:500 1.35rem/1.25 'Fraunces',Georgia,serif}
+    .custom-proposal-copy>p:last-child{max-width:650px;margin:9px 0 0;color:var(--text-muted);font-size:.8rem;line-height:1.7}
+    .custom-proposal-trigger{display:flex;align-items:center;justify-content:space-between;gap:20px;flex:0 0 auto;min-width:225px}
+    .custom-proposal-trigger span{font-size:1rem}
+    .custom-proposal-form{display:grid;gap:15px;margin-top:20px}
+    .custom-proposal-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .custom-proposal-field--wide{grid-column:1/-1}
+    .custom-amount-wrap{position:relative}
+    .custom-amount-wrap span{position:absolute;top:50%;left:13px;transform:translateY(-50%);color:var(--gold-bright);font-weight:700}
+    .custom-amount-wrap input{padding-left:31px}
+    .custom-proposal-help{margin:-2px 0 0;color:var(--text-muted);font-size:.66rem;line-height:1.5}
+    .custom-proposal-help[data-kind="error"]{color:#ff9a9a}
+    .custom-proposal-form [hidden]{display:none!important}
+    .custom-proposal-note{margin:0;padding:12px 14px;border:1px solid rgba(240,201,117,.24);border-radius:11px;background:rgba(240,201,117,.055);color:#e9d49b;font-size:.72rem;line-height:1.6}
+    .custom-proposal-form .portal-dialog-actions{margin-top:4px}
     .community-list{display:grid;gap:10px}
     .community-link{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;border:1px solid var(--border);border-radius:12px;color:var(--text);font-size:.77rem;text-decoration:none;transition:border-color .2s ease,background .2s ease}
     .community-link-copy{display:grid;gap:4px;min-width:0}
@@ -102,12 +136,12 @@
     .portal-dialog::backdrop{background:rgba(5,4,12,.78);backdrop-filter:blur(8px)}
     .portal-dialog-inner{box-sizing:border-box;width:100%;min-width:0;padding:clamp(22px,4vw,34px);overflow-wrap:anywhere}
     .portal-dialog h2{margin:0;color:var(--text);font:500 1.65rem/1.2 'Fraunces',Georgia,serif}
-    .portal-dialog-terms{margin:8px 0 16px;color:var(--gold-bright);font:500 .67rem/1.6 'JetBrains Mono',monospace}
+    .portal-dialog-terms{margin:14px 0 18px;padding:18px}
     .portal-dialog-copy{color:var(--text-muted);font-size:.8rem;line-height:1.75;overflow-wrap:anywhere}
     .portal-dialog-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:22px}
     .portal-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    @media(max-width:850px){.portal-auth-layout{grid-template-columns:1fr;gap:34px;max-width:680px;margin:0 auto}.portal-art{width:min(100%,380px);margin-top:25px}.portal-auth-card{max-width:530px;width:100%;margin:0 auto}.portal-dashboard-grid{grid-template-columns:1fr}.portal-dashboard-head{align-items:flex-start;flex-direction:column}.portal-account-actions{width:100%}}
-    @media(max-width:560px){.portal-main{padding:104px 0 55px}.portal-wrap{width:min(100% - 28px,1120px)}.portal-auth-layout{min-height:auto;gap:26px}.portal-intro h1{font-size:clamp(2.65rem,13vw,4.1rem)}.portal-intro>p{font-size:.9rem;margin-top:16px}.portal-art{width:min(100%,300px);margin:20px auto 0}.portal-auth-card{padding:23px 18px;border-radius:19px}.portal-dashboard-head h1{font-size:clamp(2.5rem,12vw,3.5rem)}.plan-grid{grid-template-columns:1fr}.portal-card{padding:22px 18px}.portal-status{align-items:flex-start}.portal-status::before{margin-top:4px}.portal-pending{margin-top:20px}.portal-account-actions .portal-signout{margin-left:auto}.portal-dialog{width:calc(100vw - 24px);max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:18px}.portal-dialog-inner{padding:22px 18px}.portal-dialog h2{font-size:1.4rem}.portal-dialog-actions{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch}.portal-dialog-actions button{width:100%;min-height:48px}}
+    @media(max-width:850px){.portal-auth-layout{grid-template-columns:1fr;gap:34px;max-width:680px;margin:0 auto}.portal-art{width:min(100%,380px);margin-top:25px}.portal-auth-card{max-width:530px;width:100%;margin:0 auto}.portal-dashboard-grid{grid-template-columns:1fr}.portal-dashboard-head{align-items:flex-start;flex-direction:column}.portal-account-actions{width:100%}.custom-proposal-card{align-items:stretch;flex-direction:column}.custom-proposal-trigger{width:100%;min-width:0}}
+    @media(max-width:560px){.portal-main{padding:104px 0 55px}.portal-wrap{width:min(100% - 28px,1120px)}.portal-auth-layout{min-height:auto;gap:26px}.portal-intro h1{font-size:clamp(2.65rem,13vw,4.1rem)}.portal-intro>p{font-size:.9rem;margin-top:16px}.portal-art{width:min(100%,300px);margin:20px auto 0}.portal-auth-card{padding:23px 18px;border-radius:19px}.portal-dashboard-head h1{font-size:clamp(2.5rem,12vw,3.5rem)}.plan-grid{grid-template-columns:1fr}.portal-card{padding:22px 18px}.portal-status{align-items:flex-start}.portal-status::before{margin-top:4px}.portal-pending{margin-top:20px}.portal-account-actions .portal-signout{margin-left:auto}.portal-dialog{width:calc(100vw - 24px);max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:18px}.portal-dialog-inner{padding:22px 18px}.portal-dialog h2{font-size:1.4rem}.portal-dialog-actions{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch}.portal-dialog-actions button{width:100%;min-height:48px}.custom-proposal-fields{grid-template-columns:1fr}.custom-proposal-field--wide{grid-column:auto}}
     @media(prefers-reduced-motion:reduce){.portal-art .orbit,.portal-art .signal{animation:none}}
   </style>
 </head>
@@ -256,8 +290,16 @@
         <section class="portal-card" style="margin-top:18px" aria-labelledby="plansTitle">
           <p class="panel-eyebrow">Explore pathways</p>
           <h2 id="plansTitle">Partnership options</h2>
-          <p class="portal-card-intro">Read about the available structures and register your interest. Selecting an option records a preference only; final terms are confirmed in your individual written agreement.</p>
+          <p class="portal-card-intro">Read about the available structures and register your interest. Choosing an option records a preference only.</p>
           <div class="plan-grid" id="planGrid"><div class="empty-state">Loading available partnership options…</div></div>
+        </section>
+        <section class="portal-card custom-proposal-card" aria-labelledby="customProposalHeading">
+          <div class="custom-proposal-copy">
+            <p class="panel-eyebrow">Your own structure</p>
+            <h3 id="customProposalHeading">Have a different partnership in mind?</h3>
+            <p>Suggest your preferred capital amount, period and withdrawal terms. The team will review your proposal and contact you by email.</p>
+          </div>
+          <button class="portal-submit custom-proposal-trigger" id="openCustomProposal" type="button">Propose a custom deal <span aria-hidden="true">↗</span></button>
         </section>
       </div>
     </section>
@@ -276,13 +318,84 @@
     <div class="portal-dialog-inner">
       <p class="panel-eyebrow">Partnership pathway</p>
       <h2 id="planDialogTitle">Partnership option</h2>
-      <p class="portal-dialog-terms" id="planDialogTerms"></p>
+      <div class="portal-dialog-terms" id="planDialogTerms"></div>
       <div class="portal-dialog-copy" id="planDialogDescription"></div>
       <p class="portal-form-message" id="interestMessage" aria-live="polite"></p>
       <div class="portal-dialog-actions">
         <button class="portal-secondary" id="closePlanDialog" type="button">Close</button>
         <button class="interest-button" id="expressInterestButton" type="button">Register interest</button>
       </div>
+    </div>
+  </dialog>
+
+  <dialog class="portal-dialog" id="customProposalDialog" aria-labelledby="customProposalTitle">
+    <div class="portal-dialog-inner">
+      <p class="panel-eyebrow">Custom partnership request</p>
+      <h2 id="customProposalTitle">Propose your preferred terms</h2>
+      <p class="portal-dialog-copy">Share the structure you have in mind. This is a proposal for review, not a commitment or an agreement.</p>
+      <form class="custom-proposal-form" id="customProposalForm">
+        <div class="custom-proposal-fields">
+          <label class="portal-field">Initial deposit amount in USD
+            <span class="custom-amount-wrap"><span aria-hidden="true">$</span><input id="customProposalDeposit" name="deposit_amount_usd" type="number" min="25000" step="1" inputmode="numeric" placeholder="25,000 minimum" aria-describedby="customDepositHelp" required></span>
+            <span class="custom-proposal-help" id="customDepositHelp">Minimum initial deposit: $25,000.</span>
+          </label>
+          <label class="portal-field">Target partnership amount in USD
+            <span class="custom-amount-wrap"><span aria-hidden="true">$</span><input id="customProposalTarget" name="target_amount_usd" type="number" min="25000" step="1" inputmode="numeric" placeholder="Enter target amount" aria-describedby="customTargetHelp" required></span>
+            <span class="custom-proposal-help" id="customTargetHelp">Target amount must be at least the initial deposit.</span>
+          </label>
+          <label class="portal-field">Preferred partnership period
+            <select id="customProposalDuration" name="duration" required>
+              <option value="" selected disabled>Select a period</option>
+              <option value="3 months">3 months</option>
+              <option value="6 months">6 months</option>
+              <option value="9 months">9 months</option>
+              <option value="1 year">1 year</option>
+              <option value="1 to 2 years">1 to 2 years</option>
+              <option value="custom">Other period</option>
+            </select>
+          </label>
+          <label class="portal-field" id="customDurationField" hidden>Specify the preferred period
+            <input id="customProposalDurationCustom" name="custom_duration" type="text" maxlength="80" placeholder="e.g. 18 months">
+          </label>
+          <label class="portal-field custom-proposal-field--wide">Withdrawal preference
+            <select id="customProposalWithdrawal" name="withdrawal_preference" required>
+              <option value="" selected disabled>Select a preference</option>
+              <option value="No withdrawals during the partnership">No withdrawals during the partnership</option>
+              <option value="At the end of the partnership period">At the end of the partnership period</option>
+              <option value="Every 3 months, subject to agreement">Every 3 months, subject to agreement</option>
+              <option value="Every 6 months, subject to agreement">Every 6 months, subject to agreement</option>
+              <option value="custom">Other withdrawal schedule</option>
+            </select>
+          </label>
+          <label class="portal-field custom-proposal-field--wide" id="customWithdrawalField" hidden>Describe the preferred withdrawal schedule
+            <input id="customProposalWithdrawalCustom" name="custom_withdrawal_schedule" type="text" maxlength="120" placeholder="Describe timing or conditions">
+          </label>
+          <label class="portal-field">Preferred trading approach
+            <select id="customProposalApproach" name="trading_approach">
+              <option value="Balanced">Balanced</option>
+              <option value="Active">Active</option>
+              <option value="Aggressive">Aggressive</option>
+              <option value="To be discussed">To be discussed</option>
+            </select>
+          </label>
+          <label class="portal-field">Reporting preference
+            <select id="customProposalReporting" name="reporting_preference">
+              <option value="Monthly updates">Monthly updates</option>
+              <option value="Quarterly updates">Quarterly updates</option>
+              <option value="To be agreed">To be agreed</option>
+            </select>
+          </label>
+          <label class="portal-field custom-proposal-field--wide">Additional terms for the team to consider (optional)
+            <textarea id="customProposalNotes" name="additional_terms" maxlength="2000" placeholder="Add any trading approach, reporting preferences or other terms you would like reviewed."></textarea>
+          </label>
+        </div>
+        <p class="custom-proposal-note">Any proposal is subject to review and, if accepted, a separate written agreement.</p>
+        <p class="portal-form-message" id="customProposalMessage" aria-live="polite"></p>
+        <div class="portal-dialog-actions">
+          <button class="portal-secondary" id="closeCustomProposal" type="button">Cancel</button>
+          <button class="interest-button" id="sendCustomProposal" type="submit">Send to the team for review</button>
+        </div>
+      </form>
     </div>
   </dialog>
 
@@ -309,6 +422,9 @@
       var interestSavedByPlan = {};
       var interestEmailPending = {};
       var startWithAccountCreation = new URLSearchParams(window.location.search).get('create-account') === '1';
+      var recoveryHashParams = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
+      var recoveryQueryParams = new URLSearchParams(window.location.search);
+      var isPasswordRecovery = recoveryHashParams.get('type') === 'recovery' || recoveryQueryParams.get('type') === 'recovery';
 
       var authView = document.getElementById('authView');
       var dashboardView = document.getElementById('dashboardView');
@@ -325,6 +441,7 @@
       var forgotButton = document.getElementById('forgotPasswordButton');
       var setupNote = document.getElementById('setupNote');
       var planDialog = document.getElementById('planDialog');
+      var customProposalDialog = document.getElementById('customProposalDialog');
 
       function setMessage(node, message, kind) {
         node.textContent = message || '';
@@ -424,18 +541,30 @@
         return (interests || []).some(function (item) { return item.plan_id === planId; });
       }
 
+      function renderPlanTerms(node, plan) {
+        var capitalRange = String(plan.capital_range || '').trim();
+        var match = capitalRange.match(/^(.*?)\s+\((.*)\)$/);
+        var capital = match ? match[1].trim() : capitalRange;
+        var note = match ? match[2].trim() : '';
+        node.replaceChildren();
+        addText(node, 'strong', 'terms-capital', capital || 'Capital terms to be confirmed');
+        if (note) addText(node, 'span', 'terms-note', note);
+        if (plan.duration) addText(node, 'span', 'terms-duration', 'Duration · ' + plan.duration);
+      }
+
       function openPlan(plan, interests) {
         selectedPlan = plan;
         document.getElementById('planDialogTitle').textContent = plan.name;
-        document.getElementById('planDialogTerms').textContent = (plan.capital_range || '') + (plan.duration ? ' · ' + plan.duration : '');
+        renderPlanTerms(document.getElementById('planDialogTerms'), plan);
         document.getElementById('planDialogDescription').textContent = plan.details || plan.summary || 'Details will be confirmed by the team.';
         var already = hasInterest(plan.id, interests);
         interestSavedByPlan[plan.id] = already;
         var retryEmail = Boolean(interestEmailPending[plan.id]);
+        var comingSoon = plan.status === 'coming_soon';
         var button = document.getElementById('expressInterestButton');
-        button.disabled = false;
-        button.textContent = retryEmail ? 'Retry email alert' : already ? 'Resend team notification' : 'Register interest';
-        setMessage(document.getElementById('interestMessage'), retryEmail ? 'Your preference is saved, but the email alert did not send. Retry the alert below.' : already ? 'Your interest is already recorded. You can resend the notification to the team below.' : 'This records a preference only. It is not a commitment or a partnership agreement.', retryEmail ? 'warning' : '');
+        button.disabled = comingSoon;
+        button.textContent = comingSoon ? 'Coming soon' : retryEmail ? 'Retry email alert' : already ? 'Resend team notification' : 'Register interest';
+        setMessage(document.getElementById('interestMessage'), comingSoon ? 'This partnership option is coming soon and is not open for interest yet.' : retryEmail ? 'Your preference is saved, but the email alert did not send. Retry the alert below.' : already ? 'Your interest is already recorded. You can resend the notification to the team below.' : 'This records a preference only. It is not a commitment.', comingSoon || retryEmail || !already ? 'warning' : '');
         planDialog.showModal();
       }
 
@@ -451,17 +580,29 @@
           plansById[plan.id] = plan;
           var card = document.createElement('article');
           card.className = 'plan-card';
+          if (plan.badge || plan.status === 'coming_soon') {
+            var badges = document.createElement('div');
+            badges.className = 'plan-badges';
+            if (plan.badge) addText(badges, 'span', 'plan-badge', plan.badge);
+            if (plan.status === 'coming_soon') addText(badges, 'span', 'plan-badge plan-badge--coming', 'Coming Soon');
+            card.appendChild(badges);
+          }
           addText(card, 'h3', '', plan.name);
           var terms = document.createElement('div');
           terms.className = 'plan-terms';
-          addText(terms, 'span', '', plan.capital_range);
-          addText(terms, 'span', '', plan.duration);
+          renderPlanTerms(terms, plan);
           card.appendChild(terms);
           addText(card, 'p', '', plan.summary);
           var action = document.createElement('button');
           action.type = 'button';
           action.className = 'plan-action';
-          action.textContent = hasInterest(plan.id, interests) ? 'View · interest recorded' : 'Read partnership details';
+          var actionLabel = plan.status === 'coming_soon' ? 'View coming soon details' : hasInterest(plan.id, interests) ? 'View · interest recorded' : 'Read partnership details';
+          action.appendChild(document.createTextNode(actionLabel));
+          var actionIcon = document.createElement('span');
+          actionIcon.className = 'plan-action-icon';
+          actionIcon.setAttribute('aria-hidden', 'true');
+          actionIcon.textContent = '↗';
+          action.appendChild(actionIcon);
           action.addEventListener('click', function () { openPlan(plan, interests); });
           card.appendChild(action);
           grid.appendChild(card);
@@ -528,7 +669,7 @@
         }
 
         var results = await Promise.all([
-          client.from('partnership_plans').select('id, name, capital_range, duration, summary, details, sort_order').eq('active', true).order('sort_order'),
+          client.from('partnership_plans').select('id, name, capital_range, duration, summary, details, sort_order, badge, status').eq('active', true).order('sort_order'),
           client.from('investor_partnerships').select('id, plan_id, plan_name, capital_amount, status, start_date, end_date').eq('user_id', user.id).order('created_at', { ascending: false }),
           client.from('partnership_interests').select('id, plan_id, status, created_at').eq('user_id', user.id).order('created_at', { ascending: false }),
           client.from('partner_community_access').select('id, community_name, community_url, description').eq('user_id', user.id).order('created_at', { ascending: false })
@@ -552,6 +693,7 @@
       }
 
       function showResetForm() {
+        isPasswordRecovery = true;
         authView.hidden = false;
         dashboardView.hidden = true;
         pendingView.hidden = true;
@@ -560,6 +702,9 @@
         authTitle.textContent = 'Choose a new password';
         document.querySelector('.auth-tabs').hidden = true;
         setMessage(document.getElementById('resetMessage'), '', '');
+        if (window.location.hash || window.location.search) {
+          window.history.replaceState(null, '', window.location.pathname);
+        }
       }
 
       function restoreAuthForm() {
@@ -588,6 +733,57 @@
       });
       document.getElementById('closePlanDialog').addEventListener('click', function () { planDialog.close(); });
       planDialog.addEventListener('click', function (event) { if (event.target === planDialog) planDialog.close(); });
+      var customProposalForm = document.getElementById('customProposalForm');
+      var customDepositInput = document.getElementById('customProposalDeposit');
+      var customTargetInput = document.getElementById('customProposalTarget');
+      var customDurationSelect = document.getElementById('customProposalDuration');
+      var customWithdrawalSelect = document.getElementById('customProposalWithdrawal');
+
+      function syncCustomProposalFields() {
+        var customDuration = customDurationSelect.value === 'custom';
+        var customWithdrawal = customWithdrawalSelect.value === 'custom';
+        var customDurationInput = document.getElementById('customProposalDurationCustom');
+        var customWithdrawalInput = document.getElementById('customProposalWithdrawalCustom');
+        document.getElementById('customDurationField').hidden = !customDuration;
+        document.getElementById('customWithdrawalField').hidden = !customWithdrawal;
+        customDurationInput.required = customDuration;
+        customWithdrawalInput.required = customWithdrawal;
+      }
+
+      function updateCustomProposalAmountValidation() {
+        var depositAmount = Number(customDepositInput.value);
+        var targetAmount = Number(customTargetInput.value);
+        var depositHelp = document.getElementById('customDepositHelp');
+        var targetHelp = document.getElementById('customTargetHelp');
+        var depositInvalid = customDepositInput.value !== '' && depositAmount < 25000;
+        customDepositInput.setCustomValidity(depositInvalid ? 'Minimum initial deposit amount is $25,000.' : '');
+        depositHelp.textContent = depositInvalid ? 'Minimum initial deposit is $25,000. Enter at least this amount.' : 'Minimum initial deposit: $25,000.';
+        depositHelp.dataset.kind = depositInvalid ? 'error' : '';
+
+        var targetMinimum = depositAmount >= 25000 ? depositAmount : 25000;
+        customTargetInput.min = String(targetMinimum);
+        var targetInvalid = customTargetInput.value !== '' && targetAmount < targetMinimum;
+        customTargetInput.setCustomValidity(targetInvalid ? 'The target amount must be at least the initial deposit amount.' : '');
+        targetHelp.textContent = targetInvalid ? 'Target amount must be at least the initial deposit of $' + targetMinimum.toLocaleString('en-US') + '.' : 'Target amount must be at least the initial deposit.';
+        targetHelp.dataset.kind = targetInvalid ? 'error' : '';
+      }
+
+      customDepositInput.addEventListener('input', updateCustomProposalAmountValidation);
+      customTargetInput.addEventListener('input', updateCustomProposalAmountValidation);
+      customDurationSelect.addEventListener('change', syncCustomProposalFields);
+      customWithdrawalSelect.addEventListener('change', syncCustomProposalFields);
+      document.getElementById('openCustomProposal').addEventListener('click', function () {
+        customProposalForm.reset();
+        syncCustomProposalFields();
+        updateCustomProposalAmountValidation();
+        setMessage(document.getElementById('customProposalMessage'), '', '');
+        var button = document.getElementById('sendCustomProposal');
+        button.disabled = false;
+        button.textContent = 'Send to the team for review';
+        customProposalDialog.showModal();
+      });
+      document.getElementById('closeCustomProposal').addEventListener('click', function () { customProposalDialog.close(); });
+      customProposalDialog.addEventListener('click', function (event) { if (event.target === customProposalDialog) customProposalDialog.close(); });
 
       authForm.addEventListener('submit', async function (event) {
         event.preventDefault();
@@ -673,6 +869,7 @@
         var button = document.getElementById('expressInterestButton');
         if (!client || !activeUser || !selectedPlan) return;
         var planId = selectedPlan.id;
+        if (selectedPlan.status === 'coming_soon') return;
         var emailWasSent = false;
         button.disabled = true;
         button.textContent = interestSavedByPlan[planId] ? 'Sending email alert…' : 'Saving interest…';
@@ -741,6 +938,88 @@
       }
       document.getElementById('expressInterestButton').addEventListener('click', registerInterest);
 
+      customProposalForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        var message = document.getElementById('customProposalMessage');
+        var button = document.getElementById('sendCustomProposal');
+        if (!client || !activeUser) {
+          setMessage(message, 'Please sign in to send a custom proposal.', 'error');
+          return;
+        }
+        var depositAmount = Number(customDepositInput.value);
+        var targetAmount = Number(customTargetInput.value);
+        var durationChoice = customDurationSelect.value;
+        var customDuration = document.getElementById('customProposalDurationCustom').value.trim();
+        var duration = durationChoice === 'custom' ? customDuration : durationChoice;
+        var withdrawalChoice = customWithdrawalSelect.value;
+        var customWithdrawal = document.getElementById('customProposalWithdrawalCustom').value.trim();
+        var withdrawal = withdrawalChoice === 'custom' ? 'Other schedule: ' + customWithdrawal : withdrawalChoice;
+        var approach = document.getElementById('customProposalApproach').value;
+        var reporting = document.getElementById('customProposalReporting').value;
+        var notes = document.getElementById('customProposalNotes').value.trim();
+        updateCustomProposalAmountValidation();
+        if (!Number.isFinite(depositAmount) || depositAmount < 25000) {
+          setMessage(message, 'The minimum initial deposit is $25,000.', 'error');
+          customDepositInput.focus();
+          return;
+        }
+        if (!Number.isFinite(targetAmount) || targetAmount < depositAmount) {
+          setMessage(message, 'The target partnership amount must be at least the initial deposit amount.', 'error');
+          customTargetInput.focus();
+          return;
+        }
+        if (!duration || !withdrawal) {
+          setMessage(message, 'Choose a partnership period and withdrawal preference.', 'error');
+          return;
+        }
+        var profileName = activeProfile && activeProfile.full_name ? activeProfile.full_name : (activeUser.email || 'Investor').split('@')[0];
+        var proposalPayload = {
+          _subject: 'Forex 2027 Custom Partnership Proposal for Review',
+          _template: 'table',
+          _captcha: 'false',
+          _honey: '',
+          _url: window.location.origin + window.location.pathname,
+          _replyto: activeUser.email || '',
+          name: profileName,
+          email: activeUser.email || '',
+          'Proposal type': 'Custom partnership proposal',
+          'Initial deposit amount in USD': depositAmount.toLocaleString('en-US'),
+          'Target partnership amount in USD': targetAmount.toLocaleString('en-US'),
+          'Preferred partnership period': duration,
+          'Withdrawal preference': withdrawal,
+          'Preferred trading approach': approach,
+          'Reporting preference': reporting,
+          'Additional terms': notes || 'None provided',
+          'Review note': 'This is a proposal for review only. It is not a commitment.',
+          'Submitted at': new Date().toISOString()
+        };
+        button.disabled = true;
+        button.textContent = 'Sending proposal…';
+        setMessage(message, '', '');
+        try {
+          var response = await fetch('https://formsubmit.co/ajax/pbsforex2027@pm.me', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(proposalPayload)
+          });
+          var result = {};
+          try { result = await response.json(); } catch (parseError) {}
+          var accepted = result.success === true || result.success === 'true' || result.ok === true;
+          if (!response.ok || !accepted) {
+            throw new Error(result.message || result.error || ('The email service returned HTTP ' + response.status + '.'));
+          }
+          setMessage(message, 'Your custom proposal has been sent to the team for review. They will contact you by email. This is not a commitment.', 'success');
+          customProposalForm.reset();
+          syncCustomProposalFields();
+          updateCustomProposalAmountValidation();
+          button.textContent = 'Sent for review';
+        } catch (error) {
+          setMessage(message, 'We could not send your proposal. ' + (error && error.message ? error.message : 'Please try again.'), 'error');
+          button.disabled = false;
+          button.textContent = 'Try sending again';
+        }
+      });
+
       async function signOut() {
         if (client) await client.auth.signOut();
         activeUser = null;
@@ -760,7 +1039,7 @@
         setupNote.textContent = 'The Supabase client did not load. Check the internet connection and try again.';
       } else {
         client.auth.onAuthStateChange(function (event, session) {
-          if (event === 'PASSWORD_RECOVERY') {
+          if (event === 'PASSWORD_RECOVERY' || (isPasswordRecovery && session && session.user)) {
             showResetForm();
             return;
           }

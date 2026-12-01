@@ -3567,7 +3567,7 @@
                         <div class="eyebrow">2027 Private Capital Partnership</div>
                         <h1>Building a Trading <br><em>Operation Together.</em></h1>
                         <p class="hero-lead">A selective 2027 opportunity for qualified capital partners, with proposed
-                            commitments from $50,000 and partnership terms discussed during shortlisting.</p>
+                            commitments from $20,000 and partnership terms discussed during shortlisting.</p>
                         <div class="hero-ctas"><button class="btn btn-primary" data-start>Apply now <span
                                     class="arrow">↗</span></button><a class="text-link" href="#programme">Explore the
                                 programme <span>↓</span></a></div>
@@ -3745,7 +3745,7 @@
                 <div class="wrap stat-row">
                     <div class="stat-item"><span>Partnership positions</span><strong class="gold">Available</strong>
                     </div>
-                    <div class="stat-item"><span>Proposed commitments</span><strong>$50,000–$1,000,000</strong></div>
+                    <div class="stat-item"><span>Proposed commitments</span><strong>$20,000–$3,000,000+</strong></div>
                     <div class="stat-item"><span>Application status</span><strong class="gold">Applications
                             open</strong></div>
                 </div>
@@ -4004,11 +4004,12 @@
                     placeholder="Search name, email or reference" aria-label="Search applications"><select
                     class="select-input" id="adminCapital" aria-label="Filter by capital range">
                     <option value="">All capital ranges</option>
-                    <option>$25,000–$50,000</option>
-                    <option>$50,000–$75,000</option>
-                    <option>$75,000–$100,000</option>
+                    <option>$20,000–$50,000</option>
+                    <option>$50,000–$100,000</option>
                     <option>$100,000–$250,000</option>
-                    <option>Above $250,000</option>
+                    <option>$250,000–$500,000</option>
+                    <option>$500,000–$1,000,000</option>
+                    <option>$1,000,000–$3,000,000+</option>
                 </select><select class="select-input" id="adminStatus" aria-label="Filter by status">
                     <option value="">All statuses</option>
                     <option>Under Review</option>
@@ -4057,12 +4058,12 @@
             {section: 'personal', key: 'whatsapp', title: 'What is your WhatsApp number?', type: 'tel', placeholder: '+1 555 010 2040', required: false, autocomplete: 'tel', note: 'Optional. If provided, include your international country code.'},
             {section: 'personal', key: 'country', title: 'Which country do you currently reside in?', type: 'select', placeholder: 'Select your country', required: true},
             {section: 'personal', key: 'occupation', title: 'What is your current occupation?', ...choices(['Business owner / Entrepreneur', 'Corporate professional', 'Self-employed', 'Investor', 'Trader', 'Other']), required: true, followup: {when: 'Other', key: 'occupationOther', title: 'What is your occupation?', type: 'text', placeholder: 'Tell us your current occupation', required: true}},
-            {section: 'capital', key: 'capitalAvailable', title: 'What is your current available investment capital?', ...choices(['$25,000–$50,000', '$50,000–$75,000', '$75,000–$100,000', '$100,000–$250,000', 'Above $250,000']), required: true},
-            {section: 'capital', key: 'capitalAllocation', title: 'How much capital would you potentially consider allocating to this partnership?', ...choices(['$25,000', '$50,000', '$75,000', '$100,000', 'More than $100,000', 'Undecided']), required: true},
+            {section: 'capital', key: 'capitalAvailable', title: 'What is your current available investment capital?', ...choices(['$20,000–$50,000', '$50,000–$100,000', '$100,000–$250,000', '$250,000–$500,000', '$500,000–$1,000,000', '$1,000,000–$3,000,000+']), required: true},
+            {section: 'capital', key: 'capitalAllocation', title: 'How much capital would you potentially consider allocating to this partnership?', ...choices(['$20,000–$50,000', '$50,000–$100,000', '$100,000–$250,000', '$250,000–$500,000', '$500,000–$1,000,000', '$1,000,000–$3,000,000+', 'Undecided']), required: true},
             {section: 'capital', key: 'capitalSource', title: 'What is the primary source of your investment capital?', ...choices(['Business ownership / Business profits', 'Employment income', 'Existing investments', 'Forex / Financial market profits', 'Real estate', 'Other legitimate sources']), required: true, followup: {when: 'Other legitimate sources', key: 'capitalSourceOther', title: 'Please briefly describe the source of your capital.', type: 'text', placeholder: 'Describe the source', required: true}},
             {section: 'capital', key: 'capitalAccess', title: 'How long have you had access to this capital?', ...choices(['Less than 6 months', '6–12 months', '1–3 years', 'More than 3 years']), required: true},
             {section: 'capital', key: 'capitalOwnership', title: 'Is the capital you intend to allocate entirely your own?', ...choices(['Yes, entirely my own', 'No, it belongs to another individual or entity', 'It is jointly owned', 'Other']), required: true, followup: {when: ['No, it belongs to another individual or entity', 'It is jointly owned', 'Other'], key: 'authorityExplanation', title: 'Please explain your authority to participate with this capital.', type: 'textarea', placeholder: 'Briefly describe who owns the funds and your authority to participate.', required: true}},
-            {section: 'partnership', key: 'partnershipPreference', title: 'Which partnership would you be most interested in if shortlisted?', ...choices(['$100,000–$1,000,000 · 1 year', '$50,000–$100,000 · 6 months to 1 year', 'More partnership options will be reviewed if I am shortlisted']), required: true},
+            {section: 'partnership', key: 'partnershipPreference', title: 'Which partnership would you be most interested in if shortlisted?', ...choices(['Strategic Capital Partnership · $100,000–$1,000,000 · 1 year', 'Growth Capital Partnership · $50,000–$100,000 · 6 months to 1 year']), required: true},
             {section: 'trading', key: 'marketHistory', title: 'Have you previously invested in Forex or other financial markets?', ...choices(['Yes, actively', 'Yes, occasionally', 'No, this would be my first experience']), required: true},
             {section: 'trading', key: 'experienceLevel', title: 'How would you describe your trading or investment experience?', ...choices(['Beginner', 'Intermediate', 'Experienced', 'Professional']), required: true},
             {section: 'trading', key: 'workedWithManager', title: 'Have you previously worked with a private trader, fund manager or investment firm?', ...choices(['Yes', 'No']), required: true},
