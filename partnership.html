@@ -3446,74 +3446,38 @@
         .draft-save-status{font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--muted);margin:10px 0 0}.draft-storage-note{font-size:11px;color:var(--muted);line-height:1.7;margin:16px 0 0;padding-left:13px;border-left:1px solid var(--line2)}
         @media(max-width:640px){.resume-draft-card{align-items:flex-start;flex-direction:column;padding:16px}.resume-draft-actions{width:100%;flex-wrap:wrap}.resume-draft-actions .btn{flex:1}.draft-save-status{font-size:8px}}
 
-        /* Shared site page transition loader */
-        .page-loader{position:fixed;top:0;left:0;right:0;height:3px;z-index:2000;opacity:0;pointer-events:none;transition:opacity .25s ease}
-        .page-loader.active{opacity:1}
-        .page-loader-svg{width:100%;height:100%;display:block}
-        .page-loader-track{fill:rgba(var(--glow-rgb),.15)}
-        .page-loader-fill{fill:var(--gold2);filter:drop-shadow(0 0 6px rgba(var(--glow-rgb),.85));transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.4,0,.2,1)}
-        .page-loader-mask{position:fixed;inset:0;z-index:1990;background:rgba(0,0,0,.55);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility 0s linear .3s}
-        .page-loader-mask.active{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s ease}
-        .loader-3d{position:relative;width:108px;height:108px;perspective:320px}
-        .loader-ring-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform-style:preserve-3d}
-        .loader-ring-a{animation:loaderSpinA 1.5s linear infinite}
-        .loader-ring-b{animation:loaderSpinB 2.1s linear infinite}
-        .loader-ring-c{animation:loaderSpinC 2.7s linear infinite}
-        @keyframes loaderSpinA{from{transform:rotateX(64deg) rotateZ(0deg)}to{transform:rotateX(64deg) rotateZ(360deg)}}
-        @keyframes loaderSpinB{from{transform:rotateX(64deg) rotateY(60deg) rotateZ(0deg)}to{transform:rotateX(64deg) rotateY(60deg) rotateZ(-360deg)}}
-        @keyframes loaderSpinC{from{transform:rotateX(64deg) rotateY(120deg) rotateZ(0deg)}to{transform:rotateX(64deg) rotateY(120deg) rotateZ(360deg)}}
-        .loader-ring-stroke{fill:none;stroke:url(#loaderGrad);stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(var(--glow-rgb),.9))}
-        .loader-stop-a{stop-color:var(--gold2)}
-        .loader-stop-b{stop-color:var(--amber)}
-        .loader-dot{fill:var(--gold2);filter:drop-shadow(0 0 5px rgba(var(--glow-rgb),.95))}
-        .loader-dot-b{fill:var(--gold);opacity:.85}
-        .loader-dot-c{fill:var(--amber);opacity:.7}
-        .loader-core-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:loaderPulse 1.4s ease-in-out infinite}
-        .loader-core{fill:url(#loaderGrad);filter:drop-shadow(0 0 8px rgba(var(--glow-rgb),.95))}
-        @keyframes loaderPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.75}}
-        @media(prefers-reduced-motion:reduce){.loader-ring-a,.loader-ring-b,.loader-ring-c,.loader-core-svg{animation-duration:.01ms;animation-iteration-count:1}}
 
     </style>
+    <style>.choice-card a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}.choice-card a:hover{color:var(--text)}</style>
+    <!-- Shared skeleton loading styles -->
+    <link rel="stylesheet" href="skeleton.css">
 </head>
 
 <body>
-<div class="page-loader" id="pageLoader" aria-hidden="true">
-    <svg class="page-loader-svg" viewBox="0 0 100 4" preserveAspectRatio="none">
-        <rect class="page-loader-track" x="0" y="0" width="100" height="4"></rect>
-        <rect class="page-loader-fill" id="pageLoaderFill" x="0" y="0" width="100" height="4"></rect>
-    </svg>
-</div>
-<div class="page-loader-mask" id="pageLoaderMask" aria-hidden="true">
-    <div class="loader-3d">
-        <svg class="loader-ring-svg loader-ring-a" viewBox="0 0 100 100">
-            <defs><linearGradient id="loaderGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop class="loader-stop-a" offset="0%"></stop><stop class="loader-stop-b" offset="100%"></stop></linearGradient></defs>
-            <circle class="loader-ring-stroke" cx="50" cy="50" r="42" stroke-width="1.5" opacity="0.35"></circle>
-            <circle class="loader-dot loader-dot-a" cx="92" cy="50" r="5"></circle>
-        </svg>
-        <svg class="loader-ring-svg loader-ring-b" viewBox="0 0 100 100">
-            <circle class="loader-ring-stroke" cx="50" cy="50" r="42" stroke-width="1.2" opacity="0.3"></circle>
-            <circle class="loader-dot loader-dot-b" cx="92" cy="50" r="4.2"></circle>
-        </svg>
-        <svg class="loader-ring-svg loader-ring-c" viewBox="0 0 100 100">
-            <circle class="loader-ring-stroke" cx="50" cy="50" r="42" stroke-width="1" opacity="0.22"></circle>
-            <circle class="loader-dot loader-dot-c" cx="92" cy="50" r="3.5"></circle>
-        </svg>
-        <svg class="loader-core-svg" viewBox="0 0 100 100"><circle class="loader-core" cx="50" cy="50" r="7"></circle></svg>
+
+<!-- ============ SKELETON OVERLAY: page-load placeholder shaped like this page (skeleton.css / skeleton.js) ============ -->
+<div class="sk-overlay" aria-hidden="true">
+  <div class="sk-nav"><div class="sk-wrap sk-nav-inner" style="max-width:none;width:min(var(--max,1180px),calc(100% - 48px));padding:0">
+    <div class="sk-row"><span class="sk sk-circle" style="width:32px;height:32px"></span><span class="sk sk-line sk-hide-mobile" style="width:150px;margin:0"></span></div>
+    <div class="sk-row sk-hide-tablet"><span class="sk sk-pill" style="width:100px;height:32px"></span><span class="sk sk-pill" style="width:76px;height:32px"></span><span class="sk sk-pill" style="width:170px;height:32px"></span><span class="sk sk-pill" style="width:130px;height:32px"></span></div>
+    <div class="sk-row"><span class="sk sk-circle" style="width:40px;height:40px"></span><span class="sk sk-circle" style="width:40px;height:40px"></span><span class="sk sk-pill sk-hide-mobile" style="width:128px;height:42px"></span></div>
+  </div></div>
+  <div class="sk-wrap" style="max-width:none;width:min(var(--max,1180px),calc(100% - 48px));padding:118px 0 0">
+    <div class="sk-grid-2" style="--sk-cols:1.02fr .98fr;gap:56px;align-items:center">
+      <div>
+        <span class="sk sk-line" style="width:230px"></span>
+        <span class="sk sk-title" style="width:56%;height:clamp(2.4rem,5.6vw,4.4rem);margin-top:22px"></span>
+        <span class="sk sk-title" style="width:60%;height:clamp(2.4rem,5.6vw,4.4rem)"></span>
+        <span class="sk sk-title" style="width:96%;height:clamp(2.4rem,5.6vw,4.4rem);margin-bottom:26px"></span>
+        <span class="sk sk-line" style="width:96%"></span>
+        <span class="sk sk-line" style="width:90%"></span>
+        <span class="sk sk-line" style="width:58%;margin-bottom:34px"></span>
+        <div class="sk-row"><span class="sk sk-pill" style="width:150px"></span><span class="sk sk-pill" style="width:170px"></span></div>
+      </div>
+      <span class="sk sk-block sk-hide-tablet" style="aspect-ratio:588/460;border-radius:28px"></span>
     </div>
+  </div>
 </div>
-<script>
-(function () {
-    try {
-        if (sessionStorage.getItem('pb-transition-start')) {
-            document.getElementById('pageLoader').classList.add('active');
-            document.getElementById('pageLoaderMask').classList.add('active');
-            var fillEl = document.getElementById('pageLoaderFill');
-            fillEl.style.transition = 'none';
-            fillEl.style.transform = 'scaleX(0.7)';
-        }
-    } catch (err) { /* Ignore unavailable session storage. */ }
-})();
-</script>
 
     <div class="site-shell" id="landingExperience">
         <header class="topbar">
@@ -4039,6 +4003,8 @@
             value="table"><input type="hidden" name="_captcha" value="false"><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true"
             style="display:none"></form>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <!-- Shared skeleton loading behaviour (before the page script, which uses PBSkeleton) -->
+    <script src="skeleton.js"></script>
     <script>
         /*
           APPLICATION DELIVERY
@@ -4078,7 +4044,8 @@
             {section: 'final', key: 'formalAgreement', title: 'Are you willing to review and sign a formal written agreement outlining the commercial arrangement, capital custody, risks, fees, withdrawal rights and responsibilities before participating?', ...choices(['Yes', 'No']), required: true},
             {section: 'final', key: 'referralSource', title: 'How did you hear about Forex 2027?', ...choices(['Praise Banks Forex community', 'Telegram', 'Instagram', 'YouTube', 'Personal referral', 'Other']), required: true, followup: {when: 'Other', key: 'referralSourceOther', title: 'Where did you hear about Forex 2027?', type: 'text', placeholder: 'Please specify.', required: true}},
             {section: 'final', key: 'entryFeeWilling', title: 'If shortlisted and approved to proceed, would you be willing to pay the entry fee before beginning a partnership?', ...choices(['Yes, subject to reviewing the written terms', 'No']), required: true, note: 'The entry fee is separate from trading capital and is intended to confirm readiness to proceed. It will be fully refunded at the end of the agreed partnership term. The amount, recipient and complete written terms will be provided before you decide whether to pay. A yes answer does not commit you to pay; payment does not guarantee acceptance or returns. No payment is collected with this application.'},
-            {section: 'final', key: 'accurate', title: 'Do you confirm that the information supplied in this application is accurate, that you are applying voluntarily, and that you understand your answers will be sent to the Praisebanks Studios team for review?', type: 'checkbox', option: 'I confirm that the information above is accurate, I am applying voluntarily, and I understand my answers will be sent to the Praisebanks Studios team for review.', required: true}
+            {section: 'final', key: 'accurate', title: 'Do you confirm that the information supplied in this application is accurate, that you are applying voluntarily, and that you understand your answers will be sent to the Praisebanks Studios team for review?', type: 'checkbox', option: 'I confirm that the information above is accurate, I am applying voluntarily, and I understand my answers will be sent to the Praisebanks Studios team for review.', required: true},
+            {section: 'final', key: 'termsAccepted', title: 'Do you agree to the Terms and Conditions and Privacy Policy?', type: 'checkbox', option: 'I agree to the Terms and Conditions and the Privacy Policy.', optionHtml: 'I agree to the <a href="t&amp;c.html" target="_blank" rel="noopener">Terms and Conditions</a> and the <a href="privacypolicy.html" target="_blank" rel="noopener">Privacy Policy</a>.', note: 'Both documents open in a new tab, so your application progress is kept.', required: true}
         ];
         const countryList = `Afghanistan|Albania|Algeria|Andorra|Angola|Antigua and Barbuda|Argentina|Armenia|Australia|Austria|Azerbaijan|Bahamas|Bahrain|Bangladesh|Barbados|Belarus|Belgium|Belize|Benin|Bhutan|Bolivia|Bosnia and Herzegovina|Botswana|Brazil|Brunei|Bulgaria|Burkina Faso|Burundi|Cabo Verde|Cambodia|Cameroon|Canada|Central African Republic|Chad|Chile|China|Colombia|Comoros|Congo|Costa Rica|Côte d’Ivoire|Croatia|Cuba|Cyprus|Czechia|Democratic Republic of the Congo|Denmark|Djibouti|Dominica|Dominican Republic|Ecuador|Egypt|El Salvador|Equatorial Guinea|Eritrea|Estonia|Eswatini|Ethiopia|Fiji|Finland|France|Gabon|Gambia|Georgia|Germany|Ghana|Greece|Grenada|Guatemala|Guinea|Guinea-Bissau|Guyana|Haiti|Honduras|Hungary|Iceland|India|Indonesia|Iran|Iraq|Ireland|Israel|Italy|Jamaica|Japan|Jordan|Kazakhstan|Kenya|Kiribati|Kosovo|Kuwait|Kyrgyzstan|Laos|Latvia|Lebanon|Lesotho|Liberia|Libya|Liechtenstein|Lithuania|Luxembourg|Madagascar|Malawi|Malaysia|Maldives|Mali|Malta|Marshall Islands|Mauritania|Mauritius|Mexico|Micronesia|Moldova|Monaco|Mongolia|Montenegro|Morocco|Mozambique|Myanmar|Namibia|Nauru|Nepal|Netherlands|New Zealand|Nicaragua|Niger|Nigeria|North Korea|North Macedonia|Norway|Oman|Pakistan|Palau|Palestine|Panama|Papua New Guinea|Paraguay|Peru|Philippines|Poland|Portugal|Qatar|Romania|Russia|Rwanda|Saint Kitts and Nevis|Saint Lucia|Saint Vincent and the Grenadines|Samoa|San Marino|Sao Tome and Principe|Saudi Arabia|Senegal|Serbia|Seychelles|Sierra Leone|Singapore|Slovakia|Slovenia|Solomon Islands|Somalia|South Africa|South Korea|South Sudan|Spain|Sri Lanka|Sudan|Suriname|Sweden|Switzerland|Syria|Taiwan|Tajikistan|Tanzania|Thailand|Timor-Leste|Togo|Tonga|Trinidad and Tobago|Tunisia|Turkey|Turkmenistan|Tuvalu|Uganda|Ukraine|United Arab Emirates|United Kingdom|United States|Uruguay|Uzbekistan|Vanuatu|Vatican City|Venezuela|Vietnam|Yemen|Zambia|Zimbabwe`;
         const sectionTransitions = {capital: {title: 'LET’S TALK ABOUT CAPITAL.', description: 'The following questions help us understand your financial capacity and determine whether the proposed partnership aligns with your circumstances.'}, partnership: {title: 'A PARTNERSHIP TO CONSIDER.', description: 'If shortlisted, which proposed commitment and term would you be most interested in? Further partnership options and details may be reviewed at that stage.'}, trading: {title: 'UNDERSTANDING YOUR MARKET EXPERIENCE.', description: 'We would like to understand your familiarity with financial markets and your previous experience with trading or investment arrangements.'}, risk: {title: 'ALIGNING EXPECTATIONS.', description: 'Forex trading involves substantial financial risk. Understanding your objectives and ability to tolerate losses is an important part of the qualification process.'}, final: {title: 'ALMOST THERE.', description: 'A few final declarations help us understand your readiness for a structured and documented arrangement.'}};
@@ -4101,17 +4068,17 @@
         function welcomeMarkup() {return `<div class="step-kicker">Forex 2027 / Private Capital Partnership</div><h1 class="step-title">A considered first step.</h1><p class="step-description">This private qualification application takes about 8–10 minutes. Your responses help us understand your circumstances, experience and objectives before any invitation is considered.</p><div class="transition-card"><p>We ask one question at a time, and you can return to earlier answers before submitting. Your application will be sent to the Praisebanks Studios team for review. There’s no need to rush: your answers are saved automatically in this browser, so you can return later and continue where you left off. On a shared device, remember to clear your draft when you’re finished.</p></div><div class="form-actions"><button class="btn btn-quiet" type="button" data-back-home>← Return to programme</button><button class="btn btn-primary" type="button" data-next>Begin application <span class="arrow">→</span></button></div>`}
         function transitionMarkup(step) {const t = sectionTransitions[step.section]; return `<div class="step-kicker">Section ${sections[step.section]}</div><h1 class="step-title">${t.title}</h1><div class="transition-card"><p>${t.description}</p></div><div class="form-actions"><button class="btn btn-quiet" type="button" data-back>← Back</button><button class="btn btn-primary" type="button" data-next>Continue <span class="arrow">→</span></button></div>`}
         function questionMarkup(step) {
-            const q = step.question, required = q.required !== false; let field = ''; if (q.type === 'choice') {field = `<div class="choice-list" role="radiogroup" aria-label="${esc(q.title)}">${q.options.map((v, i) => `<label class="choice-option"><input type="radio" name="answer" value="${esc(v)}" ${answers[q.key] === v ? 'checked' : ''}><span class="choice-card">${esc(v)}</span></label>`).join('')}</div>`} else if (q.type === 'select') {const opts = countryList.split('|'); field = `<select class="select-input" id="answer" name="answer" aria-label="${esc(q.title)}"><option value="">${esc(q.placeholder)}</option>${opts.map(v => `<option ${answers[q.key] === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>`} else if (q.type === 'textarea') {field = `<textarea class="textarea-input" id="answer" name="answer" placeholder="${esc(q.placeholder || '')}" ${required ? 'required' : ''}>${esc(answers[q.key] || '')}</textarea>`} else if (q.type === 'checkbox') {field = `<div class="choice-list"><label class="choice-option"><input type="checkbox" id="answer" name="answer" ${answers[q.key] === true ? 'checked' : ''}><span class="choice-card">${esc(q.option)}</span></label></div>`} else {field = `<input class="text-input" id="answer" name="answer" type="${q.type}" value="${esc(answers[q.key] || '')}" placeholder="${esc(q.placeholder || '')}" autocomplete="${q.autocomplete || 'off'}" ${required ? 'required' : ''} ${q.type === 'email' ? 'inputmode="email"' : ''}>`}
+            const q = step.question, required = q.required !== false; let field = ''; if (q.type === 'choice') {field = `<div class="choice-list" role="radiogroup" aria-label="${esc(q.title)}">${q.options.map((v, i) => `<label class="choice-option"><input type="radio" name="answer" value="${esc(v)}" ${answers[q.key] === v ? 'checked' : ''}><span class="choice-card">${esc(v)}</span></label>`).join('')}</div>`} else if (q.type === 'select') {const opts = countryList.split('|'); field = `<select class="select-input" id="answer" name="answer" aria-label="${esc(q.title)}"><option value="">${esc(q.placeholder)}</option>${opts.map(v => `<option ${answers[q.key] === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>`} else if (q.type === 'textarea') {field = `<textarea class="textarea-input" id="answer" name="answer" placeholder="${esc(q.placeholder || '')}" ${required ? 'required' : ''}>${esc(answers[q.key] || '')}</textarea>`} else if (q.type === 'checkbox') {field = `<div class="choice-list"><label class="choice-option"><input type="checkbox" id="answer" name="answer" ${answers[q.key] === true ? 'checked' : ''}><span class="choice-card">${q.optionHtml ? `<span>${q.optionHtml}</span>` : esc(q.option)}</span></label></div>`} else {field = `<input class="text-input" id="answer" name="answer" type="${q.type}" value="${esc(answers[q.key] || '')}" placeholder="${esc(q.placeholder || '')}" autocomplete="${q.autocomplete || 'off'}" ${required ? 'required' : ''} ${q.type === 'email' ? 'inputmode="email"' : ''}>`}
             return `<div class="step-kicker">${sections[step.section]}</div><h1 class="question-label" id="questionTitle">${esc(q.title)}</h1>${q.note ? `<p class="field-note">${esc(q.note)}</p>` : ''}<div class="field-wrap">${q.type === 'choice' || q.type === 'checkbox' ? '' : `<label class="field-label" for="answer">${q.type === 'select' ? 'Country' : q.type === 'textarea' ? 'Your response' : 'Your answer'}${required ? '' : ' · Optional'}</label>`}${field}<div class="field-error" id="fieldError" aria-live="polite"></div></div><div class="form-actions"><button class="btn btn-quiet" type="button" data-back>← Back</button><div class="actions-right"><button class="btn btn-primary" type="button" data-next>Continue <span class="arrow">→</span></button></div></div>`
         }
         function answerFor(q) {let value = answers[q.key]; if (q.type === 'checkbox') return value ? 'Confirmed' : 'Not confirmed'; if (Array.isArray(value)) return value.join(', '); return value || '—'}
-        function reviewMarkup() {const groups = {}; for (const q of questions) {if (q.key === 'accurate') continue; const val = answers[q.key]; if (q.required === false && !val) continue; if (q.followup) {const cond = Array.isArray(q.followup.when) ? q.followup.when.includes(val) : val === q.followup.when; if (cond) {const f = q.followup; if (answers[f.key]) {groups[q.section] ??= []; groups[q.section].push({key: f.key, title: f.title, value: answers[f.key]})} } } groups[q.section] ??= []; groups[q.section].push({key: q.key, title: q.title, value: answerFor(q)})} const groupMarkup = Object.entries(groups).map(([section, rows]) => `<section class="review-group"><div class="review-group-head"><strong>${sections[section]}</strong></div>${rows.map(r => `<div class="review-answer"><div class="review-q">${esc(r.title)}</div><div class="review-val">${esc(r.value)}</div><button class="edit-answer" type="button" data-edit="${esc(r.key)}">Edit</button></div>`).join('')}</section>`).join(''); return `<div class="review-head"><div class="step-kicker">Final step / Application review</div><h1 class="step-title">REVIEW YOUR APPLICATION</h1><p class="step-description">Check your answers below. Select Edit beside any response to update it. Submitting sends your application to the Praisebanks Studios team for review.</p></div>${groupMarkup}<div class="review-submit"><p>By submitting, you confirm that your information is accurate and that you are applying voluntarily. Do not submit identity documents or payment. No payment is collected with this application.</p><div class="submit-error" id="submitError" role="alert"></div><div class="review-submit-row"><button class="btn btn-quiet" type="button" data-back>← Back</button><button class="btn btn-primary" type="button" id="submitApplication">Submit application <span class="arrow">↗</span></button></div></div>`}
+        function reviewMarkup() {const groups = {}; for (const q of questions) {if (q.key === 'accurate' || q.key === 'termsAccepted') continue; const val = answers[q.key]; if (q.required === false && !val) continue; if (q.followup) {const cond = Array.isArray(q.followup.when) ? q.followup.when.includes(val) : val === q.followup.when; if (cond) {const f = q.followup; if (answers[f.key]) {groups[q.section] ??= []; groups[q.section].push({key: f.key, title: f.title, value: answers[f.key]})} } } groups[q.section] ??= []; groups[q.section].push({key: q.key, title: q.title, value: answerFor(q)})} const groupMarkup = Object.entries(groups).map(([section, rows]) => `<section class="review-group"><div class="review-group-head"><strong>${sections[section]}</strong></div>${rows.map(r => `<div class="review-answer"><div class="review-q">${esc(r.title)}</div><div class="review-val">${esc(r.value)}</div><button class="edit-answer" type="button" data-edit="${esc(r.key)}">Edit</button></div>`).join('')}</section>`).join(''); return `<div class="review-head"><div class="step-kicker">Final step / Application review</div><h1 class="step-title">REVIEW YOUR APPLICATION</h1><p class="step-description">Check your answers below. Select Edit beside any response to update it. Submitting sends your application to the Praisebanks Studios team for review.</p></div>${groupMarkup}<div class="review-submit"><p>By submitting, you confirm that your information is accurate and that you are applying voluntarily. Do not submit identity documents or payment. No payment is collected with this application.</p><div class="submit-error" id="submitError" role="alert"></div><div class="review-submit-row"><button class="btn btn-quiet" type="button" data-back>← Back</button><button class="btn btn-primary" type="button" id="submitApplication">Submit application <span class="arrow">↗</span></button></div></div>`}
         function wireStep(step) {const next = host.querySelector('[data-next]'); if (next) next.addEventListener('click', () => {if (step.kind === 'question' || step.kind === 'followup') {if (!validateQuestion(step.question)) return } stepIndex++; saveDraft(); renderStep()}); const back = host.querySelector('[data-back]'); if (back) back.addEventListener('click', () => {stepIndex = Math.max(0, stepIndex - 1); saveDraft(); renderStep()}); const backHome = host.querySelector('[data-back-home]'); if (backHome) backHome.addEventListener('click', goHome); host.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => {const key = b.dataset.edit; steps = buildSteps(); let idx = steps.findIndex(s => (s.kind === 'question' || s.kind === 'followup') && s.question.key === key); if (idx >= 0) {stepIndex = idx; saveDraft(); renderStep()} })); const submit = host.querySelector('#submitApplication'); if (submit) submit.addEventListener('click', submitApplication); host.querySelectorAll('input,select,textarea').forEach(el => {const persist = () => {const err = host.querySelector('#fieldError'); if (err) err.textContent = ''; saveCurrentAnswer(step)}; el.addEventListener('input', persist); el.addEventListener('change', persist)})}
         function validateQuestion(q) {const err = document.getElementById('fieldError'); let value; if (q.type === 'choice') value = host.querySelector('input[name="answer"]:checked')?.value || ''; else if (q.type === 'checkbox') value = host.querySelector('#answer')?.checked || false; else value = host.querySelector('#answer')?.value?.trim() || ''; if (q.required !== false && !value) {err.textContent = q.type === 'checkbox' ? 'Please confirm before continuing.' : 'Please provide an answer to continue.'; return false} if (q.type === 'email' && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {err.textContent = 'Enter a valid email address.'; return false} if (q.type === 'tel' && value && value.replace(/\D/g, '').length < 7) {err.textContent = 'Enter a valid phone number with country code.'; return false} answers[q.key] = value; saveDraft(); return true}
         async function submitApplication() {const button = document.getElementById('submitApplication'), error = document.getElementById('submitError'), form = document.getElementById('cl-enquiry-form'); error.style.display = 'block'; button.disabled = true; button.innerHTML = 'Submitting…'; error.textContent = ''; const submittedAt = new Date().toISOString(); const stamp = submittedAt.slice(0, 10).replace(/-/g, ''); const suffix = Math.random().toString(36).slice(2, 8).toUpperCase(); const reference = 'FX27-' + stamp + '-' + suffix; const payload = {_subject: 'Forex 2027 — New Private Partnership Application', _template: 'table', _captcha: 'false', _honey: '', _replyto: answers.email, name: answers.fullName, email: answers.email, 'Programme': 'Forex 2027 Private Capital Partnership', 'Application reference': reference, 'Submission date': submittedAt}; Object.entries(answers).forEach(([key, value]) => {if (key === 'fullName' || key === 'email' || value === '' || value === undefined) return; payload[questionLabel(key)] = value === true ? 'Confirmed' : value === false ? 'No' : Array.isArray(value) ? value.join(', ') : value}); try {const endpoint = form.action.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/'); const res = await fetch(endpoint, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(payload)}); let data = {}; try {data = await res.json()} catch (e) { } const failed = data.success === false || data.success === 'false' || data.ok === false; if (!res.ok || failed) throw new Error(); showConfirmation({reference, submittedAt, email: answers.email})} catch (e) {error.textContent = location.protocol === 'file:' ? 'This local preview cannot submit applications. Open the published website to submit your application.' : 'We could not submit your application right now. Your answers remain saved on this browser. Please try again shortly.'} finally {button.disabled = false; button.innerHTML = 'Submit application <span class="arrow">↗</span>'} }
         function showAdmin() {document.body.classList.add('immersive'); landing.style.display = 'none'; app.style.display = 'none'; confirmView.style.display = 'none'; adminView.style.display = 'block'; history.replaceState(null, '', location.pathname + location.search + '#admin'); window.scrollTo(0, 0); loadAdmin()}
         function setToast(msg) {const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3200)}
-        async function loadAdmin() {if (!API.adminApplications) {document.getElementById('adminNotice').textContent = 'Administrator tools are not connected. Configure the protected review API and enforce server-side administrator authentication before use.'; document.getElementById('adminList').innerHTML = '<div class="admin-empty">No data is loaded. Connect the protected administrator service to view applications.</div>'; return } const list = document.getElementById('adminList'); list.innerHTML = '<div class="admin-empty">Loading applications…</div>'; try {const u = new URL(API.adminApplications, location.href); const search = document.getElementById('adminSearch').value.trim(), capital = document.getElementById('adminCapital').value, status = document.getElementById('adminStatus').value; if (search) u.searchParams.set('q', search); if (capital) u.searchParams.set('capital', capital); if (status) u.searchParams.set('status', status); const res = await fetch(u, {credentials: 'same-origin', headers: {Accept: 'application/json'}}); if (!res.ok) throw new Error('Review service unavailable.'); const data = await res.json(); adminRows = data.applications || []; filteredAdmin = adminRows; renderAdminList()} catch (e) {list.innerHTML = `<div class="admin-empty">${esc(e.message)} Check that you are signed in through the protected administrator service.</div>`} }
+        async function loadAdmin() {if (!API.adminApplications) {document.getElementById('adminNotice').textContent = 'Administrator tools are not connected. Configure the protected review API and enforce server-side administrator authentication before use.'; document.getElementById('adminList').innerHTML = '<div class="admin-empty">No data is loaded. Connect the protected administrator service to view applications.</div>'; return } const list = document.getElementById('adminList'); const listState = window.PBSkeleton ? PBSkeleton.region(list, {type: 'rows', count: 5}) : null; if (listState) listState.loading(); try {const u = new URL(API.adminApplications, location.href); const search = document.getElementById('adminSearch').value.trim(), capital = document.getElementById('adminCapital').value, status = document.getElementById('adminStatus').value; if (search) u.searchParams.set('q', search); if (capital) u.searchParams.set('capital', capital); if (status) u.searchParams.set('status', status); const req = fetch(u, {credentials: 'same-origin', headers: {Accept: 'application/json'}}); const res = await (window.PBSkeleton ? PBSkeleton.withTimeout(req) : req); if (!res.ok) throw new Error('Review service unavailable.'); const data = await res.json(); adminRows = data.applications || []; filteredAdmin = adminRows; renderAdminList(); if (listState) listState.ready()} catch (e) {const msg = (e.message === 'timeout' ? 'The review service took too long to respond.' : e.message) + ' Check that you are signed in through the protected administrator service.'; if (listState) listState.error(msg, loadAdmin); else list.innerHTML = `<div class="admin-empty">${esc(msg)}</div>`} }
         function renderAdminList() {const list = document.getElementById('adminList'); if (!filteredAdmin.length) {list.innerHTML = '<div class="admin-empty">No applications match these filters.</div>'; return } list.innerHTML = filteredAdmin.map((a, i) => `<button class="applicant-row ${selectedAdmin?.id === a.id ? 'active' : ''}" data-row="${i}"><strong>${esc(a.name || a.answers?.fullName || 'Applicant')}</strong><span>${esc(a.reference || 'No reference')} · ${esc(a.capitalRange || a.answers?.capitalAvailable || 'Capital not specified')} · ${esc(a.status || 'Under Review')}</span></button>`).join(''); list.querySelectorAll('[data-row]').forEach(b => b.addEventListener('click', () => {selectedAdmin = filteredAdmin[Number(b.dataset.row)]; renderAdminDetail()}))}
         function renderAdminDetail() {const d = document.getElementById('adminDetail'), a = selectedAdmin; if (!a) {d.innerHTML = '<div class="admin-empty">Select an applicant to review their answers.</div>'; return } const answersObj = a.answers || {}; d.innerHTML = `<h2>${esc(a.name || answersObj.fullName || 'Applicant')}</h2><p class="admin-contact">${esc(a.reference || '')} · ${esc(a.email || answersObj.email || '')} · Submitted ${esc(a.submittedAt ? new Date(a.submittedAt).toLocaleString() : 'date unavailable')}</p><div class="admin-fields"><label>Status<select class="select-input" id="detailStatus"><option ${a.status === 'Under Review' ? 'selected' : ''}>Under Review</option><option ${a.status === 'Shortlisted' ? 'selected' : ''}>Shortlisted</option><option ${a.status === 'Not Selected' ? 'selected' : ''}>Not Selected</option></select></label><label>Capital range<input class="text-input" value="${esc(a.capitalRange || answersObj.capitalAvailable || '')}" readonly></label><label style="grid-column:1/-1">Internal notes<textarea id="detailNotes" placeholder="Private review notes">${esc(a.notes || '')}</textarea></label></div><div class="admin-actions"><button class="btn btn-outline" id="saveReview">Save review</button><button class="btn btn-primary" id="sendInvite" ${a.status === 'Shortlisted' ? '' : 'disabled'}>Send shortlist invitation</button></div><div class="admin-answers">${Object.entries(answersObj).map(([k, v]) => `<div class="admin-answer"><span>${esc(questionLabel(k))}</span><span>${esc(Array.isArray(v) ? v.join(', ') : v === true ? 'Confirmed' : v === false ? 'No' : v || '—')}</span></div>`).join('')}</div>`; document.getElementById('detailStatus').addEventListener('change', e => {document.getElementById('sendInvite').disabled = e.target.value !== 'Shortlisted'}); document.getElementById('saveReview').addEventListener('click', () => saveAdminReview(a)); document.getElementById('sendInvite').addEventListener('click', () => sendAdminInvite(a))}
         function questionLabel(key) {for (const q of questions) {if (q.key === key) return q.title; if (q.followup?.key === key) return q.followup.title} return key}
@@ -4125,68 +4092,7 @@
 
         document.querySelectorAll('[data-start]').forEach(b => b.addEventListener('click', beginApplication)); document.querySelectorAll('[data-home]').forEach(b => b.addEventListener('click', e => {e.preventDefault(); goHome()})); document.querySelectorAll('[data-admin-link]').forEach(b => b.addEventListener('click', e => {e.preventDefault(); showAdmin()})); document.getElementById('adminRefresh').addEventListener('click', loadAdmin); document.getElementById('adminExport').addEventListener('click', exportAdmin); let searchTimer; document.getElementById('adminSearch').addEventListener('input', () => {clearTimeout(searchTimer); searchTimer = setTimeout(loadAdmin, 300)}); document.getElementById('adminCapital').addEventListener('change', loadAdmin); document.getElementById('adminStatus').addEventListener('change', loadAdmin); if (location.hash === '#admin') showAdmin();
     </script>
-<script>
-(function () {
-    var loader = document.getElementById('pageLoader');
-    var fill = document.getElementById('pageLoaderFill');
-    var mask = document.getElementById('pageLoaderMask');
-    if (!loader || !fill) return;
-    var storageKey = 'pb-transition-start';
-    var minimumVisibleMs = 500;
-    var holdAfterCompleteMs = 200;
-    function setFill(scale, animated) {
-        fill.style.transition = animated ? 'transform .35s cubic-bezier(.4,0,.2,1)' : 'none';
-        fill.style.transform = 'scaleX(' + scale + ')';
-    }
-    function showLoader() {
-        loader.classList.add('active');
-        if (mask) mask.classList.add('active');
-    }
-    function hideLoader() {
-        loader.classList.remove('active');
-        if (mask) mask.classList.remove('active');
-    }
-    function readStorage() { try { return sessionStorage.getItem(storageKey); } catch (err) { return null; } }
-    function writeStorage(value) { try { sessionStorage.setItem(storageKey, value); } catch (err) {} }
-    function clearStorage() { try { sessionStorage.removeItem(storageKey); } catch (err) {} }
-    function isInternalPageLink(link) {
-        if (!link || !link.getAttribute) return false;
-        var href = link.getAttribute('href');
-        if (!href || href.charAt(0) === '#') return false;
-        if (href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0) return false;
-        if (link.target === '_blank' || link.hasAttribute('download')) return false;
-        if (href.indexOf('http://') === 0 || href.indexOf('https://') === 0) return false;
-        return /\.html(\?.*)?(#.*)?$/i.test(href);
-    }
-    document.addEventListener('click', function (event) {
-        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        var link = event.target.closest ? event.target.closest('a') : null;
-        if (!isInternalPageLink(link)) return;
-        event.preventDefault();
-        writeStorage(String(Date.now()));
-        showLoader();
-        setFill(0, false);
-        void fill.offsetWidth;
-        requestAnimationFrame(function () { setFill(.55, true); });
-        setTimeout(function () { window.location.href = link.href; }, 120);
-    });
-    var startedAt = readStorage();
-    if (startedAt) {
-        window.addEventListener('load', function () {
-            var elapsed = Date.now() - Number(startedAt);
-            var remaining = Math.max(minimumVisibleMs - elapsed, 0);
-            setTimeout(function () {
-                setFill(1, true);
-                setTimeout(function () {
-                    hideLoader();
-                    clearStorage();
-                    setTimeout(function () { setFill(0, false); }, 300);
-                }, holdAfterCompleteMs);
-            }, remaining);
-        });
-    }
-})();
-</script>
+
 
 </body>
 

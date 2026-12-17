@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="purple" data-mode="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Praisebanks Studios</title>
+<meta name="description" content="How Praisebanks Studios collects, uses and protects your personal information.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='38%25' cy='32%25' r='75%25'%3E%3Cstop offset='0%25' stop-color='%23b79bf5'/%3E%3Cstop offset='100%25' stop-color='%236d4fbf'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230b0a08'/%3E%3Ccircle cx='32' cy='32' r='19' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="skeleton.css">
+<style>
+/* ==========================================================================
+   LEGAL DOCUMENT PAGE — Privacy Policy / Terms and Conditions
+   A single readable column; colours come from shared.css theme variables.
+   ========================================================================== */
+.doc{ max-width: 760px; margin: 0 auto; padding: 84px 24px 96px; }
+.doc-head{ margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+.doc-head .eyebrow{ margin-bottom: 16px; }
+.doc-head h1{ text-align: left; margin: 0 0 18px; font-size: clamp(2.2rem, 5.5vw, 3.6rem); }
+.doc-intro{ color: var(--text-muted); font-size: 1.02rem; line-height: 1.65; margin-bottom: 18px; }
+.doc-meta{ font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; letter-spacing: 0.06em; color: var(--text-muted); }
+.doc-meta strong{ color: var(--text); font-weight: 500; }
+.doc-dot{ margin: 0 10px; opacity: .5; }
+
+/* Contents */
+.doc-toc{ margin: 0 0 48px; padding: 22px 24px; border: 1px solid var(--border); border-radius: 18px; background: var(--panel); }
+.doc-toc summary{ cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); list-style: none; }
+.doc-toc summary::-webkit-details-marker{ display: none; }
+.doc-toc summary::after{ content: '+'; float: right; color: var(--text-muted); }
+.doc-toc[open] summary::after{ content: '–'; }
+.doc-toc ol{ list-style: none; margin-top: 16px; columns: 2; column-gap: 28px; }
+.doc-toc li{ break-inside: avoid; padding: 5px 0; }
+.doc-toc a{ font-size: 0.88rem; color: var(--text-muted); transition: color .2s ease; }
+.doc-toc a:hover{ color: var(--gold-bright); }
+
+/* Body copy */
+.doc-body{ font-size: 1rem; line-height: 1.75; color: var(--text); }
+.doc-body h2{
+  font-family: 'Fraunces', serif; font-weight: 500; font-size: clamp(1.35rem, 2.6vw, 1.65rem);
+  line-height: 1.3; margin: 52px 0 16px; padding-top: 8px; scroll-margin-top: 96px;
+}
+.doc-body h2:first-child{ margin-top: 0; }
+.doc-body h3{ font-size: 1.05rem; font-weight: 600; margin: 28px 0 10px; color: var(--gold-bright); }
+.doc-body p{ margin: 0 0 16px; color: var(--text-muted); }
+.doc-body p strong, .doc-body li strong{ color: var(--text); font-weight: 600; }
+.doc-body ul{ margin: 0 0 20px; padding: 0; list-style: none; }
+.doc-body li{ position: relative; padding-left: 22px; margin-bottom: 8px; color: var(--text-muted); }
+.doc-body li::before{
+  content: ''; position: absolute; left: 4px; top: .72em; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold); opacity: .8;
+}
+.doc-body a{ color: var(--gold-bright); text-decoration: underline; text-underline-offset: 3px; }
+
+.doc-foot{ margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; align-items: center; }
+.doc-foot p{ font-size: 0.85rem; color: var(--text-muted); }
+.doc-foot a{ font-size: 0.85rem; color: var(--gold-bright); }
+.doc-foot a:hover{ text-decoration: underline; text-underline-offset: 3px; }
+
+/* Brand-only nav (as on the tip page) */
+.nav-back{ font-family:'JetBrains Mono', monospace; font-size: 0.78rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--text-muted); padding: 9px 16px; border-radius: 999px; border: 1px solid var(--border); transition: color .2s ease, background .2s ease, border-color .2s ease; }
+.nav-back:hover{ color: var(--text); background: rgba(var(--glow-rgb),0.08); border-color: var(--border-bright); }
+.nav-back .short{ display: none; }
+
+@media (max-width: 620px){
+  .doc{ padding: 56px 20px 72px; }
+  .doc-toc ol{ columns: 1; }
+  .nav-back{ padding: 8px 12px; font-size: 0.7rem; }
+  .nav-back .full{ display: none; }
+  .nav-back .short{ display: inline; }
+}
+@media print{
+  nav, footer, .doc-toc, .sk-overlay{ display: none !important; }
+  body{ padding-top: 0; background: #fff !important; color: #000; }
+  .doc-body p, .doc-body li{ color: #000; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ SKELETON OVERLAY: page-load placeholder shaped like this page (skeleton.css / skeleton.js) ============ -->
+<div class="sk-overlay" aria-hidden="true">
+  <div class="sk-nav"><div class="sk-wrap sk-nav-inner">
+    <div class="sk-row"><span class="sk sk-circle" style="width:32px;height:32px"></span><span class="sk sk-line sk-hide-mobile" style="width:150px;margin:0"></span></div>
+    <div class="sk-row"><span class="sk sk-pill" style="width:130px;height:36px"></span><span class="sk sk-circle" style="width:42px;height:42px"></span><span class="sk sk-circle" style="width:42px;height:42px"></span></div>
+  </div></div>
+  <div style="max-width:760px;margin:0 auto;padding:84px 24px 0">
+    <span class="sk sk-line" style="width:180px"></span>
+    <span class="sk sk-title" style="width:70%;height:clamp(2.2rem,5.5vw,3.4rem);margin:18px 0 22px"></span>
+    <span class="sk sk-line" style="width:92%"></span>
+    <span class="sk sk-line" style="width:40%;margin-bottom:40px"></span>
+    <span class="sk sk-block" style="height:64px;border-radius:18px;margin-bottom:48px"></span>
+    <span class="sk sk-title" style="width:45%;height:1.6rem;margin-bottom:18px"></span>
+    <span class="sk sk-line"></span><span class="sk sk-line" style="width:96%"></span><span class="sk sk-line" style="width:88%"></span><span class="sk sk-line" style="width:60%"></span>
+  </div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="brand"><span class="mark"></span><span class="name">Praisebanks Studios</span></a>
+    <div class="nav-right">
+      <a href="index.html" class="nav-back"><span class="full">← Back to site</span><span class="short">← Back</span></a>
+      <button class="palette-toggle" id="paletteToggle" aria-label="Switch color theme between gold and purple">
+        <svg class="icon-to-gold" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#e8b84b"/></svg>
+        <svg class="icon-to-purple" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#a78bfa"/></svg>
+      </button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.4 4.4l1.7 1.7M17.9 17.9l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.4 19.6l1.7-1.7M17.9 6.1l1.7-1.7"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.7A8.5 8.5 0 1 1 9.3 3.5a7 7 0 0 0 11.2 11.2Z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="doc">
+  <header class="doc-head">
+    <p class="eyebrow">Praisebanks Studios · Legal</p>
+    <h1>Privacy Policy</h1>
+    <p class="doc-intro">How Praisebanks Studios collects, uses and protects your personal information.</p>
+    <p class="doc-meta"><strong>Effective Date:</strong> 17 December 2026<span class="doc-dot">·</span><strong>Last Updated:</strong> 17 December 2026</p>
+  </header>
+
+  <details class="doc-toc" open>
+    <summary>Contents</summary>
+    <ol>
+          <li><a href="#1-introduction">1. Introduction</a></li>
+          <li><a href="#2-data-controller">2. Data Controller</a></li>
+          <li><a href="#3-information-we-may-collect">3. Information We May Collect</a></li>
+          <li><a href="#4-how-we-use-personal-information">4. How We Use Personal Information</a></li>
+          <li><a href="#5-lawful-basis-for-processing">5. Lawful Basis for Processing</a></li>
+          <li><a href="#6-artificial-intelligence-and-automated-processing">6. Artificial Intelligence and Automated Processing</a></li>
+          <li><a href="#7-third-party-services-and-processors">7. Third-Party Services and Processors</a></li>
+          <li><a href="#8-external-fonts-scripts-and-embedded-resources">8. External Fonts, Scripts and Embedded Resources</a></li>
+          <li><a href="#9-analytics-session-recording-and-website-monitoring">9. Analytics, Session Recording and Website Monitoring</a></li>
+          <li><a href="#10-data-sharing-and-disclosure">10. Data Sharing and Disclosure</a></li>
+          <li><a href="#11-international-data-transfers">11. International Data Transfers</a></li>
+          <li><a href="#12-data-storage-and-security">12. Data Storage and Security</a></li>
+          <li><a href="#13-user-uploads-and-file-storage">13. User Uploads and File Storage</a></li>
+          <li><a href="#14-data-retention">14. Data Retention</a></li>
+          <li><a href="#15-children-s-privacy">15. Children's Privacy</a></li>
+          <li><a href="#16-data-subject-rights">16. Data Subject Rights</a></li>
+          <li><a href="#17-how-to-exercise-your-privacy-rights">17. How to Exercise Your Privacy Rights</a></li>
+          <li><a href="#18-data-breaches-and-security-incidents">18. Data Breaches and Security Incidents</a></li>
+          <li><a href="#19-cookies-and-consent-management">19. Cookies and Consent Management</a></li>
+          <li><a href="#20-marketing-communications">20. Marketing Communications</a></li>
+          <li><a href="#21-third-party-websites">21. Third-Party Websites</a></li>
+          <li><a href="#22-do-not-track-and-browser-preferences">22. Do Not Track and Browser Preferences</a></li>
+          <li><a href="#23-self-harm-emergency-and-sensitive-disclosures">23. Self-Harm, Emergency and Sensitive Disclosures</a></li>
+          <li><a href="#24-changes-to-this-privacy-policy">24. Changes to This Privacy Policy</a></li>
+          <li><a href="#25-contact-and-complaints">25. Contact and Complaints</a></li>
+    </ol>
+  </details>
+
+  <article class="doc-body">
+        <h2 id="1-introduction">1. Introduction</h2>
+        <p>Praise Banks Studios ("we", "us", "our" or "the Company") respects your privacy and is committed to protecting personal information entrusted to us.</p>
+        <p>This Privacy Policy explains how we collect, use, process, store, disclose, transfer and protect personal information when you visit our website, interact with our services, submit information or communicate with us.</p>
+        <p>We are committed to handling personal information responsibly and in accordance with applicable data protection laws, including the Nigeria Data Protection Act 2023 (NDPA), where applicable.</p>
+        <p>By using our website, you acknowledge that you have read this Privacy Policy.</p>
+        <p>Where a particular processing activity requires your consent, we will seek that consent separately.</p>
+        <h2 id="2-data-controller">2. Data Controller</h2>
+        <p>For the purposes of applicable data protection legislation, Praise Banks Studios is responsible for determining how and why personal information is processed through its website and services, except where another organisation independently determines those purposes.</p>
+        <p><strong>Data Controller:</strong> Praise Banks Studios<br>
+        <strong>Website:</strong> [Insert official website URL]<br>
+        <strong>Contact Email:</strong> [Insert privacy/contact email]<br>
+        <strong>Country of Operation:</strong> Nigeria</p>
+        <p>For privacy-related enquiries, data requests or complaints, please contact us using the details above.</p>
+        <h2 id="3-information-we-may-collect">3. Information We May Collect</h2>
+        <p>Depending on the features you use, we may collect the following categories of information.</p>
+        <h3>3.1 Information You Provide Directly</h3>
+        <p>This may include:</p>
+        <ul>
+          <li>Full name.</li>
+          <li>Email address.</li>
+          <li>Telephone number.</li>
+          <li>Account registration details.</li>
+          <li>Information submitted through contact forms.</li>
+          <li>Messages and correspondence.</li>
+          <li>Purchase and transaction references.</li>
+          <li>Information submitted when requesting support.</li>
+          <li>Content, files or documents uploaded through supported features.</li>
+        </ul>
+        <p>You are responsible for ensuring that information you provide is accurate and lawful to submit.</p>
+        <h3>3.2 Automatically Collected Information</h3>
+        <p>When you visit our website, certain technical information may be processed automatically by our website infrastructure or service providers.</p>
+        <p>This may include:</p>
+        <ul>
+          <li>Internet Protocol (IP) address.</li>
+          <li>Browser type and version.</li>
+          <li>Operating system.</li>
+          <li>Device information.</li>
+          <li>Approximate location derived from technical information.</li>
+          <li>Pages visited.</li>
+          <li>Referring website.</li>
+          <li>Date and time of access.</li>
+          <li>Error reports and diagnostic information.</li>
+          <li>Security and server logs.</li>
+        </ul>
+        <p>This information may be necessary for website functionality, security, troubleshooting and service improvement.</p>
+        <h3>3.3 Cookies and Similar Technologies</h3>
+        <p>We may use cookies, browser storage, pixels and similar technologies.</p>
+        <p>These technologies may be used to:</p>
+        <ul>
+          <li>Maintain website functionality.</li>
+          <li>Remember user preferences.</li>
+          <li>Maintain login sessions.</li>
+          <li>Improve website performance.</li>
+          <li>Understand general website usage.</li>
+          <li>Detect suspicious activity.</li>
+          <li>Support analytics and marketing, where enabled.</li>
+        </ul>
+        <p>Strictly necessary technologies may operate without separate consent where legally permitted.</p>
+        <p>Non-essential analytics, advertising and tracking technologies will only be activated where the required legal basis and consent have been established.</p>
+        <p>You may change your preferences through our cookie controls or your browser settings.</p>
+        <h2 id="4-how-we-use-personal-information">4. How We Use Personal Information</h2>
+        <p>We may process personal information for the following purposes:</p>
+        <ul>
+          <li>To operate and maintain our website.</li>
+          <li>To create and manage user accounts, where available.</li>
+          <li>To respond to enquiries and customer support requests.</li>
+          <li>To provide requested products and services.</li>
+          <li>To process payments and maintain transaction records.</li>
+          <li>To communicate important service updates.</li>
+          <li>To prevent fraud, abuse and unauthorised access.</li>
+          <li>To maintain website security.</li>
+          <li>To troubleshoot technical issues.</li>
+          <li>To comply with legal obligations.</li>
+          <li>To improve our products, services and user experience.</li>
+          <li>To protect our legal rights and resolve disputes.</li>
+        </ul>
+        <p>We will not intentionally use personal information for purposes incompatible with the purposes disclosed to you without establishing an appropriate lawful basis.</p>
+        <h2 id="5-lawful-basis-for-processing">5. Lawful Basis for Processing</h2>
+        <p>Under the Nigeria Data Protection Act 2023, personal information must be processed on a recognised lawful basis.</p>
+        <p>Depending on the circumstances, we may rely on:</p>
+        <p><strong>Consent:</strong> Where you have freely and specifically agreed to a particular processing activity.</p>
+        <p><strong>Contractual necessity:</strong> Where processing is necessary to provide a service or fulfil an agreement with you.</p>
+        <p><strong>Legal obligation:</strong> Where processing is required to comply with applicable laws.</p>
+        <p><strong>Legitimate interests:</strong> Where processing is necessary for legitimate business or security purposes and does not override your fundamental rights and freedoms.</p>
+        <p><strong>Vital interests or other recognised grounds:</strong> Where applicable under relevant legislation.</p>
+        <p>We will identify and document the appropriate lawful basis for relevant processing activities.</p>
+        <p>You may withdraw consent at any time where processing relies on consent. Withdrawal does not invalidate processing lawfully conducted before withdrawal.</p>
+        <h2 id="6-artificial-intelligence-and-automated-processing">6. Artificial Intelligence and Automated Processing</h2>
+        <p>Praise Banks Studios may use artificial intelligence and automated technologies to develop, maintain or improve certain website features and services.</p>
+        <p>Examples may include:</p>
+        <ul>
+          <li>AI-assisted content creation.</li>
+          <li>Automated customer support.</li>
+          <li>Content recommendations.</li>
+          <li>Text and image processing.</li>
+          <li>Workflow automation.</li>
+          <li>Technical diagnostics.</li>
+          <li>AI-powered tools and integrations.</li>
+        </ul>
+        <p>Where personal information is processed through an AI service, that information may be transmitted to the relevant service provider for processing.</p>
+        <p>We aim to use appropriate providers and safeguards when handling personal information through these technologies.</p>
+        <p>We do not intend to use personal information to train third-party AI models unless the relevant processing has an appropriate legal basis and any required disclosures or consent have been obtained.</p>
+        <p>AI-generated content may contain errors and should not automatically be considered accurate or authoritative.</p>
+        <p>Where applicable law requires disclosure of significant automated decision-making, we will provide relevant information and respect applicable user rights.</p>
+        <p>We will not make decisions producing legal or similarly significant effects solely through automated processing where prohibited by applicable law.</p>
+        <h2 id="7-third-party-services-and-processors">7. Third-Party Services and Processors</h2>
+        <p>Our website may rely on third-party providers to deliver its functionality.</p>
+        <p>Depending on the services actually implemented, these may include:</p>
+        <ul>
+          <li>Website hosting and infrastructure providers.</li>
+          <li>Domain and DNS providers.</li>
+          <li>Cloud storage providers.</li>
+          <li>Database and authentication providers.</li>
+          <li>Payment processors.</li>
+          <li>Email delivery services.</li>
+          <li>Analytics providers.</li>
+          <li>Security and fraud prevention providers.</li>
+          <li>AI and automation providers.</li>
+          <li>External content and font providers.</li>
+        </ul>
+        <p>These providers may process certain personal information on our behalf or independently, depending on their role.</p>
+        <p>We aim to engage appropriate providers and establish suitable contractual and technical safeguards.</p>
+        <p>We will maintain an accurate list of relevant providers and update our privacy disclosures when material changes occur.</p>
+        <p>Where a third party independently determines how information is processed, its own privacy policy may also apply.</p>
+        <h2 id="8-external-fonts-scripts-and-embedded-resources">8. External Fonts, Scripts and Embedded Resources</h2>
+        <p>Our website may use fonts, scripts, icons, images or other resources provided by external services.</p>
+        <p>For example, externally hosted fonts may be delivered through Google Fonts or similar services.</p>
+        <p>When your browser requests an external resource, certain technical information, potentially including your IP address and browser information, may be transmitted to the provider.</p>
+        <p>Where possible, we may choose to host website fonts and other static assets directly on our own infrastructure to reduce unnecessary third-party data disclosures.</p>
+        <p>Where external resources involve personal data processing or international transfers, we will assess the relevant legal basis and applicable safeguards.</p>
+        <h2 id="9-analytics-session-recording-and-website-monitoring">9. Analytics, Session Recording and Website Monitoring</h2>
+        <p>We may use analytics and monitoring tools to understand website performance and improve the user experience.</p>
+        <p>Depending on the tools implemented, these may include services such as Google Analytics, Microsoft Clarity or Hotjar.</p>
+        <p>Such services may collect information about:</p>
+        <ul>
+          <li>Pages visited.</li>
+          <li>Navigation patterns.</li>
+          <li>Device and browser characteristics.</li>
+          <li>Interaction events.</li>
+          <li>Website performance.</li>
+          <li>Errors and technical issues.</li>
+        </ul>
+        <p>Where session recording or session replay functionality is enabled, it may capture certain interactions with the website.</p>
+        <p>We will configure these tools to:</p>
+        <ul>
+          <li>Obtain required consent before activating non-essential tracking.</li>
+          <li>Disable recording of passwords and sensitive input fields.</li>
+          <li>Mask or exclude sensitive information.</li>
+          <li>Avoid collecting unnecessary personal information.</li>
+          <li>Respect applicable opt-out and privacy preferences.</li>
+        </ul>
+        <p>We will not intentionally record passwords, payment credentials or other sensitive information through session replay.</p>
+        <p>Where a tool cannot be configured to provide appropriate safeguards, we may disable the relevant functionality.</p>
+        <h2 id="10-data-sharing-and-disclosure">10. Data Sharing and Disclosure</h2>
+        <p>We do not sell personal information as a business model.</p>
+        <p>However, personal information may be disclosed where reasonably necessary for legitimate and lawful purposes.</p>
+        <p>These may include:</p>
+        <ul>
+          <li>Hosting and infrastructure providers.</li>
+          <li>Technical service providers.</li>
+          <li>Payment processors.</li>
+          <li>Customer support providers.</li>
+          <li>Professional advisers.</li>
+          <li>Regulatory authorities.</li>
+          <li>Law enforcement agencies.</li>
+          <li>Courts and other competent legal institutions.</li>
+        </ul>
+        <p>Information may also be disclosed where necessary to protect our rights, prevent fraud, investigate security incidents or comply with legal obligations.</p>
+        <p>We will seek to limit disclosures to information reasonably necessary for the relevant purpose.</p>
+        <h2 id="11-international-data-transfers">11. International Data Transfers</h2>
+        <p>Some of our third-party service providers may operate outside Nigeria.</p>
+        <p>Consequently, certain personal information may be processed or stored in other countries.</p>
+        <p>Where personal information is transferred outside Nigeria, we will apply the requirements of Sections 41–43 of the Nigeria Data Protection Act 2023, as applicable.</p>
+        <p>Depending on the circumstances, this may involve:</p>
+        <ul>
+          <li>An appropriate level of protection in the receiving jurisdiction.</li>
+          <li>Approved contractual or other recognised transfer safeguards.</li>
+          <li>Another lawful transfer mechanism permitted by the Act.</li>
+        </ul>
+        <p>Where informed consent is relied upon as the applicable transfer mechanism, we will provide the required information about relevant risks.</p>
+        <p>We will take reasonable steps to ensure that international transfers are properly assessed and documented.</p>
+        <h2 id="12-data-storage-and-security">12. Data Storage and Security</h2>
+        <p>We implement reasonable technical and organisational safeguards designed to protect personal information against:</p>
+        <ul>
+          <li>Unauthorised access.</li>
+          <li>Accidental loss.</li>
+          <li>Destruction.</li>
+          <li>Unlawful alteration.</li>
+          <li>Unauthorised disclosure.</li>
+          <li>Other forms of improper processing.</li>
+        </ul>
+        <p>Depending on the services involved, these safeguards may include:</p>
+        <ul>
+          <li>Access controls.</li>
+          <li>Authentication mechanisms.</li>
+          <li>Encryption where appropriate.</li>
+          <li>Secure transmission protocols.</li>
+          <li>Database permissions.</li>
+          <li>Server security measures.</li>
+          <li>Regular maintenance and monitoring.</li>
+          <li>Restricted administrative access.</li>
+        </ul>
+        <p>We aim to ensure that information is accessible only to authorised individuals and service providers who require it for legitimate purposes.</p>
+        <p>However, no electronic storage or internet transmission system can be guaranteed to be completely secure.</p>
+        <p>You should avoid submitting sensitive information unless it is specifically required for a legitimate service.</p>
+        <h2 id="13-user-uploads-and-file-storage">13. User Uploads and File Storage</h2>
+        <p>Where our services permit file uploads, submitted files may be stored using our hosting infrastructure or third-party storage providers.</p>
+        <p>We aim to apply appropriate access controls to prevent unauthorised access.</p>
+        <p>Files intended to be private should not be stored in publicly accessible locations unless public access is necessary and has been clearly disclosed.</p>
+        <p>We may retain uploaded content for as long as necessary to provide the relevant service, fulfil contractual obligations or comply with legal requirements.</p>
+        <p>Where a user deletes an uploaded file or account, we will take reasonable steps to remove associated information from active systems, subject to applicable retention requirements.</p>
+        <p>Some information may remain temporarily in backups, security logs or systems maintained by third-party processors until it is deleted in accordance with their retention procedures.</p>
+        <p>Publicly accessible files may have been copied or downloaded by other individuals before removal. We cannot guarantee the deletion of independent copies.</p>
+        <h2 id="14-data-retention">14. Data Retention</h2>
+        <p>We do not intend to retain personal information indefinitely.</p>
+        <p>Personal information will be retained only for as long as reasonably necessary for the purposes for which it was collected, including:</p>
+        <ul>
+          <li>Providing requested services.</li>
+          <li>Maintaining user accounts.</li>
+          <li>Processing transactions.</li>
+          <li>Meeting legal and regulatory requirements.</li>
+          <li>Resolving disputes.</li>
+          <li>Preventing fraud.</li>
+          <li>Maintaining security records.</li>
+          <li>Establishing or defending legal claims.</li>
+        </ul>
+        <p>When information is no longer required, we will take reasonable steps to delete it, anonymise it or securely dispose of it.</p>
+        <p>Retention periods may vary depending on the type of information and the applicable legal requirements.</p>
+        <h2 id="15-children-s-privacy">15. Children's Privacy</h2>
+        <p>Our website is not intentionally designed to collect personal information from children without appropriate legal safeguards.</p>
+        <p>We recognise our obligations under Section 31 of the Nigeria Data Protection Act 2023 regarding children and individuals who lack legal capacity to consent.</p>
+        <p>Where consent is the applicable legal basis for processing a child's personal information, the required consent of a parent or legal guardian will be obtained, subject to applicable statutory exceptions and rules.</p>
+        <p>We will use appropriate age and consent verification measures where required.</p>
+        <p>We do not knowingly seek to collect unnecessary personal information from children.</p>
+        <p>If you believe that a child has provided personal information in circumstances that violate applicable requirements, please contact us.</p>
+        <p>We will investigate and take appropriate action, which may include restricting access or deleting the information where legally appropriate.</p>
+        <h2 id="16-data-subject-rights">16. Data Subject Rights</h2>
+        <p>Subject to applicable law, you may have the right to:</p>
+        <p><strong>Access:</strong> Request confirmation of whether we process your personal information and obtain access to it.</p>
+        <p><strong>Rectification:</strong> Request correction of inaccurate or incomplete information.</p>
+        <p><strong>Erasure:</strong> Request deletion of personal information in circumstances where the law permits.</p>
+        <p><strong>Restriction:</strong> Request that certain processing activities be restricted.</p>
+        <p><strong>Objection:</strong> Object to processing where applicable legal conditions are met.</p>
+        <p><strong>Data Portability:</strong> Request personal information in a structured, commonly used and machine-readable format where applicable.</p>
+        <p><strong>Withdrawal of Consent:</strong> Withdraw consent where processing relies on your consent.</p>
+        <p><strong>Complaint:</strong> Submit a complaint to the relevant data protection authority.</p>
+        <p><strong>Automated Decision-Making Rights:</strong> Exercise applicable rights concerning decisions made solely through automated processing.</p>
+        <p>These rights are subject to statutory exceptions and may not apply in every circumstance.</p>
+        <h2 id="17-how-to-exercise-your-privacy-rights">17. How to Exercise Your Privacy Rights</h2>
+        <p>To exercise your rights or submit a privacy-related request, contact us at:</p>
+        <p><strong>Email:</strong> [Insert privacy contact email]<br>
+        <strong>Organisation:</strong> Praise Banks Studios<br>
+        <strong>Subject:</strong> Privacy Rights Request</p>
+        <p>Please describe your request and provide sufficient information for us to identify the relevant records.</p>
+        <p>We may request reasonable verification to ensure that personal information is not disclosed to an unauthorised individual.</p>
+        <p>We will respond within the timeframe required by applicable law.</p>
+        <p>We will not unreasonably penalise individuals for exercising their lawful privacy rights.</p>
+        <h2 id="18-data-breaches-and-security-incidents">18. Data Breaches and Security Incidents</h2>
+        <p>In the event of a personal data breach, we will investigate the incident and take appropriate steps to contain, assess and mitigate its effects.</p>
+        <p>Where notification is legally required, we will notify the relevant data protection authority and affected individuals in accordance with applicable statutory requirements.</p>
+        <p>This may include providing information about:</p>
+        <ul>
+          <li>The nature of the incident.</li>
+          <li>The categories of information affected.</li>
+          <li>Potential consequences.</li>
+          <li>Measures taken to address the incident.</li>
+          <li>Recommended steps to reduce potential harm.</li>
+        </ul>
+        <p>We will maintain appropriate records of relevant incidents.</p>
+        <h2 id="19-cookies-and-consent-management">19. Cookies and Consent Management</h2>
+        <p>Our website may use different categories of cookies and similar technologies.</p>
+        <p>These may include:</p>
+        <p><strong>Essential Cookies:</strong> Necessary for core website functionality, security and session management.</p>
+        <p><strong>Preference Cookies:</strong> Used to remember selected settings and preferences.</p>
+        <p><strong>Analytics Cookies:</strong> Used to understand how visitors interact with the website.</p>
+        <p><strong>Marketing Cookies:</strong> Used for advertising, campaign measurement or related purposes, where implemented.</p>
+        <p>Where required, non-essential cookies will remain inactive until you provide valid consent.</p>
+        <p>You may withdraw or modify your cookie preferences at any time through the available cookie settings.</p>
+        <p>Disabling certain cookies may affect some website functionality.</p>
+        <h2 id="20-marketing-communications">20. Marketing Communications</h2>
+        <p>We may send service-related communications where necessary to provide a requested product or service.</p>
+        <p>Marketing communications will only be sent where we have an appropriate lawful basis.</p>
+        <p>Where consent is required, we will obtain it before sending marketing communications.</p>
+        <p>You may unsubscribe from marketing emails using the unsubscribe mechanism provided or by contacting us directly.</p>
+        <p>Unsubscribing from marketing communications will not necessarily prevent essential service notifications.</p>
+        <h2 id="21-third-party-websites">21. Third-Party Websites</h2>
+        <p>Our website may link to external websites, applications and services.</p>
+        <p>We are not responsible for the privacy practices, content or security of third-party platforms.</p>
+        <p>When you leave our website, we encourage you to review the privacy policy of the external service.</p>
+        <p>Your information may be processed under different privacy arrangements when interacting with those services.</p>
+        <h2 id="22-do-not-track-and-browser-preferences">22. Do Not Track and Browser Preferences</h2>
+        <p>Some browsers offer privacy preferences or tracking restrictions.</p>
+        <p>Our website may not respond to every browser-specific Do Not Track signal.</p>
+        <p>However, we will respect the privacy and consent choices made through our own available consent management mechanisms and applicable legal requirements.</p>
+        <h2 id="23-self-harm-emergency-and-sensitive-disclosures">23. Self-Harm, Emergency and Sensitive Disclosures</h2>
+        <p>Praise Banks Studios is not an emergency response service, mental health provider or medical institution unless a particular service expressly states otherwise.</p>
+        <p>If a user submits information concerning self-harm, suicide or an immediate threat to personal safety through a website feature, that information may be treated as sensitive and handled with appropriate care.</p>
+        <p>We do not guarantee continuous monitoring of messages or submissions.</p>
+        <p>Users experiencing an immediate emergency should contact appropriate emergency services or qualified support professionals in their location rather than relying on this website.</p>
+        <p>Where processing of sensitive information is necessary, we will assess the applicable lawful basis and safeguards.</p>
+        <h2 id="24-changes-to-this-privacy-policy">24. Changes to This Privacy Policy</h2>
+        <p>We may update this Privacy Policy to reflect:</p>
+        <ul>
+          <li>Changes in our website functionality.</li>
+          <li>New products or services.</li>
+          <li>Changes to third-party providers.</li>
+          <li>Changes in data processing practices.</li>
+          <li>Changes in applicable legislation.</li>
+          <li>Security and operational improvements.</li>
+        </ul>
+        <p>Updated versions will be published on this page with a revised effective date.</p>
+        <p>Where material changes require additional notification or consent, we will take appropriate steps.</p>
+        <h2 id="25-contact-and-complaints">25. Contact and Complaints</h2>
+        <p>For questions, concerns or requests relating to this Privacy Policy, contact:</p>
+        <p><strong>Organisation:</strong> Praise Banks Studios<br>
+        <strong>Website:</strong> [Insert official website URL]<br>
+        <strong>Privacy Email:</strong> [Insert privacy contact email]</p>
+        <p>If you believe that your personal information has been processed unlawfully, you may also have the right to lodge a complaint with the Nigeria Data Protection Commission or another competent supervisory authority, as applicable.</p>
+  </article>
+
+  <div class="doc-foot">
+    <p>© 2026 Praise Banks Studios. All rights reserved.</p>
+    <a href="t&amp;c.html">Read our Terms and Conditions →</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-brand">Praisebanks Studios</div>
+    <div class="footer-links">
+      <a href="https://youtube.com/@praisebanks?si=7B3ha9k2T8dchtSO" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.tiktok.com/@connellux" target="_blank" rel="noopener">Tiktok</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="skeleton.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

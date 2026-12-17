@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="purple" data-mode="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms and Conditions — Praisebanks Studios</title>
+<meta name="description" content="The terms that govern your use of the Praisebanks Studios website and services.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='38%25' cy='32%25' r='75%25'%3E%3Cstop offset='0%25' stop-color='%23b79bf5'/%3E%3Cstop offset='100%25' stop-color='%236d4fbf'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230b0a08'/%3E%3Ccircle cx='32' cy='32' r='19' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="skeleton.css">
+<style>
+/* ==========================================================================
+   LEGAL DOCUMENT PAGE — Privacy Policy / Terms and Conditions
+   A single readable column; colours come from shared.css theme variables.
+   ========================================================================== */
+.doc{ max-width: 760px; margin: 0 auto; padding: 84px 24px 96px; }
+.doc-head{ margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+.doc-head .eyebrow{ margin-bottom: 16px; }
+.doc-head h1{ text-align: left; margin: 0 0 18px; font-size: clamp(2.2rem, 5.5vw, 3.6rem); }
+.doc-intro{ color: var(--text-muted); font-size: 1.02rem; line-height: 1.65; margin-bottom: 18px; }
+.doc-meta{ font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; letter-spacing: 0.06em; color: var(--text-muted); }
+.doc-meta strong{ color: var(--text); font-weight: 500; }
+.doc-dot{ margin: 0 10px; opacity: .5; }
+
+/* Contents */
+.doc-toc{ margin: 0 0 48px; padding: 22px 24px; border: 1px solid var(--border); border-radius: 18px; background: var(--panel); }
+.doc-toc summary{ cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); list-style: none; }
+.doc-toc summary::-webkit-details-marker{ display: none; }
+.doc-toc summary::after{ content: '+'; float: right; color: var(--text-muted); }
+.doc-toc[open] summary::after{ content: '–'; }
+.doc-toc ol{ list-style: none; margin-top: 16px; columns: 2; column-gap: 28px; }
+.doc-toc li{ break-inside: avoid; padding: 5px 0; }
+.doc-toc a{ font-size: 0.88rem; color: var(--text-muted); transition: color .2s ease; }
+.doc-toc a:hover{ color: var(--gold-bright); }
+
+/* Body copy */
+.doc-body{ font-size: 1rem; line-height: 1.75; color: var(--text); }
+.doc-body h2{
+  font-family: 'Fraunces', serif; font-weight: 500; font-size: clamp(1.35rem, 2.6vw, 1.65rem);
+  line-height: 1.3; margin: 52px 0 16px; padding-top: 8px; scroll-margin-top: 96px;
+}
+.doc-body h2:first-child{ margin-top: 0; }
+.doc-body h3{ font-size: 1.05rem; font-weight: 600; margin: 28px 0 10px; color: var(--gold-bright); }
+.doc-body p{ margin: 0 0 16px; color: var(--text-muted); }
+.doc-body p strong, .doc-body li strong{ color: var(--text); font-weight: 600; }
+.doc-body ul{ margin: 0 0 20px; padding: 0; list-style: none; }
+.doc-body li{ position: relative; padding-left: 22px; margin-bottom: 8px; color: var(--text-muted); }
+.doc-body li::before{
+  content: ''; position: absolute; left: 4px; top: .72em; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold); opacity: .8;
+}
+.doc-body a{ color: var(--gold-bright); text-decoration: underline; text-underline-offset: 3px; }
+
+.doc-foot{ margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; align-items: center; }
+.doc-foot p{ font-size: 0.85rem; color: var(--text-muted); }
+.doc-foot a{ font-size: 0.85rem; color: var(--gold-bright); }
+.doc-foot a:hover{ text-decoration: underline; text-underline-offset: 3px; }
+
+/* Brand-only nav (as on the tip page) */
+.nav-back{ font-family:'JetBrains Mono', monospace; font-size: 0.78rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--text-muted); padding: 9px 16px; border-radius: 999px; border: 1px solid var(--border); transition: color .2s ease, background .2s ease, border-color .2s ease; }
+.nav-back:hover{ color: var(--text); background: rgba(var(--glow-rgb),0.08); border-color: var(--border-bright); }
+.nav-back .short{ display: none; }
+
+@media (max-width: 620px){
+  .doc{ padding: 56px 20px 72px; }
+  .doc-toc ol{ columns: 1; }
+  .nav-back{ padding: 8px 12px; font-size: 0.7rem; }
+  .nav-back .full{ display: none; }
+  .nav-back .short{ display: inline; }
+}
+@media print{
+  nav, footer, .doc-toc, .sk-overlay{ display: none !important; }
+  body{ padding-top: 0; background: #fff !important; color: #000; }
+  .doc-body p, .doc-body li{ color: #000; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ SKELETON OVERLAY: page-load placeholder shaped like this page (skeleton.css / skeleton.js) ============ -->
+<div class="sk-overlay" aria-hidden="true">
+  <div class="sk-nav"><div class="sk-wrap sk-nav-inner">
+    <div class="sk-row"><span class="sk sk-circle" style="width:32px;height:32px"></span><span class="sk sk-line sk-hide-mobile" style="width:150px;margin:0"></span></div>
+    <div class="sk-row"><span class="sk sk-pill" style="width:130px;height:36px"></span><span class="sk sk-circle" style="width:42px;height:42px"></span><span class="sk sk-circle" style="width:42px;height:42px"></span></div>
+  </div></div>
+  <div style="max-width:760px;margin:0 auto;padding:84px 24px 0">
+    <span class="sk sk-line" style="width:180px"></span>
+    <span class="sk sk-title" style="width:70%;height:clamp(2.2rem,5.5vw,3.4rem);margin:18px 0 22px"></span>
+    <span class="sk sk-line" style="width:92%"></span>
+    <span class="sk sk-line" style="width:40%;margin-bottom:40px"></span>
+    <span class="sk sk-block" style="height:64px;border-radius:18px;margin-bottom:48px"></span>
+    <span class="sk sk-title" style="width:45%;height:1.6rem;margin-bottom:18px"></span>
+    <span class="sk sk-line"></span><span class="sk sk-line" style="width:96%"></span><span class="sk sk-line" style="width:88%"></span><span class="sk sk-line" style="width:60%"></span>
+  </div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="brand"><span class="mark"></span><span class="name">Praisebanks Studios</span></a>
+    <div class="nav-right">
+      <a href="index.html" class="nav-back"><span class="full">← Back to site</span><span class="short">← Back</span></a>
+      <button class="palette-toggle" id="paletteToggle" aria-label="Switch color theme between gold and purple">
+        <svg class="icon-to-gold" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#e8b84b"/></svg>
+        <svg class="icon-to-purple" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#a78bfa"/></svg>
+      </button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.4 4.4l1.7 1.7M17.9 17.9l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.4 19.6l1.7-1.7M17.9 6.1l1.7-1.7"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.7A8.5 8.5 0 1 1 9.3 3.5a7 7 0 0 0 11.2 11.2Z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="doc">
+  <header class="doc-head">
+    <p class="eyebrow">Praisebanks Studios · Legal</p>
+    <h1>Terms and Conditions</h1>
+    <p class="doc-intro">The terms that govern your use of the Praisebanks Studios website and services.</p>
+    <p class="doc-meta"><strong>Effective Date:</strong> 17 December 2026<span class="doc-dot">·</span><strong>Last Updated:</strong> 17 December 2026</p>
+  </header>
+
+  <details class="doc-toc" open>
+    <summary>Contents</summary>
+    <ol>
+          <li><a href="#1-introduction">1. Introduction</a></li>
+          <li><a href="#2-about-praise-banks-studios">2. About Praise Banks Studios</a></li>
+          <li><a href="#3-eligibility-and-age-requirements">3. Eligibility and Age Requirements</a></li>
+          <li><a href="#4-acceptable-use">4. Acceptable Use</a></li>
+          <li><a href="#5-intellectual-property-rights">5. Intellectual Property Rights</a></li>
+          <li><a href="#6-user-submissions-and-uploaded-content">6. User Submissions and Uploaded Content</a></li>
+          <li><a href="#7-artificial-intelligence-and-automated-technologies">7. Artificial Intelligence and Automated Technologies</a></li>
+          <li><a href="#8-educational-and-informational-disclaimer">8. Educational and Informational Disclaimer</a></li>
+          <li><a href="#9-third-party-websites-and-services">9. Third-Party Websites and Services</a></li>
+          <li><a href="#10-payments-digital-products-and-purchases">10. Payments, Digital Products and Purchases</a></li>
+          <li><a href="#11-voluntary-tips-and-donations">11. Voluntary Tips and Donations</a></li>
+          <li><a href="#12-website-availability-and-modifications">12. Website Availability and Modifications</a></li>
+          <li><a href="#13-security-and-user-responsibility">13. Security and User Responsibility</a></li>
+          <li><a href="#14-limitation-of-liability">14. Limitation of Liability</a></li>
+          <li><a href="#15-indemnification">15. Indemnification</a></li>
+          <li><a href="#16-suspension-and-termination">16. Suspension and Termination</a></li>
+          <li><a href="#17-privacy">17. Privacy</a></li>
+          <li><a href="#18-cookies-and-similar-technologies">18. Cookies and Similar Technologies</a></li>
+          <li><a href="#19-complaints-and-dispute-resolution">19. Complaints and Dispute Resolution</a></li>
+          <li><a href="#20-governing-law">20. Governing Law</a></li>
+          <li><a href="#21-changes-to-these-terms">21. Changes to These Terms</a></li>
+          <li><a href="#22-severability">22. Severability</a></li>
+          <li><a href="#23-entire-agreement">23. Entire Agreement</a></li>
+          <li><a href="#24-contact-information">24. Contact Information</a></li>
+    </ol>
+  </details>
+
+  <article class="doc-body">
+        <h2 id="1-introduction">1. Introduction</h2>
+        <p>Welcome to Praise Banks Studios.</p>
+        <p>These Terms and Conditions ("Terms") govern your access to and use of the Praise Banks Studios website, its pages, content, digital products, services, features and any associated platforms operated by Praise Banks Studios ("we", "us", "our" or "the Company").</p>
+        <p>By accessing, browsing or using this website, you acknowledge that you have read, understood and agreed to these Terms.</p>
+        <p>If you do not agree with any part of these Terms, you should discontinue using the website.</p>
+        <p>These Terms apply to all visitors, users, customers, contributors and other individuals accessing our services.</p>
+        <h2 id="2-about-praise-banks-studios">2. About Praise Banks Studios</h2>
+        <p>Praise Banks Studios is a creative and digital brand that may provide or publish content, educational materials, media, digital resources, creative projects, technology-related products and other services.</p>
+        <p>The specific services available may change, expand or be discontinued over time.</p>
+        <p>Nothing on this website constitutes a guarantee that a particular product, feature or service will always remain available.</p>
+        <h2 id="3-eligibility-and-age-requirements">3. Eligibility and Age Requirements</h2>
+        <p>You must have the legal capacity to enter into a binding agreement to use services involving contractual commitments or payments.</p>
+        <p>Where a service requires an account, submission of personal information or a financial transaction, we may impose additional age restrictions.</p>
+        <p>Individuals under the age of 18 must not provide personal information or make purchases through services that are restricted to adults without the legally required parental or guardian involvement.</p>
+        <p>Where applicable, we may request age verification or parental or guardian authorisation in accordance with relevant laws.</p>
+        <p>We reserve the right to restrict or terminate accounts that do not meet applicable eligibility requirements.</p>
+        <h2 id="4-acceptable-use">4. Acceptable Use</h2>
+        <p>You agree to use our website lawfully and responsibly.</p>
+        <p>You must not:</p>
+        <ul>
+          <li>Use the website for fraudulent, deceptive or unlawful activities.</li>
+          <li>Attempt to gain unauthorised access to our systems, servers or accounts.</li>
+          <li>Introduce malware, malicious scripts or harmful code.</li>
+          <li>Interfere with the security, availability or proper functioning of the website.</li>
+          <li>Scrape, copy, harvest or extract website information through automated methods without permission.</li>
+          <li>Reverse engineer, decompile or attempt to reproduce proprietary website functionality, except where expressly permitted by applicable law.</li>
+          <li>Impersonate Praise Banks Studios, its representatives or other users.</li>
+          <li>Upload, distribute or transmit content that is unlawful, defamatory, abusive, threatening or infringes another person's rights.</li>
+          <li>Circumvent access restrictions, security measures or payment controls.</li>
+          <li>Use our website to distribute spam or unsolicited commercial communications.</li>
+        </ul>
+        <p>We reserve the right to investigate suspected violations and take appropriate action.</p>
+        <h2 id="5-intellectual-property-rights">5. Intellectual Property Rights</h2>
+        <p>Unless otherwise stated, all original content published on the Praise Banks Studios website is owned by or licensed to Praise Banks Studios.</p>
+        <p>This includes:</p>
+        <ul>
+          <li>Logos, trademarks and brand identities.</li>
+          <li>Website designs and layouts.</li>
+          <li>Original graphics and illustrations.</li>
+          <li>Videos, photographs and written content.</li>
+          <li>Digital products and educational materials.</li>
+          <li>Software, source code and original website components.</li>
+          <li>Marketing materials and other creative assets.</li>
+        </ul>
+        <p>You may view and access publicly available content for personal, non-commercial purposes.</p>
+        <p>You must not reproduce, redistribute, modify, sell, commercially exploit or republish our original materials without prior written permission.</p>
+        <p>Nothing in these Terms transfers ownership of our intellectual property to you.</p>
+        <p>Third-party trademarks, products, fonts, software and other materials remain the property of their respective owners.</p>
+        <h2 id="6-user-submissions-and-uploaded-content">6. User Submissions and Uploaded Content</h2>
+        <p>Where our website permits users to submit, upload or publish content, you remain responsible for the content you provide.</p>
+        <p>You represent that:</p>
+        <ul>
+          <li>You own the content or have permission to submit it.</li>
+          <li>Your submission does not infringe intellectual property or privacy rights.</li>
+          <li>Your submission does not violate applicable laws.</li>
+          <li>Your submission does not contain malicious code or harmful material.</li>
+        </ul>
+        <p>By submitting content, you grant Praise Banks Studios a limited, non-exclusive, royalty-free licence to host, store, process and display that content solely as necessary to operate the relevant service.</p>
+        <p>We do not automatically acquire ownership of your submissions.</p>
+        <p>We may remove content that violates these Terms or applicable law.</p>
+        <p>You should not upload confidential, highly sensitive or unnecessary personal information.</p>
+        <h2 id="7-artificial-intelligence-and-automated-technologies">7. Artificial Intelligence and Automated Technologies</h2>
+        <p>Praise Banks Studios may use artificial intelligence ("AI") and automated technologies in developing, operating, improving or delivering certain content, products and services.</p>
+        <p>These technologies may include AI-assisted writing, image generation, research, automation, customer support and other digital processes.</p>
+        <p>Where applicable, AI-generated or AI-assisted content may be used alongside human-created materials.</p>
+        <p>AI systems can produce inaccurate, incomplete, misleading or outdated information.</p>
+        <p>Unless expressly stated otherwise:</p>
+        <ul>
+          <li>AI-generated outputs should not be treated as guaranteed accurate.</li>
+          <li>AI-generated information does not constitute professional legal, medical, financial or other regulated advice.</li>
+          <li>Users should independently verify important information before relying on it.</li>
+          <li>We do not guarantee that AI-generated outputs will be unique or free from errors.</li>
+        </ul>
+        <p>Where personal information is submitted to an AI service, its processing may also be governed by that provider's privacy policy and applicable contractual arrangements.</p>
+        <p>We will provide relevant disclosures where AI processing materially affects a service or a user's personal information.</p>
+        <h2 id="8-educational-and-informational-disclaimer">8. Educational and Informational Disclaimer</h2>
+        <p>Any educational, financial, trading, business, technology or personal development content published by Praise Banks Studios is provided for general informational and educational purposes.</p>
+        <p>It should not be interpreted as personalised professional advice.</p>
+        <p>Where financial or trading information is provided:</p>
+        <ul>
+          <li>We do not guarantee profits or financial results.</li>
+          <li>Past performance does not guarantee future results.</li>
+          <li>Trading and investment activities involve risk.</li>
+          <li>Users are responsible for their own financial decisions.</li>
+          <li>You should assess your financial circumstances and risk tolerance before undertaking financial activities.</li>
+        </ul>
+        <p>Where applicable, specific products or services may have additional terms and disclaimers.</p>
+        <h2 id="9-third-party-websites-and-services">9. Third-Party Websites and Services</h2>
+        <p>Our website may contain links to third-party websites, software, platforms, payment providers, analytics services, embedded content and external resources.</p>
+        <p>These third parties operate independently of Praise Banks Studios.</p>
+        <p>We do not control their websites, availability, security practices, content or privacy policies.</p>
+        <p>Your use of third-party services is subject to their respective terms and conditions.</p>
+        <p>We are not responsible for losses or damages arising from third-party services to the extent permitted by applicable law.</p>
+        <p>The inclusion of a third-party link does not constitute an endorsement or guarantee.</p>
+        <h2 id="10-payments-digital-products-and-purchases">10. Payments, Digital Products and Purchases</h2>
+        <p>Where we offer paid products, subscriptions, digital downloads or other commercial services, the applicable price, payment terms and product description will be displayed before purchase.</p>
+        <p>Unless otherwise specified:</p>
+        <ul>
+          <li>Prices are displayed in the currency stated at checkout.</li>
+          <li>Users are responsible for providing accurate payment information.</li>
+          <li>Payments may be processed by independent third-party payment providers.</li>
+          <li>We do not store complete payment card details unless expressly disclosed and lawfully supported by our payment infrastructure.</li>
+          <li>Access to purchased products may be subject to successful payment confirmation.</li>
+        </ul>
+        <p>Digital products may be delivered electronically.</p>
+        <p>Refund eligibility, cancellation rights and consumer protections will be governed by the applicable purchase terms and relevant consumer protection laws.</p>
+        <p>Nothing in these Terms removes rights that cannot legally be excluded.</p>
+        <h2 id="11-voluntary-tips-and-donations">11. Voluntary Tips and Donations</h2>
+        <p>Praise Banks Studios may provide a voluntary tipping or support page through which visitors can contribute financially to support our creative work.</p>
+        <p>Unless expressly stated otherwise:</p>
+        <ul>
+          <li>Contributions are voluntary.</li>
+          <li>A contribution does not purchase ownership, shares or an interest in Praise Banks Studios.</li>
+          <li>A contribution does not guarantee access to exclusive content or services.</li>
+          <li>Tips are not investments or deposits.</li>
+          <li>Cryptocurrency contributions are subject to blockchain transaction fees, network conditions and the risks associated with digital assets.</li>
+        </ul>
+        <p>Please verify all payment details and cryptocurrency networks before sending funds.</p>
+        <p>Blockchain transactions are generally irreversible. Praise Banks Studios cannot guarantee the recovery of funds sent to an incorrect wallet address or network.</p>
+        <p>Any refund requests will be assessed in accordance with applicable law and the circumstances of the transaction.</p>
+        <h2 id="12-website-availability-and-modifications">12. Website Availability and Modifications</h2>
+        <p>We aim to keep our website accessible and functioning properly.</p>
+        <p>However, we do not guarantee uninterrupted availability.</p>
+        <p>Access may occasionally be interrupted because of:</p>
+        <ul>
+          <li>Scheduled maintenance.</li>
+          <li>Hosting or infrastructure problems.</li>
+          <li>Network failures.</li>
+          <li>Cybersecurity incidents.</li>
+          <li>Third-party service outages.</li>
+          <li>Technical errors or circumstances beyond our reasonable control.</li>
+        </ul>
+        <p>We may modify, suspend, discontinue or update any part of the website without prior notice where reasonably necessary.</p>
+        <h2 id="13-security-and-user-responsibility">13. Security and User Responsibility</h2>
+        <p>We take reasonable measures to protect our website and its users.</p>
+        <p>However, no internet-based platform can guarantee absolute security.</p>
+        <p>You are responsible for:</p>
+        <ul>
+          <li>Keeping your account credentials confidential.</li>
+          <li>Using secure devices and networks.</li>
+          <li>Not sharing authentication information.</li>
+          <li>Reporting suspected unauthorised access.</li>
+          <li>Keeping your own backups of important information where appropriate.</li>
+        </ul>
+        <p>You must not attempt to bypass security controls or compromise our systems.</p>
+        <h2 id="14-limitation-of-liability">14. Limitation of Liability</h2>
+        <p>To the fullest extent permitted by applicable law, Praise Banks Studios shall not be liable for indirect, incidental, special, punitive or consequential losses arising from your use of the website.</p>
+        <p>This may include loss of profits, business opportunities, data, reputation or anticipated savings.</p>
+        <p>We do not guarantee that website content will always be accurate, complete, current or suitable for every purpose.</p>
+        <p>Nothing in these Terms excludes or limits liability where such exclusion or limitation is prohibited by applicable law, including liability arising from fraud, wilful misconduct or other non-excludable statutory obligations.</p>
+        <h2 id="15-indemnification">15. Indemnification</h2>
+        <p>To the extent permitted by law, you agree to indemnify and hold harmless Praise Banks Studios, its owners, employees, contractors and authorised representatives against third-party claims, liabilities, damages and reasonable expenses arising directly from:</p>
+        <ul>
+          <li>Your unlawful use of the website.</li>
+          <li>Your breach of these Terms.</li>
+          <li>Your infringement of another person's rights.</li>
+          <li>Content you submit or publish.</li>
+          <li>Your fraudulent or malicious conduct.</li>
+        </ul>
+        <p>This provision does not apply to the extent a claim arises from our own unlawful conduct or non-excludable legal obligations.</p>
+        <h2 id="16-suspension-and-termination">16. Suspension and Termination</h2>
+        <p>We may restrict, suspend or terminate your access to the website where:</p>
+        <ul>
+          <li>You breach these Terms.</li>
+          <li>Your activities create security or legal risks.</li>
+          <li>We are required to do so by law.</li>
+          <li>A service is discontinued.</li>
+          <li>We reasonably suspect fraudulent or unauthorised activity.</li>
+        </ul>
+        <p>Where reasonably practicable, we may provide notice before taking such action.</p>
+        <p>Termination does not automatically remove obligations or liabilities that arose before termination.</p>
+        <h2 id="17-privacy">17. Privacy</h2>
+        <p>Your use of the website is also governed by our Privacy Policy.</p>
+        <p>The Privacy Policy explains how we collect, use, disclose, store and protect personal information.</p>
+        <p>By using the website, you acknowledge that you have had the opportunity to review the Privacy Policy.</p>
+        <p>Where consent is required, it will be requested separately and in an appropriate manner.</p>
+        <h2 id="18-cookies-and-similar-technologies">18. Cookies and Similar Technologies</h2>
+        <p>Our website may use cookies, local storage and similar technologies to support functionality, remember preferences, maintain sessions and, where enabled, analyse website usage.</p>
+        <p>Non-essential cookies and tracking technologies will be deployed in accordance with applicable consent requirements.</p>
+        <p>You may manage cookie preferences through the available website controls or your browser settings.</p>
+        <p>Further information is available in our Privacy Policy.</p>
+        <h2 id="19-complaints-and-dispute-resolution">19. Complaints and Dispute Resolution</h2>
+        <p>If you have a complaint concerning our website, products or services, please contact us using the details provided on our website.</p>
+        <p>We will make reasonable efforts to investigate and resolve complaints.</p>
+        <p>Where a dispute cannot be resolved informally, it may be referred to the appropriate courts or dispute resolution mechanisms under applicable law.</p>
+        <h2 id="20-governing-law">20. Governing Law</h2>
+        <p>These Terms shall be interpreted in accordance with the laws of the Federal Republic of Nigeria, subject to any mandatory consumer protection or other legal requirements applicable in the user's jurisdiction.</p>
+        <p>Nothing in this provision prevents a consumer from exercising mandatory legal rights available in their country of residence.</p>
+        <h2 id="21-changes-to-these-terms">21. Changes to These Terms</h2>
+        <p>We may update these Terms from time to time to reflect changes in our services, business operations, technologies or applicable laws.</p>
+        <p>The updated version will be published on this website with a revised effective date.</p>
+        <p>Continued use of the website after changes take effect constitutes acceptance of the updated Terms to the extent permitted by law.</p>
+        <p>Where material changes require additional notice or consent, we will take appropriate steps.</p>
+        <h2 id="22-severability">22. Severability</h2>
+        <p>If any provision of these Terms is found to be unlawful, invalid or unenforceable, the remaining provisions will continue to apply to the extent legally permissible.</p>
+        <h2 id="23-entire-agreement">23. Entire Agreement</h2>
+        <p>These Terms, together with our Privacy Policy and any additional service-specific agreements, constitute the agreement governing your use of the relevant website services.</p>
+        <p>Where specific service terms conflict with these general Terms, the specific terms shall prevail in relation to that service, to the extent permitted by law.</p>
+        <h2 id="24-contact-information">24. Contact Information</h2>
+        <p>For questions, complaints or enquiries concerning these Terms, please contact:</p>
+        <p><strong>Organisation:</strong> Praise Banks Studios<br>
+        <strong>Website:</strong> [Insert official website URL]<br>
+        <strong>Email:</strong> [Insert official contact email]</p>
+  </article>
+
+  <div class="doc-foot">
+    <p>© 2026 Praise Banks Studios. All rights reserved.</p>
+    <a href="privacypolicy.html">Read our Privacy Policy →</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-brand">Praisebanks Studios</div>
+    <div class="footer-links">
+      <a href="https://youtube.com/@praisebanks?si=7B3ha9k2T8dchtSO" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.tiktok.com/@connellux" target="_blank" rel="noopener">Tiktok</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="skeleton.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

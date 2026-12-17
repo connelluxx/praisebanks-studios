@@ -1,0 +1,142 @@
+/* ==========================================================================
+   PRAISEBANKS STUDIOS — SKELETON LOADING
+   Shared skeleton primitives, the page-load overlay, image placeholders,
+   data-region error/retry states and the leave-page fade.
+   Loaded on every page (after the page's main stylesheet).
+
+   Colours only use variables every page defines (--glow-rgb, --bg, --text,
+   with --border falling back to partnership.html's --line), so skeletons
+   follow all four themes: purple/gold × dark/light.
+
+   Behaviour lives in skeleton.js (window.PBSkeleton).
+   ========================================================================== */
+
+/* ---------- Primitives ----------
+   .sk is the base shape; the shimmer is a soft highlight sweeping across. */
+.sk{
+  position: relative; display: block; overflow: hidden;
+  background: rgba(var(--glow-rgb), 0.09);
+  border-radius: 8px;
+}
+.sk::after{
+  content: ''; position: absolute; inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(var(--glow-rgb), 0.12) 45%, rgba(var(--glow-rgb), 0.18) 50%, rgba(var(--glow-rgb), 0.12) 55%, transparent);
+  animation: skShimmer 1.6s linear infinite;
+  will-change: transform;
+}
+@keyframes skShimmer{ to{ transform: translateX(100%); } }
+
+.sk-line{ height: 0.85em; width: 100%; border-radius: 6px; margin: 0.55em 0; }
+.sk-title{ height: 1.1em; border-radius: 10px; margin: 0.25em 0; }
+.sk-block{ width: 100%; border-radius: 18px; }
+.sk-circle{ border-radius: 50%; flex-shrink: 0; }
+.sk-pill{ height: 46px; width: 150px; border-radius: 999px; flex-shrink: 0; }
+.sk-card{
+  border: 1px solid var(--border, var(--line, rgba(var(--glow-rgb), 0.16)));
+  background: rgba(var(--glow-rgb), 0.035);
+  border-radius: 22px; padding: 28px;
+}
+.sk-card .sk-line:first-child{ margin-top: 0; }
+
+/* ---------- Layout helpers for overlays ---------- */
+.sk-wrap{ max-width: 1180px; margin: 0 auto; padding: 0 24px; width: 100%; }
+.sk-row{ display: flex; align-items: center; gap: 12px; }
+.sk-col{ display: flex; flex-direction: column; }
+/* Pages pass their own desktop columns via --sk-cols (not inline
+   grid-template-columns, which would beat the mobile rule below). */
+.sk-grid-2{ display: grid; grid-template-columns: var(--sk-cols, repeat(2, minmax(0, 1fr))); gap: 28px; align-items: start; }
+.sk-grid-3{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.sk-grid-4{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 980px){ .sk-grid-4{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px){ .sk-grid-4{ grid-template-columns: 1fr; } }
+.sk-center{ display: flex; flex-direction: column; align-items: center; text-align: center; }
+.sk-nav{
+  height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  border-bottom: 1px solid var(--border, var(--line, rgba(var(--glow-rgb), 0.16)));
+}
+.sk-nav-inner{ display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; }
+.sk-hide-mobile{ }
+@media (max-width: 880px){
+  .sk-grid-2, .sk-grid-3{ grid-template-columns: 1fr; }
+  .sk-hide-tablet{ display: none !important; }
+}
+@media (max-width: 620px){
+  .sk-nav{ height: 66px; }
+  .sk-hide-mobile{ display: none !important; }
+  .sk-card{ padding: 22px 18px; }
+  .sk-pill{ width: 120px; }
+}
+
+/* ---------- Page-load overlay ----------
+   Sits above the real page until it is ready, then fades out.
+   background: inherit copies the body's themed background (grid + glows).
+   Failsafe: if skeleton.js never runs, the overlay hides itself after 4s. */
+.sk-overlay{
+  position: fixed; inset: 0; z-index: 1990;
+  background: inherit; background-color: var(--bg);
+  overflow: hidden; pointer-events: none;
+  transition: opacity .35s ease, visibility 0s linear 0s;
+  animation: skFailsafe 0s linear 4s forwards;
+}
+.sk-overlay.is-done{
+  opacity: 0; visibility: hidden;
+  transition: opacity .35s ease, visibility 0s linear .35s;
+}
+@keyframes skFailsafe{ to{ opacity: 0; visibility: hidden; } }
+
+/* ---------- Images ----------
+   Shimmer behind each image until it loads, then a soft fade-in.
+   Sizes come from the existing containers (aspect-ratio), so no layout shift. */
+.sk-img:not(.is-loaded):not(.is-failed){
+  background-color: rgba(var(--glow-rgb), 0.09);
+  background-image: linear-gradient(90deg, transparent 30%, rgba(var(--glow-rgb), 0.16) 50%, transparent 70%);
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
+  animation: skImgShimmer 1.6s linear infinite;
+}
+@keyframes skImgShimmer{ from{ background-position: 150% 0; } to{ background-position: -150% 0; } }
+.sk-img.is-loaded{ animation: skFadeIn .45s ease both; }
+.sk-img.is-failed{ background-color: rgba(var(--glow-rgb), 0.06); }
+
+/* ---------- Data regions ---------- */
+.sk-in{ animation: skFadeIn .4s ease both; }
+@keyframes skFadeIn{ from{ opacity: 0; } to{ opacity: 1; } }
+
+.sk-region-rows .sk-item{ display: flex; align-items: center; gap: 14px; padding: 14px 0; }
+.sk-region-rows .sk-item + .sk-item{ border-top: 1px solid var(--border, var(--line, rgba(var(--glow-rgb), 0.12))); }
+.sk-region-rows .sk-item > div{ flex: 1; min-width: 0; }
+.sk-region-cards{ display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.sk-region-list .sk-line{ height: 2.4em; border-radius: 12px; margin: 10px 0; }
+
+.sk-error{
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  padding: 16px 18px; border-radius: 14px;
+  border: 1px dashed var(--border, var(--line, rgba(var(--glow-rgb), 0.25)));
+  background: rgba(var(--glow-rgb), 0.04);
+  color: var(--text); font-size: 0.9rem; line-height: 1.5;
+}
+.sk-error p{ margin: 0; opacity: .8; }
+.sk-retry{
+  font: inherit; font-size: 0.8rem; letter-spacing: 0.04em; cursor: pointer;
+  padding: 9px 16px; border-radius: 999px;
+  color: var(--text); background: rgba(var(--glow-rgb), 0.12);
+  border: 1px solid rgba(var(--glow-rgb), 0.35);
+  transition: background .2s ease, transform .15s ease;
+}
+.sk-retry:hover{ background: rgba(var(--glow-rgb), 0.2); }
+.sk-retry:active{ transform: scale(.97); }
+
+/* ---------- Leaving the page ----------
+   On internal link clicks the current page fades out; the next page then
+   opens on its own skeleton. */
+/* (Transition is applied only while leaving, so it never overrides page
+   elements' own transitions.) */
+html.sk-leaving body > *:not(.sk-overlay){ opacity: 0; transition: opacity .18s ease; }
+
+/* ---------- Reduced motion: keep the shapes, drop the movement ---------- */
+@media (prefers-reduced-motion: reduce){
+  .sk::after{ animation: none; display: none; }
+  .sk-img:not(.is-loaded):not(.is-failed){ animation: none; background-image: none; }
+  .sk-img.is-loaded, .sk-in{ animation: none; }
+}

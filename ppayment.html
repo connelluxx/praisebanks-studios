@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="skeleton.css">
   <style>
     .payment-shell{min-height:calc(100svh - 76px);padding:clamp(56px,8vw,96px) 0 90px;position:relative;overflow:hidden}
     .payment-shell::before{content:"";position:absolute;width:min(900px,100vw);height:700px;top:-120px;left:50%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(var(--glow-rgb),.12),transparent 68%);pointer-events:none}
@@ -171,20 +172,37 @@
   </style>
 </head>
 <body>
-  <div class="page-loader" id="pageLoader" aria-hidden="true">
-    <svg class="page-loader-svg" viewBox="0 0 100 4" preserveAspectRatio="none"><rect class="page-loader-track" x="0" y="0" width="100" height="4"></rect><rect class="page-loader-fill" id="pageLoaderFill" x="0" y="0" width="100" height="4"></rect></svg>
-  </div>
-  <div class="page-loader-mask" id="pageLoaderMask" aria-hidden="true">
-    <div class="loader-3d">
-      <svg class="loader-ring-svg loader-ring-a" viewBox="0 0 100 100"><defs><linearGradient id="loaderGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop class="loader-stop-a" offset="0%"></stop><stop class="loader-stop-b" offset="100%"></stop></linearGradient></defs><circle class="loader-ring-stroke" cx="50" cy="50" r="42" stroke-width="1.5" opacity="0.35"></circle><circle class="loader-dot loader-dot-a" cx="92" cy="50" r="5"></circle></svg>
-      <svg class="loader-ring-svg loader-ring-b" viewBox="0 0 100 100"><circle class="loader-ring-stroke" cx="50" cy="50" r="42" stroke-width="1.2" opacity="0.3"></circle><circle class="loader-dot loader-dot-b" cx="92" cy="50" r="4.2"></circle></svg>
-      <svg class="loader-ring-svg loader-ring-c" viewBox="0 0 100 100"><circle class="loader-ring-stroke" cx="50" cy="50" r="42" stroke-width="1" opacity="0.22"></circle><circle class="loader-dot loader-dot-c" cx="92" cy="50" r="3.5"></circle></svg>
-      <svg class="loader-core-svg" viewBox="0 0 100 100"><circle class="loader-core" cx="50" cy="50" r="7"></circle></svg>
+
+  <!-- ============ SKELETON OVERLAY: page-load placeholder shaped like this page (skeleton.css / skeleton.js) ============ -->
+  <div class="sk-overlay" aria-hidden="true">
+    <div class="sk-nav"><div class="sk-wrap sk-nav-inner">
+      <div class="sk-row"><span class="sk sk-circle" style="width:32px;height:32px"></span><span class="sk sk-line sk-hide-mobile" style="width:150px;margin:0"></span></div>
+      <div class="sk-row sk-hide-tablet"><span class="sk sk-pill" style="width:74px;height:32px"></span><span class="sk sk-pill" style="width:110px;height:32px"></span><span class="sk sk-pill" style="width:86px;height:32px"></span><span class="sk sk-pill" style="width:190px;height:32px"></span></div>
+      <div class="sk-row"><span class="sk sk-circle" style="width:40px;height:40px"></span><span class="sk sk-circle" style="width:40px;height:40px"></span></div>
+    </div></div>
+    <div class="sk-wrap" style="padding-top:clamp(56px,8vw,96px)">
+      <span class="sk sk-line" style="width:240px;margin-bottom:18px"></span>
+      <div class="sk-grid-2" style="--sk-cols:minmax(0,.95fr) minmax(340px,1.05fr);gap:clamp(44px,8vw,100px);align-items:center">
+        <div>
+          <span class="sk sk-title" style="width:88%;height:clamp(2.4rem,5vw,4rem)"></span>
+          <span class="sk sk-title" style="width:46%;height:clamp(2.4rem,5vw,4rem);margin-bottom:24px"></span>
+          <span class="sk sk-line" style="width:92%"></span>
+          <span class="sk sk-line" style="width:70%;margin-bottom:28px"></span>
+          <span class="sk sk-block sk-hide-tablet" style="width:min(380px,100%);aspect-ratio:380/330;border-radius:26px;opacity:.7"></span>
+        </div>
+        <div class="sk-card">
+          <span class="sk sk-line" style="width:34%;margin-top:0"></span>
+          <span class="sk sk-title" style="width:60%;height:1.9rem;margin:12px 0 22px"></span>
+          <span class="sk sk-block" style="height:86px;border-radius:16px;margin-bottom:20px"></span>
+          <span class="sk sk-block" style="height:58px;border-radius:14px;margin-bottom:12px"></span>
+          <span class="sk sk-block" style="height:58px;border-radius:14px;margin-bottom:12px"></span>
+          <span class="sk sk-block" style="height:58px;border-radius:14px;margin-bottom:18px"></span>
+          <span class="sk sk-line" style="width:76%"></span>
+        </div>
+      </div>
     </div>
   </div>
-  <script>
-    (function(){try{if(sessionStorage.getItem('pb-transition-start')){document.getElementById('pageLoader').classList.add('active');document.getElementById('pageLoaderMask').classList.add('active');var f=document.getElementById('pageLoaderFill');f.style.transition='none';f.style.transform='scaleX(.7)'}}catch(e){}})();
-  </script>
+
   <nav>
     <div class="wrap">
       <a href="index.html" class="brand"><span class="mark" aria-hidden="true"></span><span class="name">Praisebanks Studios</span></a>
@@ -361,7 +379,7 @@
       <p class="payment-modal__intro">The entry fee is $2,000 USD. Use the estimate below to see its naira equivalent, then transfer that amount to either account and include your invitation email in the narration.</p>
       <section class="fx-converter" aria-label="USD to Nigerian naira reference conversion">
         <div class="fx-converter__top"><span class="fx-converter__label">USD to NGN reference</span><button class="fx-converter__refresh" id="refreshFxRate" type="button">Refresh rate</button></div>
-        <div class="fx-converter__amount" id="ngnAmount" aria-live="polite">Loading rate…</div>
+        <div class="fx-converter__amount" id="ngnAmount" aria-live="polite" aria-busy="true"><span class="sk sk-line" style="display:inline-block;width:11ch;height:1em;margin:0;vertical-align:middle" aria-hidden="true"></span></div>
         <p class="fx-converter__equation" id="fxEquation">$2,000 USD at the latest published reference rate</p>
         <p class="fx-converter__status" id="fxRateStatus" role="status">Fetching the latest available rate.</p>
         <p class="fx-converter__disclaimer">Reference estimate only. This source refreshes daily; your bank or transfer provider may use a different rate. Confirm the final naira amount before sending.</p>
@@ -394,6 +412,8 @@
       </form>
     </div>
   </dialog>
+  <!-- Shared skeleton loading behaviour (before main.js and the payment script) -->
+  <script src="skeleton.js"></script>
   <script src="main.js"></script>
   <script>
     (function () {
@@ -749,10 +769,16 @@
         var status = document.getElementById('fxRateStatus');
         var refreshButton = document.getElementById('refreshFxRate');
         var bankSubmit = document.getElementById('bankReceiptSubmit');
+        var rateLoaded = false;
         refreshButton.disabled = true;
         refreshButton.textContent = 'Updating…';
         status.textContent = 'Fetching the latest available reference rate…';
-        fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' })
+        // Skeleton placeholder in the amount box while the rate loads
+        amount.classList.remove('sk-in');
+        amount.setAttribute('aria-busy', 'true');
+        amount.innerHTML = '<span class="sk sk-line" style="display:inline-block;width:11ch;height:1em;margin:0;vertical-align:middle" aria-hidden="true"></span>';
+        var rateRequest = fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
+        (window.PBSkeleton ? PBSkeleton.withTimeout(rateRequest, 10000) : rateRequest)
           .then(function (response) {
             if (!response.ok) throw new Error('Rate service unavailable');
             return response.json();
@@ -765,6 +791,9 @@
             var ngnText = new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN', maximumFractionDigits: 0 }).format(amountNgn);
             var rateText = new Intl.NumberFormat('en-NG', { maximumFractionDigits: 2 }).format(rate);
             amount.textContent = ngnText;
+            amount.removeAttribute('aria-busy');
+            amount.classList.add('sk-in');
+            rateLoaded = true;
             equation.textContent = '$' + paymentConfig.entryAmountUsd.toLocaleString('en-US') + ' × ₦' + rateText + ' per USD';
             document.getElementById('bankReceiptAmountNgn').value = amountNgn.toFixed(2);
             var updatedAt = data.time_last_update_utc ? new Date(data.time_last_update_utc) : null;
@@ -777,6 +806,7 @@
           .catch(function () {
             currentNgnRate = null;
             amount.textContent = 'Rate unavailable';
+            amount.removeAttribute('aria-busy');
             equation.textContent = 'Confirm the naira amount with the team before transferring.';
             status.textContent = 'The online rate could not be loaded. Refresh or contact the team for the current amount.';
             document.getElementById('bankReceiptAmountNgn').value = '';
@@ -784,7 +814,7 @@
           })
           .finally(function () {
             refreshButton.disabled = false;
-            refreshButton.textContent = 'Refresh rate';
+            refreshButton.textContent = rateLoaded ? 'Refresh rate' : 'Try again';
           });
       }
       document.getElementById('refreshFxRate').addEventListener('click', loadNgnRate);

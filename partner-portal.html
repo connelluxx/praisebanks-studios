@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="skeleton.css">
   <style>
     :root{color-scheme:dark}
     [data-mode="light"]{color-scheme:light}
@@ -139,6 +140,11 @@
     .portal-dialog-terms{margin:14px 0 18px;padding:18px}
     .portal-dialog-copy{color:var(--text-muted);font-size:.8rem;line-height:1.75;overflow-wrap:anywhere}
     .portal-dialog-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:22px}
+    .portal-consent{display:flex;align-items:flex-start;gap:11px;margin:2px 0 4px;color:var(--text-muted);font-size:.84rem;line-height:1.55;cursor:pointer}
+    .portal-consent[hidden]{display:none!important}
+    .portal-consent input{flex-shrink:0;width:18px;height:18px;margin:2px 0 0;accent-color:var(--gold-bright);cursor:pointer}
+    .portal-consent a{color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px}
+    .portal-consent a:hover{color:var(--text)}
     .portal-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     @media(max-width:850px){.portal-auth-layout{grid-template-columns:1fr;gap:34px;max-width:680px;margin:0 auto}.portal-art{width:min(100%,380px);margin-top:25px}.portal-auth-card{max-width:530px;width:100%;margin:0 auto}.portal-dashboard-grid{grid-template-columns:1fr}.portal-dashboard-head{align-items:flex-start;flex-direction:column}.portal-account-actions{width:100%}.custom-proposal-card{align-items:stretch;flex-direction:column}.custom-proposal-trigger{width:100%;min-width:0}}
     @media(max-width:560px){.portal-main{padding:104px 0 55px}.portal-wrap{width:min(100% - 28px,1120px)}.portal-auth-layout{min-height:auto;gap:26px}.portal-intro h1{font-size:clamp(2.65rem,13vw,4.1rem)}.portal-intro>p{font-size:.9rem;margin-top:16px}.portal-art{width:min(100%,300px);margin:20px auto 0}.portal-auth-card{padding:23px 18px;border-radius:19px}.portal-dashboard-head h1{font-size:clamp(2.5rem,12vw,3.5rem)}.plan-grid{grid-template-columns:1fr}.portal-card{padding:22px 18px}.portal-status{align-items:flex-start}.portal-status::before{margin-top:4px}.portal-pending{margin-top:20px}.portal-account-actions .portal-signout{margin-left:auto}.portal-dialog{width:calc(100vw - 24px);max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:18px}.portal-dialog-inner{padding:22px 18px}.portal-dialog h2{font-size:1.4rem}.portal-dialog-actions{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch}.portal-dialog-actions button{width:100%;min-height:48px}.custom-proposal-fields{grid-template-columns:1fr}.custom-proposal-field--wide{grid-column:auto}}
@@ -146,37 +152,39 @@
   </style>
 </head>
 <body>
-  <div class="page-loader" id="pageLoader" aria-hidden="true">
-    <svg class="page-loader-svg" viewBox="0 0 100 4" preserveAspectRatio="none">
-      <rect class="page-loader-track" x="0" y="0" width="100" height="4"></rect>
-      <rect class="page-loader-fill" id="pageLoaderFill" x="0" y="0" width="100" height="4"></rect>
-    </svg>
-  </div>
-  <div class="page-loader-mask" id="pageLoaderMask" aria-hidden="true">
-    <div class="loader-3d">
-      <svg class="loader-ring-svg loader-ring-a" viewBox="0 0 100 100">
-        <defs><linearGradient id="loaderGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop class="loader-stop-a" offset="0%"></stop><stop class="loader-stop-b" offset="100%"></stop></linearGradient></defs>
-        <circle class="loader-ring-stroke" cx="50" cy="50" r="42" stroke-width="1.5" opacity="0.35"></circle>
-        <circle class="loader-dot loader-dot-a" cx="92" cy="50" r="5"></circle>
-      </svg>
-      <svg class="loader-ring-svg loader-ring-b" viewBox="0 0 100 100"><circle class="loader-ring-stroke" cx="50" cy="50" r="42" stroke-width="1.2" opacity="0.3"></circle><circle class="loader-dot loader-dot-b" cx="92" cy="50" r="4.2"></circle></svg>
-      <svg class="loader-ring-svg loader-ring-c" viewBox="0 0 100 100"><circle class="loader-ring-stroke" cx="50" cy="50" r="42" stroke-width="1" opacity="0.22"></circle><circle class="loader-dot loader-dot-c" cx="92" cy="50" r="3.5"></circle></svg>
-      <svg class="loader-core-svg" viewBox="0 0 100 100"><circle class="loader-core" cx="50" cy="50" r="7"></circle></svg>
+
+  <!-- ============ SKELETON OVERLAY: page-load placeholder shaped like the sign-in screen (skeleton.css / skeleton.js) ============ -->
+  <div class="sk-overlay" aria-hidden="true">
+    <div class="sk-nav"><div class="sk-wrap sk-nav-inner">
+      <div class="sk-row"><span class="sk sk-circle" style="width:32px;height:32px"></span><span class="sk sk-line sk-hide-mobile" style="width:150px;margin:0"></span></div>
+      <div class="sk-row sk-hide-tablet"><span class="sk sk-pill" style="width:74px;height:32px"></span><span class="sk sk-pill" style="width:110px;height:32px"></span><span class="sk sk-pill" style="width:86px;height:32px"></span><span class="sk sk-pill" style="width:190px;height:32px"></span></div>
+      <div class="sk-row"><span class="sk sk-circle" style="width:40px;height:40px"></span><span class="sk sk-circle" style="width:40px;height:40px"></span></div>
+    </div></div>
+    <div class="sk-wrap" style="padding-top:118px">
+      <div class="sk-grid-2" style="--sk-cols:minmax(0,1fr) minmax(320px,.83fr);gap:clamp(42px,8vw,104px);align-items:center;min-height:min(700px,calc(100vh - 180px))">
+        <div class="sk-hide-tablet">
+          <span class="sk sk-line" style="width:260px"></span>
+          <span class="sk sk-title" style="width:86%;height:clamp(2.4rem,5vw,4rem);margin-top:22px"></span>
+          <span class="sk sk-title" style="width:62%;height:clamp(2.4rem,5vw,4rem);margin-bottom:26px"></span>
+          <span class="sk sk-line" style="width:94%"></span>
+          <span class="sk sk-line" style="width:84%"></span>
+          <span class="sk sk-line" style="width:50%;margin-bottom:30px"></span>
+          <span class="sk sk-block" style="width:min(440px,100%);aspect-ratio:440/280;border-radius:24px;opacity:.7"></span>
+        </div>
+        <div class="sk-card">
+          <span class="sk sk-line" style="width:40%;margin-top:0"></span>
+          <span class="sk sk-title" style="width:72%;height:2rem;margin:14px 0 22px"></span>
+          <div class="sk-row" style="margin-bottom:22px"><span class="sk sk-pill" style="flex:1;height:42px"></span><span class="sk sk-pill" style="flex:1;height:42px"></span></div>
+          <span class="sk sk-line" style="width:30%"></span>
+          <span class="sk sk-block" style="height:48px;border-radius:12px;margin-bottom:16px"></span>
+          <span class="sk sk-line" style="width:26%"></span>
+          <span class="sk sk-block" style="height:48px;border-radius:12px;margin-bottom:24px"></span>
+          <span class="sk sk-pill" style="width:100%;height:50px"></span>
+        </div>
+      </div>
     </div>
   </div>
-  <script>
-    (function () {
-      try {
-        if (sessionStorage.getItem('pb-transition-start')) {
-          document.getElementById('pageLoader').classList.add('active');
-          document.getElementById('pageLoaderMask').classList.add('active');
-          var fillEl = document.getElementById('pageLoaderFill');
-          fillEl.style.transition = 'none';
-          fillEl.style.transform = 'scaleX(0.7)';
-        }
-      } catch (err) { /* sessionStorage may be unavailable */ }
-    })();
-  </script>
+
   <nav>
     <div class="wrap">
       <a href="index.html" class="brand"><span class="mark" aria-hidden="true"></span><span class="name">Praisebanks Studios</span></a>
@@ -244,6 +252,11 @@
               <label class="portal-field">Password
                 <span class="password-wrap"><input type="password" id="portalPassword" name="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required><button class="password-toggle" id="togglePassword" type="button" aria-label="Show password">Show</button></span>
               </label>
+              <!-- Consent: shown and required only when creating an account -->
+              <label class="portal-consent" id="consentField" hidden>
+                <input type="checkbox" id="portalConsent" name="consent">
+                <span>I agree to the <a href="t&amp;c.html" target="_blank" rel="noopener">Terms and Conditions</a> and the <a href="privacypolicy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+              </label>
               <div class="auth-form-meta"><button class="text-button" id="forgotPasswordButton" type="button">Forgot password?</button></div>
               <button class="portal-submit" id="authSubmit" type="submit">Sign in</button>
               <p class="portal-form-message" id="authMessage" role="status" aria-live="polite"></p>
@@ -278,20 +291,20 @@
             <p class="panel-eyebrow">Your account</p>
             <h2 id="currentPartnershipTitle">Current partnerships</h2>
             <p class="portal-card-intro">Partnerships assigned to your account and their current status.</p>
-            <div class="partnership-list" id="currentPartnershipList"><div class="empty-state">Loading your partnerships…</div></div>
+            <div class="partnership-list" id="currentPartnershipList"></div>
           </section>
           <section class="portal-card" aria-labelledby="communityTitle">
             <p class="panel-eyebrow">Private network</p>
             <h2 id="communityTitle">Your community</h2>
             <p class="portal-card-intro">Use the private invitations below to join your partner community.</p>
-            <div class="community-list" id="communityList"><div class="empty-state">Loading your community access…</div></div>
+            <div class="community-list" id="communityList"></div>
           </section>
         </div>
         <section class="portal-card" style="margin-top:18px" aria-labelledby="plansTitle">
           <p class="panel-eyebrow">Explore pathways</p>
           <h2 id="plansTitle">Partnership options</h2>
           <p class="portal-card-intro">Read about the available structures and register your interest. Choosing an option records a preference only.</p>
-          <div class="plan-grid" id="planGrid"><div class="empty-state">Loading available partnership options…</div></div>
+          <div class="plan-grid" id="planGrid"></div>
         </section>
         <section class="portal-card custom-proposal-card" aria-labelledby="customProposalHeading">
           <div class="custom-proposal-copy">
@@ -310,6 +323,7 @@
       <h1 id="pendingTitle">Your access is being prepared.</h1>
       <p id="pendingCopy">Your portal account is set up. The team is confirming your payment; dashboard and community access will open after verification. We’ll email you when it’s ready.</p>
       <p class="pending-email" id="pendingEmail"></p>
+      <button class="portal-submit" id="pendingRetry" type="button" hidden>Try again</button>
       <button class="portal-secondary" id="pendingSignOut" type="button">Sign out</button>
     </section>
   </main>
@@ -399,11 +413,22 @@
     </div>
   </dialog>
 
+  <!-- Shared skeleton loading behaviour (before main.js and the portal script) -->
+  <script src="skeleton.js"></script>
   <script src="main.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     (function () {
       'use strict';
+
+      // Keep the page skeleton up until the portal knows which screen to show
+      // (sign-in, dashboard or account status). skeleton.js caps the wait.
+      if (window.PBSkeleton) PBSkeleton.hold('portal');
+      function revealPortal() { if (window.PBSkeleton) PBSkeleton.release('portal'); }
+      function sk(el, type, count) {
+        return window.PBSkeleton ? PBSkeleton.region(el, { type: type, count: count }) : { loading: function () {}, ready: function () {}, error: function () {} };
+      }
+      function timed(promise) { return window.PBSkeleton ? PBSkeleton.withTimeout(promise) : promise; }
 
       // Add the project URL and publishable key from Supabase Project Settings > API.
       // Never put a Supabase secret/service-role key in this browser page.
@@ -439,6 +464,8 @@
       var signInTab = document.getElementById('signInTab');
       var createAccountTab = document.getElementById('createAccountTab');
       var forgotButton = document.getElementById('forgotPasswordButton');
+      var consentField = document.getElementById('consentField');
+      var consentCheckbox = document.getElementById('portalConsent');
       var setupNote = document.getElementById('setupNote');
       var planDialog = document.getElementById('planDialog');
       var customProposalDialog = document.getElementById('customProposalDialog');
@@ -459,6 +486,7 @@
       }
 
       function showAuth() {
+        revealPortal();
         authView.hidden = false;
         dashboardView.hidden = true;
         pendingView.hidden = true;
@@ -478,10 +506,15 @@
         authPassword.minLength = mode === 'signup' ? 8 : 1;
         authSubmit.textContent = mode === 'signup' ? 'Create account' : 'Sign in';
         forgotButton.hidden = mode === 'signup';
+        consentField.hidden = mode !== 'signup';
+        consentCheckbox.required = mode === 'signup';
+        if (mode !== 'signup') consentCheckbox.checked = false;
         setMessage(authMessage, '', '');
       }
 
       function showPending(profile, user) {
+        revealPortal();
+        document.getElementById('pendingRetry').hidden = true;
         authView.hidden = true;
         dashboardView.hidden = true;
         pendingView.hidden = false;
@@ -643,23 +676,38 @@
         });
       }
 
+      // Shows the dashboard immediately with skeleton placeholders, then fills
+      // each section as its data arrives. Failures show a retry instead of an
+      // endless loading state; every request is capped at 10 seconds.
       async function loadPortal(user) {
         if (!client || !user) return;
         activeUser = user;
+        var partnershipList = document.getElementById('currentPartnershipList');
+        var communityList = document.getElementById('communityList');
+        var planGrid = document.getElementById('planGrid');
+        var regions = [sk(partnershipList, 'rows', 2), sk(communityList, 'list', 2), sk(planGrid, 'cards', 3)];
+        regions.forEach(function (region) { region.loading(); });
+        document.getElementById('dashboardName').innerHTML = '<span class="sk sk-line" style="display:inline-block;width:8ch;height:.8em;margin:0;vertical-align:middle" aria-hidden="true"></span>';
+        document.getElementById('dashboardEmail').textContent = user.email || '';
         authView.hidden = true;
-        dashboardView.hidden = true;
-        pendingView.hidden = false;
-        document.getElementById('pendingTitle').textContent = 'Loading your portal…';
-        document.getElementById('pendingCopy').textContent = 'Checking your account access.';
-        document.getElementById('pendingEmail').textContent = user.email || '';
+        pendingView.hidden = true;
+        dashboardView.hidden = false;
+        revealPortal();
 
-        var profileResult = await client.from('partner_profiles')
-          .select('email, full_name, access_status')
-          .eq('user_id', user.id)
-          .maybeSingle();
+        var profileResult;
+        try {
+          profileResult = await timed(client.from('partner_profiles')
+            .select('email, full_name, access_status')
+            .eq('user_id', user.id)
+            .maybeSingle());
+        } catch (err) {
+          profileResult = { error: err };
+        }
         if (profileResult.error) {
           showPending(null, user);
-          document.getElementById('pendingCopy').textContent = 'Your account is signed in, but the portal profile could not be loaded. The database setup may still be in progress. Please contact the team.';
+          document.getElementById('pendingTitle').textContent = 'We couldn’t load your portal.';
+          document.getElementById('pendingCopy').textContent = 'Your account is signed in, but the portal profile could not be loaded. Check your connection and try again, or contact the team if this continues.';
+          document.getElementById('pendingRetry').hidden = false;
           return;
         }
         activeProfile = profileResult.data;
@@ -667,32 +715,35 @@
           showPending(activeProfile, user);
           return;
         }
+        document.getElementById('dashboardName').textContent = activeProfile.full_name || (user.email || 'Investor').split('@')[0];
 
-        var results = await Promise.all([
-          client.from('partnership_plans').select('id, name, capital_range, duration, summary, details, sort_order, badge, status').eq('active', true).order('sort_order'),
-          client.from('investor_partnerships').select('id, plan_id, plan_name, capital_amount, status, start_date, end_date').eq('user_id', user.id).order('created_at', { ascending: false }),
-          client.from('partnership_interests').select('id, plan_id, status, created_at').eq('user_id', user.id).order('created_at', { ascending: false }),
-          client.from('partner_community_access').select('id, community_name, community_url, description').eq('user_id', user.id).order('created_at', { ascending: false })
-        ]);
-        var failed = results.find(function (result) { return result.error; });
+        var results;
+        try {
+          results = await timed(Promise.all([
+            client.from('partnership_plans').select('id, name, capital_range, duration, summary, details, sort_order, badge, status').eq('active', true).order('sort_order'),
+            client.from('investor_partnerships').select('id, plan_id, plan_name, capital_amount, status, start_date, end_date').eq('user_id', user.id).order('created_at', { ascending: false }),
+            client.from('partnership_interests').select('id, plan_id, status, created_at').eq('user_id', user.id).order('created_at', { ascending: false }),
+            client.from('partner_community_access').select('id, community_name, community_url, description').eq('user_id', user.id).order('created_at', { ascending: false })
+          ]));
+        } catch (err) {
+          results = null;
+        }
+        var failed = !results || results.find(function (result) { return result.error; });
         if (failed) {
-          showPending(activeProfile, user);
-          document.getElementById('pendingTitle').textContent = 'Your portal is being set up.';
-          document.getElementById('pendingCopy').textContent = 'Your access is active, but some dashboard information could not be loaded. Please try again later or contact the team.';
+          regions.forEach(function (region) {
+            region.error('This information could not be loaded. Check your connection and try again.', function () { loadPortal(activeUser); });
+          });
           return;
         }
         plansById = {};
         renderPartnerships(results[1].data || []);
         renderCommunities(results[3].data || []);
         renderPlans(results[0].data || [], results[2].data || []);
-        document.getElementById('dashboardName').textContent = activeProfile.full_name || (user.email || 'Investor').split('@')[0];
-        document.getElementById('dashboardEmail').textContent = user.email || '';
-        authView.hidden = true;
-        pendingView.hidden = true;
-        dashboardView.hidden = false;
+        regions.forEach(function (region) { region.ready(); });
       }
 
       function showResetForm() {
+        revealPortal();
         isPasswordRecovery = true;
         authView.hidden = false;
         dashboardView.hidden = true;
@@ -789,6 +840,11 @@
         event.preventDefault();
         if (!client) {
           setMessage(authMessage, 'The portal database is not connected yet. Add the Supabase project URL and publishable key after completing the setup file.', 'error');
+          return;
+        }
+        if (authMode === 'signup' && !consentCheckbox.checked) {
+          setMessage(authMessage, 'Please agree to the Terms and Conditions and Privacy Policy to create your account.', 'error');
+          consentCheckbox.focus();
           return;
         }
         var email = authEmail.value.trim().toLowerCase();
@@ -1028,15 +1084,18 @@
       }
       document.getElementById('signOutButton').addEventListener('click', signOut);
       document.getElementById('pendingSignOut').addEventListener('click', signOut);
+      document.getElementById('pendingRetry').addEventListener('click', function () { if (activeUser) loadPortal(activeUser); });
 
       setAuthMode(startWithAccountCreation ? 'signup' : 'signin');
       if (!configured) {
         setupNote.hidden = false;
         setupNote.innerHTML = '<strong>Database connection needed.</strong> Create the Supabase project, run <code>supabase-portal-setup.sql</code>, then add its project URL and publishable key in this page. Do not paste a secret or service-role key here.';
         setMessage(authMessage, 'Portal preview is ready. Account sign-in will work after Supabase is connected.', '');
+        revealPortal();
       } else if (!client) {
         setupNote.hidden = false;
         setupNote.textContent = 'The Supabase client did not load. Check the internet connection and try again.';
+        revealPortal();
       } else {
         client.auth.onAuthStateChange(function (event, session) {
           if (event === 'PASSWORD_RECOVERY' || (isPasswordRecovery && session && session.user)) {
@@ -1047,6 +1106,7 @@
             showAuth();
             return;
           }
+          if (event === 'INITIAL_SESSION' && !(session && session.user)) revealPortal();
           if (session && session.user && event === 'INITIAL_SESSION') loadPortal(session.user);
         });
       }

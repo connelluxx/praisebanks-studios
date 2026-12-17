@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<!-- Defaults to purple + dark. main.js applies the visitor's saved theme
+     (shared with the rest of the site) and powers the theme toggles. -->
+<html lang="en" data-palette="purple" data-mode="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support the Journey — Praisebanks Studios</title>
+<meta name="description" content="Support the work behind the Praise Banks channel by bank transfer or cryptocurrency.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='38%25' cy='32%25' r='75%25'%3E%3Cstop offset='0%25' stop-color='%23b79bf5'/%3E%3Cstop offset='100%25' stop-color='%236d4fbf'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230b0a08'/%3E%3Ccircle cx='32' cy='32' r='19' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Shared design tokens, reset, nav, buttons and footer -->
+<link rel="stylesheet" href="shared.css">
+<!-- Shared skeleton loading styles -->
+<link rel="stylesheet" href="skeleton.css">
+
+<style>
+/* ==========================================================================
+   TIP PAGE — page-specific styles
+   Everything colour-related comes from shared.css variables
+   (--bg, --panel, --gold, --gold-bright, --amber, --text, --text-muted,
+   --border, --border-bright, --glow-rgb, --card-blur), so the page follows
+   all four site themes. The few page-only tokens below are set per theme.
+   ========================================================================== */
+:root{
+  /* Accent: subtle cyan on purple; on gold it stays within the gold family */
+  --cyan: #22d3ee;
+  --cyan-rgb: 34,211,238;
+  --inset: rgba(8,7,15,0.45);        /* recessed rows inside cards */
+  --inset-strong: rgba(8,7,15,0.55);
+  --toast-bg: rgba(20,17,31,0.92);
+  --warn-bg: rgba(251,191,36,0.06);
+  --warn-border: rgba(251,191,36,0.28);
+  --warn-text: #fde68a;
+  --warn-strong: #fef3c7;
+  --warn-icon: #fbbf24;
+  --radius-lg: 24px;
+  --radius-md: 14px;
+  --ease: cubic-bezier(.22,.8,.26,1);
+}
+[data-palette="purple"][data-mode="light"]{
+  --cyan: #0891b2; --cyan-rgb: 8,145,178;
+}
+[data-palette="gold"][data-mode="dark"]{
+  --cyan: #f6d478; --cyan-rgb: 246,212,120;
+  --inset: rgba(11,10,8,0.45); --inset-strong: rgba(11,10,8,0.55);
+  --toast-bg: rgba(24,20,14,0.92);
+}
+[data-palette="gold"][data-mode="light"]{
+  --cyan: #b45309; --cyan-rgb: 180,83,9;
+}
+[data-mode="light"]{
+  --inset: rgba(255,255,255,0.55);
+  --inset-strong: rgba(255,255,255,0.7);
+  --toast-bg: rgba(255,255,255,0.94);
+  --warn-bg: rgba(245,158,11,0.08);
+  --warn-border: rgba(217,119,6,0.35);
+  --warn-text: #92400e;
+  --warn-strong: #78350f;
+  --warn-icon: #d97706;
+}
+
+/* ---------- Nav (brand-only variant of the site nav) ---------- */
+.nav-back{
+  font-family:'JetBrains Mono', monospace; font-size: 0.78rem; letter-spacing: 0.03em;
+  text-transform: uppercase; color: var(--text-muted);
+  padding: 9px 16px; border-radius: 999px; border: 1px solid var(--border);
+  transition: color .2s ease, background .2s ease, border-color .2s ease;
+}
+.nav-back .short{ display: none; }
+.nav-back:hover{ color: var(--text); background: rgba(var(--glow-rgb),0.08); border-color: var(--border-bright); }
+
+/* ---------- Ambient light orbs (slow drifting glow behind content) ----------
+   Performance: the glow is a soft radial gradient rather than a blurred
+   element. Animating filter: blur() on large layers forced a full repaint
+   every frame (page idled at ~30fps); a gradient layer that only moves via
+   transform is composited on the GPU and stays at a smooth 60fps. */
+.ambient{ position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+.ambient span{
+  position: absolute; border-radius: 50%; opacity: .9;
+  will-change: transform; backface-visibility: hidden;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+.ambient .a{ width: 760px; height: 760px; top: calc(6% - 150px); left: -270px; background: radial-gradient(closest-side, rgba(var(--glow-rgb),0.30), rgba(var(--glow-rgb),0.12) 45%, transparent); }
+.ambient .b{ width: 680px; height: 680px; top: calc(38% - 150px); right: -290px; background: radial-gradient(closest-side, rgba(var(--cyan-rgb),0.10), rgba(var(--cyan-rgb),0.04) 45%, transparent); animation-delay: -8s; }
+.ambient .c{ width: 820px; height: 820px; bottom: -370px; left: calc(30% - 150px); background: radial-gradient(closest-side, rgba(var(--glow-rgb),0.16), rgba(var(--glow-rgb),0.06) 45%, transparent); animation-delay: -14s; }
+[data-mode="light"] .ambient span{ opacity: .55; }
+@keyframes drift{
+  from{ transform: translate3d(0,0,0) scale(1); }
+  to{ transform: translate3d(40px,-30px,0) scale(1.08); }
+}
+
+/* ---------- Hero ---------- */
+.tip-hero{ text-align: center; padding: 96px 0 56px; position: relative; }
+.tip-hero .orb{
+  width: 64px; height: 64px; margin: 0 auto 28px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--gold-bright), var(--amber) 70%);
+  box-shadow: 0 0 40px rgba(var(--glow-rgb),0.6), 0 0 0 10px rgba(var(--glow-rgb),0.06);
+  /* Both animations in one declaration: a lone "breathe" here overrode the
+     .rise entrance, leaving the orb stuck at opacity 0. */
+  animation: rise .8s var(--ease) .05s forwards, breathe 5s ease-in-out .85s infinite;
+}
+@keyframes breathe{
+  0%,100%{ box-shadow: 0 0 40px rgba(var(--glow-rgb),0.55), 0 0 0 10px rgba(var(--glow-rgb),0.06); }
+  50%{ box-shadow: 0 0 60px rgba(var(--glow-rgb),0.75), 0 0 0 16px rgba(var(--glow-rgb),0.04); }
+}
+.tip-hero h1{
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  background: linear-gradient(120deg, var(--text) 30%, var(--gold-bright) 75%, var(--gold));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  margin-bottom: 22px;
+}
+.tip-hero .lead{
+  color: var(--text-muted); font-size: clamp(1rem, 1.6vw, 1.12rem); line-height: 1.7;
+  max-width: 580px; margin: 0 auto 30px;
+}
+.thanks-pill{
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family:'JetBrains Mono', monospace; font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-muted); padding: 9px 16px; border-radius: 999px;
+  border: 1px solid var(--border); background: rgba(var(--glow-rgb),0.05);
+}
+.thanks-pill .dot{
+  width: 7px; height: 7px; border-radius: 50%; background: var(--cyan);
+  box-shadow: 0 0 10px rgba(var(--cyan-rgb),0.9);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse{ 50%{ opacity: .35; } }
+
+/* ---------- Layout: two cards side by side on desktop ---------- */
+.tip-grid{
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr);
+  gap: 28px; align-items: start; padding-bottom: 110px;
+}
+
+/* ---------- Card ---------- */
+.card{
+  position: relative; padding: 34px;
+  background: var(--panel); backdrop-filter: var(--card-blur); -webkit-backdrop-filter: var(--card-blur);
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
+  transition: border-color .35s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease);
+  overflow: hidden;
+}
+/* Thin glowing top edge */
+.card::before{
+  content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--glow-rgb),0.8), rgba(var(--cyan-rgb),0.5), transparent);
+  opacity: .6; transition: opacity .35s ease;
+}
+.card{ box-shadow: var(--card-shadow); }
+.card:hover{ border-color: var(--border-bright); transform: translateY(-3px); box-shadow: 0 24px 60px -24px rgba(var(--glow-rgb),0.35); }
+.card:hover::before{ opacity: 1; }
+
+.card-head{ display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+.card-icon{
+  width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0;
+  background: rgba(var(--glow-rgb),0.12); border: 1px solid var(--border); color: var(--gold-bright);
+}
+.card-icon svg{ width: 22px; height: 22px; }
+.card-head .eyebrow{ margin: 0 0 4px; font-size: 0.7rem; }
+.card-head h2{ font-family: 'Fraunces', serif; font-weight: 500; font-size: 1.5rem; line-height: 1.2; }
+
+/* ---------- Bank detail rows ---------- */
+.detail-list{ display: grid; gap: 12px; }
+.detail{
+  padding: 16px 18px; border-radius: var(--radius-md);
+  background: var(--inset); border: 1px solid var(--border);
+}
+.detail-label{
+  font-family:'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px;
+}
+.detail-value{ font-size: 1.02rem; font-weight: 500; overflow-wrap: anywhere; }
+.detail-value.mono{ font-family: 'JetBrains Mono', monospace; font-size: 1.15rem; letter-spacing: 0.06em; }
+.detail-row{ display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+
+/* ---------- Copy button ---------- */
+.copy-btn{
+  display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
+  font-family:'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--gold-bright); background: rgba(var(--glow-rgb),0.10);
+  border: 1px solid var(--border); border-radius: 999px; padding: 9px 14px; cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .15s ease;
+}
+.copy-btn svg{ width: 15px; height: 15px; }
+.copy-btn:hover{ background: rgba(var(--glow-rgb),0.18); border-color: var(--border-bright); }
+.copy-btn:active{ transform: scale(.96); }
+.copy-btn .ic-check{ display: none; }
+.copy-btn.is-copied{ color: var(--cyan); border-color: rgba(var(--cyan-rgb),0.5); background: rgba(var(--cyan-rgb),0.10); }
+.copy-btn.is-copied .ic-copy{ display: none; }
+.copy-btn.is-copied .ic-check{ display: inline; }
+
+.card-note{ margin-top: 20px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+/* ---------- Crypto tabs ---------- */
+.coin-tabs{ display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-bottom: 20px; }
+.coin-tab{
+  display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
+  padding: 14px 8px; border-radius: var(--radius-md); cursor: pointer;
+  background: var(--inset); border: 1px solid var(--border); color: var(--text-muted);
+  font-family: 'Inter', sans-serif;
+  transition: border-color .25s ease, background .25s ease, color .25s ease, transform .25s var(--ease);
+}
+.coin-tab:hover{ color: var(--text); border-color: var(--border-bright); transform: translateY(-2px); }
+.coin-tab[aria-selected="true"]{
+  color: var(--text); border-color: var(--gold);
+  background: linear-gradient(160deg, rgba(var(--glow-rgb),0.18), rgba(var(--glow-rgb),0.04));
+  box-shadow: 0 0 0 1px rgba(var(--glow-rgb),0.25), 0 10px 30px -12px rgba(var(--glow-rgb),0.6);
+}
+.coin-tab .ticker{ font-weight: 600; font-size: 0.9rem; }
+.coin-tab .net{ font-family:'JetBrains Mono', monospace; font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: .8; }
+
+/* Coin icons (reused from ppayment.html) */
+.coin-icon{ position: relative; width: 34px; height: 34px; }
+.coin-icon > svg{ width: 34px; height: 34px; display: block; border-radius: 50%; }
+.chain-badge{
+  position: absolute; right: -4px; bottom: -3px; width: 16px; height: 16px; border-radius: 50%;
+  display: grid; place-items: center; box-shadow: 0 0 0 2px var(--bg);
+}
+.chain-badge svg{ width: 10px; height: 10px; }
+.chain-badge.trx{ background: #ec1c24; }
+.chain-badge.bsc{ background: #f3ba2f; }
+
+/* ---------- Address panel ---------- */
+.address-panel{
+  padding: 20px; border-radius: var(--radius-md);
+  background: var(--inset-strong); border: 1px solid var(--border);
+}
+.address-panel.swap{ animation: swapIn .4s var(--ease); }
+@keyframes swapIn{ from{ opacity: 0; transform: translateY(6px); } to{ opacity: 1; transform: none; } }
+.address-top{ display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.network-chip{
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family:'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--cyan); padding: 6px 11px; border-radius: 999px;
+  background: rgba(var(--cyan-rgb),0.08); border: 1px solid rgba(var(--cyan-rgb),0.3);
+}
+.network-chip::before{ content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+.address-text{
+  font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; line-height: 1.6; letter-spacing: 0.02em;
+  word-break: break-all; color: var(--text); user-select: all;
+  padding: 14px 16px; border-radius: 10px; background: rgba(var(--glow-rgb),0.06); border: 1px dashed var(--border);
+}
+
+/* ---------- Network warning ---------- */
+.warning{
+  display: flex; gap: 12px; margin-top: 16px; padding: 14px 16px; border-radius: var(--radius-md);
+  background: var(--warn-bg); border: 1px solid var(--warn-border);
+  color: var(--warn-text); font-size: 0.86rem; line-height: 1.55;
+}
+.warning svg{ width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; color: var(--warn-icon); }
+.warning strong{ color: var(--warn-strong); font-weight: 600; }
+
+/* Account heading (shown only when there is more than one account) */
+.account-title{
+  font-family:'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
+}
+
+/* ---------- "Let Praise know" link under the cards ---------- */
+.notify{ text-align: center; padding-bottom: 100px; margin-top: -60px; }
+.notify-link{
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: 'Fraunces', serif; font-size: clamp(1.05rem, 2vw, 1.25rem); font-weight: 500;
+  color: var(--gold-bright); padding-bottom: 4px;
+  background: linear-gradient(90deg, var(--gold-bright), var(--cyan)) left bottom / 0% 1px no-repeat;
+  transition: background-size .4s var(--ease), color .25s ease;
+}
+.notify-link .arrow{ transition: transform .3s var(--ease); }
+.notify-link:hover{ background-size: 100% 1px; color: var(--text); }
+.notify-link:hover .arrow{ transform: translateX(4px); }
+
+/* ---------- Toast ---------- */
+.toast{
+  position: fixed; left: 50%; bottom: 28px; z-index: 300;
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 18px; border-radius: 999px;
+  background: var(--toast-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(var(--cyan-rgb),0.35);
+  box-shadow: 0 14px 40px -10px rgba(0,0,0,0.35), 0 0 24px -6px rgba(var(--cyan-rgb),0.4);
+  font-size: 0.88rem; color: var(--text);
+  transition: opacity .3s var(--ease), transform .3s var(--ease);
+}
+.toast.show{ opacity: 1; transform: translate(-50%, 0); }
+.toast svg{ width: 16px; height: 16px; color: var(--cyan); }
+
+/* ---------- Entrance animation ---------- */
+.rise{ opacity: 0; transform: translateY(18px); animation: rise .8s var(--ease) forwards; }
+.d1{ animation-delay: .05s; } .d2{ animation-delay: .15s; } .d3{ animation-delay: .25s; }
+.d4{ animation-delay: .35s; } .d5{ animation-delay: .5s; }  .d6{ animation-delay: .62s; }
+@keyframes rise{ to{ opacity: 1; transform: none; } }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px){
+  .tip-grid{ grid-template-columns: 1fr; max-width: 640px; margin: 0 auto; }
+}
+@media (max-width: 620px){
+  .tip-hero{ padding: 64px 0 40px; }
+  .card{ padding: 24px 20px; border-radius: 20px; }
+  .coin-tabs{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .detail-row{ flex-wrap: wrap; }
+  .address-top .copy-btn{ width: 100%; justify-content: center; }
+  .nav-back{ padding: 8px 12px; font-size: 0.7rem; }
+  .nav-back .full{ display: none; }
+  .nav-back .short{ display: inline; }
+  .toast{ bottom: 18px; max-width: calc(100% - 32px); }
+}
+@media (prefers-reduced-motion: reduce){
+  .rise, .tip-hero .orb{ opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= SKELETON OVERLAY (page-load placeholder; see skeleton.css/js) ================= -->
+<div class="sk-overlay" aria-hidden="true">
+  <div class="sk-nav"><div class="sk-wrap sk-nav-inner">
+    <div class="sk-row"><span class="sk sk-circle" style="width:32px;height:32px"></span><span class="sk sk-line sk-hide-mobile" style="width:150px;margin:0"></span></div>
+    <div class="sk-row"><span class="sk sk-pill" style="width:130px;height:36px"></span><span class="sk sk-circle" style="width:42px;height:42px"></span><span class="sk sk-circle" style="width:42px;height:42px"></span></div>
+  </div></div>
+  <div class="sk-wrap">
+    <div class="sk-center" style="padding:96px 0 56px">
+      <span class="sk sk-circle" style="width:64px;height:64px;margin-bottom:28px"></span>
+      <span class="sk sk-line" style="width:220px;max-width:70%"></span>
+      <span class="sk sk-title" style="width:560px;max-width:90%;height:3.4rem;margin:18px 0 22px"></span>
+      <span class="sk sk-line" style="width:560px;max-width:92%"></span>
+      <span class="sk sk-line" style="width:460px;max-width:80%"></span>
+      <span class="sk sk-pill" style="width:250px;height:36px;margin-top:24px"></span>
+    </div>
+    <div class="sk-grid-2" style="--sk-cols:minmax(0,1fr) minmax(0,1.25fr)">
+      <div class="sk-card">
+        <div class="sk-row" style="margin-bottom:24px"><span class="sk" style="width:44px;height:44px;border-radius:12px"></span><div style="flex:1"><span class="sk sk-line" style="width:40%"></span><span class="sk sk-title" style="width:60%"></span></div></div>
+        <span class="sk sk-block" style="height:72px;border-radius:14px;margin-bottom:12px"></span>
+        <span class="sk sk-block" style="height:72px;border-radius:14px;margin-bottom:12px"></span>
+        <span class="sk sk-block" style="height:84px;border-radius:14px"></span>
+      </div>
+      <div class="sk-card sk-hide-tablet">
+        <div class="sk-row" style="margin-bottom:24px"><span class="sk" style="width:44px;height:44px;border-radius:12px"></span><div style="flex:1"><span class="sk sk-line" style="width:30%"></span><span class="sk sk-title" style="width:55%"></span></div></div>
+        <div class="sk-row" style="margin-bottom:20px"><span class="sk sk-block" style="height:108px;border-radius:14px"></span><span class="sk sk-block" style="height:108px;border-radius:14px"></span><span class="sk sk-block" style="height:108px;border-radius:14px"></span><span class="sk sk-block" style="height:108px;border-radius:14px"></span></div>
+        <span class="sk sk-block" style="height:140px;border-radius:14px;margin-bottom:16px"></span>
+        <span class="sk sk-block" style="height:84px;border-radius:14px"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Soft ambient lighting -->
+<div class="ambient" aria-hidden="true"><span class="a"></span><span class="b"></span><span class="c"></span></div>
+
+<!-- ================= NAV (brand only, links back to the main site) ================= -->
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="brand"><span class="mark"></span><span class="name">Praisebanks Studios</span></a>
+    <div class="nav-right">
+      <a href="index.html" class="nav-back"><span class="full">← Back to site</span><span class="short">← Back</span></a>
+      <!-- Theme controls (same as the other pages; behaviour in main.js) -->
+      <button class="palette-toggle" id="paletteToggle" aria-label="Switch color theme between gold and purple">
+        <svg class="icon-to-gold" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#e8b84b"/></svg>
+        <svg class="icon-to-purple" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#a78bfa"/></svg>
+      </button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.4 4.4l1.7 1.7M17.9 17.9l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.4 19.6l1.7-1.7M17.9 6.1l1.7-1.7"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.7A8.5 8.5 0 1 1 9.3 3.5a7 7 0 0 0 11.2 11.2Z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ================= 1. HERO ================= -->
+  <header class="tip-hero">
+    <div class="orb rise d1" aria-hidden="true"></div>
+    <p class="eyebrow rise d2">Praisebanks Studios · Support</p>
+    <h1 class="rise d3">Support the Journey.</h1>
+    <p class="lead rise d4">If my content has helped, inspired or added value to you, you can support the work behind it. Every contribution helps me create more.</p>
+    <span class="thanks-pill rise d5"><span class="dot"></span>Thank you for your support</span>
+  </header>
+
+  <div class="tip-grid">
+
+    <!-- ================= 2. BANK TRANSFER ================= -->
+    <section class="card rise d5" aria-labelledby="bank-title">
+      <div class="card-head">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/></svg>
+        </div>
+        <div>
+          <p class="eyebrow">Local transfer</p>
+          <h2 id="bank-title">Bank Transfer</h2>
+        </div>
+      </div>
+      <!-- Filled from TIP_CONFIG.bankAccounts by the script below -->
+      <div id="bankList"></div>
+      <p class="card-note">Please double-check the account name before you send.</p>
+    </section>
+
+    <!-- ================= 3. CRYPTOCURRENCY ================= -->
+    <section class="card rise d6" aria-labelledby="crypto-title">
+      <div class="card-head">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 20.5 7v10L12 22 3.5 17V7z"/><path d="M12 22V12M20.5 7 12 12 3.5 7"/></svg>
+        </div>
+        <div>
+          <p class="eyebrow">On-chain</p>
+          <h2 id="crypto-title">Cryptocurrency</h2>
+        </div>
+      </div>
+
+      <!-- Coin selector (tabs built from TIP_CONFIG.wallets) -->
+      <div class="coin-tabs" id="coinTabs" role="tablist" aria-label="Choose a cryptocurrency"></div>
+
+      <!-- Address for the selected coin -->
+      <div class="address-panel" id="addressPanel" role="tabpanel" aria-live="polite">
+        <div class="address-top">
+          <span class="network-chip" id="networkChip"></span>
+          <button class="copy-btn" type="button" id="walletCopy">
+            <svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+            <svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
+            <span class="copy-label">Copy address</span>
+          </button>
+        </div>
+        <div class="address-text" id="walletAddress"></div>
+      </div>
+
+      <!-- Network warning (text updates with the selected coin) -->
+      <div class="warning" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4.5M12 17.5v.01"/></svg>
+        <p id="networkWarning"></p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Let Praise know you supported: opens WhatsApp chat with a pre-filled message -->
+  <p class="notify rise d6">
+    <a class="notify-link" href="https://wa.me/2349132512387?text=Hi%20Praise%2C%20I%20just%20supported%20your%20YouTube%20channel!%20Keep%20up%20the%20great%20work." target="_blank" rel="noopener">Wanna let Praise know you supported his YouTube journey? <span class="arrow" aria-hidden="true">→</span></a>
+  </p>
+</main>
+
+<!-- ================= 4. FOOTER (same markup as the main site footer) ================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-brand">Made with appreciation by Praisebanks Studios</div>
+    <div class="footer-links">
+      <a href="https://youtube.com/@praisebanks?si=7B3ha9k2T8dchtSO" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.tiktok.com/@connellux" target="_blank" rel="noopener">Tiktok</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast notification -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
+  <span id="toastText">Copied</span>
+</div>
+
+<!-- Shared skeleton loading behaviour (must load before main.js / page scripts) -->
+<script src="skeleton.js"></script>
+<!-- Shared site behaviour: saved theme + theme toggles -->
+<script src="main.js"></script>
+
+<script>
+/* ==========================================================================
+   TIP_CONFIG — EDIT YOUR DETAILS HERE
+   Replace the placeholder values below with your real details.
+   - bankAccounts: add another { ... } object to show a second account.
+   - wallets: each entry becomes one tab in the crypto card.
+   ========================================================================== */
+var TIP_CONFIG = {
+  bankAccounts: [
+    {
+      bankName:      'Nombank',
+      accountName:   'Chidiebube Praise',
+      accountNumber: '9064721908'
+    }
+  ],
+
+  wallets: [
+    {
+      id: 'usdt-trc20', ticker: 'USDT', netShort: 'TRC20',
+      network: 'TRON (TRC20)',
+      address: 'TXMGT3DmAw1Eaxfpmb8ReULQmBag1q4zhU',
+      icon: 'usdt', chain: 'trx'
+    },
+    {
+      id: 'usdt-bep20', ticker: 'USDT', netShort: 'BEP20',
+      network: 'BNB Smart Chain (BEP20)',
+      address: '0xf4e2ede122edeabaca0347ae84a65283364a4274',
+      icon: 'usdt', chain: 'bsc'
+    },
+    {
+      id: 'btc', ticker: 'BTC', netShort: 'Bitcoin',
+      network: 'Bitcoin',
+      address: '1AUQVqsVvbfLqcWcy8BNVZM2qdTwkC1EiF',
+      icon: 'btc'
+    },
+    {
+      id: 'eth', ticker: 'ETH', netShort: 'ERC20',
+      network: 'Ethereum (ERC20)',
+      address: '0xf4e2ede122edeabaca0347ae84a65283364a4274',
+      icon: 'eth'
+    }
+  ]
+};
+
+/* ==========================================================================
+   Below this line: page behaviour. No need to edit.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  /* ---------- SVG snippets ---------- */
+  // Coin and chain icons, reused from ppayment.html
+  var ICONS = {
+    usdt: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#26a17b"/><path d="M8.1 9h15.8v3.1h-6.1v2.2c4.8.2 8.1 1.1 8.1 2.3s-3.3 2.1-8.1 2.3v5.7h-3.6v-5.7c-4.8-.2-8.1-1.1-8.1-2.3s3.3-2.1 8.1-2.3v-2.2H8.1V9Zm6.1 5.4c-4 .2-6.4.8-6.4 1.4s2.4 1.2 6.4 1.4v-2.8Zm3.6 2.8c4-.2 6.4-.8 6.4-1.4s-2.4-1.2-6.4-1.4v2.8Z" fill="#fff"/></svg>',
+    btc:  '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#f7931a"/><text x="16" y="22" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#fff">₿</text></svg>',
+    eth:  '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#eef0ff"/><path d="m16 5 7.5 11.7L16 21l-7.5-4.3L16 5Z" fill="#627eea"/><path d="m16 22.6 7.5-4.3L16 27l-7.5-8.7 7.5 4.3Z" fill="#627eea" opacity=".65"/></svg>'
+  };
+  var CHAINS = {
+    trx: '<svg viewBox="0 0 20 20"><path d="m3 3 14 3-7 11L3 3Zm3.1 2.8 4.1 8.1 4.9-7.3-9-0.8Z" fill="#fff"/></svg>',
+    bsc: '<svg viewBox="0 0 20 20"><path d="m10 1 3 3-3 3-3-3 3-3Zm5 5 3 3-3 3-3-3 3-3Zm-10 0 3 3-3 3-3-3 3-3Zm5 5 3 3-3 3-3-3 3-3Zm0-5 3 3-3 3-3-3 3-3Z" fill="#fff"/></svg>'
+  };
+  var COPY_ICONS =
+    '<svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>' +
+    '<svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';
+
+  /* ---------- Helpers ---------- */
+  function escapeHTML(str) {
+    return String(str).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastText = document.getElementById('toastText');
+  var toastTimer;
+  function showToast(message) {
+    toastText.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- Clipboard ----------
+     Uses the modern Clipboard API where available, and falls back to a
+     hidden textarea + execCommand for older browsers or file:// pages. */
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length); // iOS
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        if (!fallbackCopy(text)) throw new Error('copy failed');
+      });
+    }
+    return fallbackCopy(text) ? Promise.resolve() : Promise.reject(new Error('copy failed'));
+  }
+
+  // Copies, flips the button to its "Copied" state briefly, shows a toast
+  function handleCopy(button, text, toastMessage) {
+    var label = button.querySelector('.copy-label');
+    var original = label ? label.textContent : '';
+    copyText(text).then(function () {
+      button.classList.add('is-copied');
+      if (label) label.textContent = 'Copied';
+      showToast(toastMessage);
+      clearTimeout(button._resetTimer);
+      button._resetTimer = setTimeout(function () {
+        button.classList.remove('is-copied');
+        if (label) label.textContent = original;
+      }, 1800);
+    }).catch(function () {
+      showToast('Could not copy. Please select and copy it manually.');
+    });
+  }
+
+  /* ---------- Bank card ---------- */
+  var bankList = document.getElementById('bankList');
+  bankList.innerHTML = TIP_CONFIG.bankAccounts.map(function (acct, i) {
+    return (
+      (TIP_CONFIG.bankAccounts.length > 1 ? '<p class="account-title"' + (i > 0 ? ' style="margin-top:24px"' : '') + '>Account ' + (i + 1) + '</p>' : '') +
+      '<div class="detail-list">' +
+        '<div class="detail"><div class="detail-label">Bank Name</div><div class="detail-value">' + escapeHTML(acct.bankName) + '</div></div>' +
+        '<div class="detail"><div class="detail-label">Account Name</div><div class="detail-value">' + escapeHTML(acct.accountName) + '</div></div>' +
+        '<div class="detail"><div class="detail-label">Account Number</div>' +
+          '<div class="detail-row">' +
+            '<div class="detail-value mono">' + escapeHTML(acct.accountNumber) + '</div>' +
+            '<button class="copy-btn" type="button" data-copy="' + escapeHTML(acct.accountNumber) + '" aria-label="Copy account number">' +
+              COPY_ICONS + '<span class="copy-label">Copy</span>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }).join('');
+
+  bankList.addEventListener('click', function (e) {
+    var btn = e.target.closest('.copy-btn');
+    if (btn) handleCopy(btn, btn.getAttribute('data-copy'), 'Account number copied');
+  });
+
+  /* ---------- Crypto card ---------- */
+  var tabsEl = document.getElementById('coinTabs');
+  var panel = document.getElementById('addressPanel');
+  var chip = document.getElementById('networkChip');
+  var addressEl = document.getElementById('walletAddress');
+  var warningEl = document.getElementById('networkWarning');
+  var walletCopy = document.getElementById('walletCopy');
+  var current = null;
+
+  // Build one tab per wallet
+  tabsEl.innerHTML = TIP_CONFIG.wallets.map(function (w) {
+    var badge = w.chain ? '<span class="chain-badge ' + w.chain + '">' + CHAINS[w.chain] + '</span>' : '';
+    return (
+      '<button class="coin-tab" type="button" role="tab" id="tab-' + w.id + '" data-id="' + w.id + '" aria-selected="false" aria-controls="addressPanel" tabindex="-1">' +
+        '<span class="coin-icon" aria-hidden="true">' + (ICONS[w.icon] || '') + badge + '</span>' +
+        '<span class="ticker">' + escapeHTML(w.ticker) + '</span>' +
+        '<span class="net">' + escapeHTML(w.netShort) + '</span>' +
+      '</button>'
+    );
+  }).join('');
+
+  var tabs = Array.prototype.slice.call(tabsEl.querySelectorAll('.coin-tab'));
+
+  function selectWallet(id, focus) {
+    var w = TIP_CONFIG.wallets.filter(function (x) { return x.id === id; })[0];
+    if (!w) return;
+    current = w;
+
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-id') === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+
+    panel.setAttribute('aria-labelledby', 'tab-' + id);
+    chip.textContent = w.ticker + ' · ' + w.network;
+    addressEl.textContent = w.address;
+    warningEl.innerHTML =
+      'Send only <strong>' + escapeHTML(w.ticker) + '</strong> on the <strong>' + escapeHTML(w.network) +
+      '</strong> network to this address. Sending any other coin or using a different network may result in permanent loss of funds.';
+    walletCopy.setAttribute('aria-label', 'Copy ' + w.ticker + ' ' + w.network + ' address');
+
+    // Replay the soft swap animation
+    panel.classList.remove('swap');
+    void panel.offsetWidth;
+    panel.classList.add('swap');
+  }
+
+  tabsEl.addEventListener('click', function (e) {
+    var t = e.target.closest('.coin-tab');
+    if (t) selectWallet(t.getAttribute('data-id'));
+  });
+
+  // Arrow-key navigation between tabs (standard tablist behaviour)
+  tabsEl.addEventListener('keydown', function (e) {
+    var i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    var next = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % tabs.length;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + tabs.length) % tabs.length;
+    if (e.key === 'Home') next = 0;
+    if (e.key === 'End') next = tabs.length - 1;
+    if (next !== null) {
+      e.preventDefault();
+      selectWallet(tabs[next].getAttribute('data-id'), true);
+    }
+  });
+
+  walletCopy.addEventListener('click', function () {
+    if (current) handleCopy(walletCopy, current.address, current.ticker + ' (' + current.netShort + ') address copied');
+  });
+
+  // Default selection: first wallet
+  if (TIP_CONFIG.wallets.length) selectWallet(TIP_CONFIG.wallets[0].id);
+})();
+</script>
+</body>
+</html>
